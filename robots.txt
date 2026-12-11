@@ -1,13 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /data/news.json
+Allow: /data/events.json
 Disallow: /data/
-
-User-agent: Googlebot
-Allow: /
-Disallow: /data/
-
-User-agent: Yandex
-Allow: /
-Disallow: /data/
+Disallow: /_src/
+Disallow: /tools/
 
 Sitemap: https://a-pronin.ru/sitemap.xml
