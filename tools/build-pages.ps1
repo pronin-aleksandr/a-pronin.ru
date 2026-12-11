@@ -31,7 +31,7 @@ $imgC = "$site/img/og-consulting.jpg"
 $imgD = "$site/img/og-drone.jpg"
 
 # Яндекс Метрика: номер счётчика. Пусто — код не вставляется.
-$metrikaId = ''
+$metrikaId = '115024594'
 $metrika = @"
 <script type="text/javascript">
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
