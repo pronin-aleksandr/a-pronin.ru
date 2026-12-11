@@ -25,9 +25,24 @@ function Img-Of([string]$cls) {
   if (-not $m.Success) { $m = [regex]::Match($src, '<img [^>]*src="(/img/[^"]+)"[^>]*class="' + $cls + '"') }
   if ($m.Success) { return $site + $m.Groups[1].Value } else { return '' }
 }
-$imgHome = Img-Of 'split-photo'
-$imgC = Img-Of 'c-hero-photo'
-$imgD = Img-Of 'd-hero-photo'
+# картинки превью 1200×630 для соцсетей (делает tools/make-images.ps1)
+$imgHome = "$site/img/og-home.jpg"
+$imgC = "$site/img/og-consulting.jpg"
+$imgD = "$site/img/og-drone.jpg"
+
+# Яндекс Метрика: номер счётчика. Пусто — код не вставляется.
+$metrikaId = ''
+$metrika = @"
+<script type="text/javascript">
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+ym(COUNTER_ID, "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/COUNTER_ID" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+"@
 
 $pages = [ordered]@{
   'home' = @{
@@ -147,7 +162,9 @@ foreach ($key in $pages.Keys) {
 <meta name="keywords" content="$(Esc $p.keys)"/>
 <meta name="author" content="Александр Пронин"/>
 <link rel="canonical" href="$url"/>
-<link rel="icon" href="/favicon.ico"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta property="og:type" content="profile"/>
 <meta property="og:locale" content="ru_RU"/>
@@ -156,10 +173,13 @@ foreach ($key in $pages.Keys) {
 <meta property="og:description" content="$(Esc $p.desc)"/>
 <meta property="og:url" content="$url"/>
 <meta property="og:image" content="$($p.img)"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 $ld
 "@.Replace("`r`n", "`n")
   if ($key -eq 'home') { $head = $head + "`n" + $hashRedirect.TrimEnd("`n") }
+  if ($metrikaId) { $head = $head + "`n" + $metrika.Replace("`r`n", "`n").Replace('COUNTER_ID', $metrikaId).TrimEnd("`n") }
 
   $s = $src.Replace('<!--@HEAD-->', $head.TrimEnd("`n"))
   # блоки других страниц убираем
