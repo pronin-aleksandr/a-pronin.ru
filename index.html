@@ -782,6 +782,11 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
   align-self: flex-start;
 }
 .news-link::after { content: '→'; }
+.news-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.news-item.news-flash { animation: newsFlash 2.2s ease-out; }
+@keyframes newsFlash { 0%, 35% { background: rgba(200,168,75,0.14); } 100% { background: transparent; } }
+.page-d .news-item.news-flash { animation-name: newsFlashD; }
+@keyframes newsFlashD { 0%, 35% { background: rgba(255,85,0,0.12); } 100% { background: transparent; } }
 
 /* Consulting colours for news */
 .page-c .news-title { color: var(--c-navy, #0f1923); }
@@ -2079,15 +2084,36 @@ function closeScanModal(e) {
 <script>
 // ── Загрузка новостей и мероприятий из JSON ──────────────
 
+// Ссылки новости: item.scan — скан документа в окне просмотра (scan_text — подпись),
+// item.ref — id другой новости на этой же странице (ref_text — подпись), item.link — внешняя ссылка.
+function newsLinks(item) {
+    const out = [];
+    if (item.scan) out.push(`<a class="news-link" href="${item.scan}" onclick="event.preventDefault(); openScan('${item.scan}')">${item.scan_text || 'Смотреть документ'}</a>`);
+    if (item.ref) out.push(`<a class="news-link" href="#" onclick="event.preventDefault(); showNewsItem('${item.ref}')">${item.ref_text || 'Подробнее'}</a>`);
+    if (item.link) out.push(`<a class="news-link" href="${item.link}" target="_blank">Подробнее</a>`);
+    if (!out.length) return '';
+    return out.length > 1 ? `<div class="news-links">${out.join('')}</div>` : out[0];
+}
+
+// Прокрутить к новости на этой странице и коротко подсветить её
+function showNewsItem(id) {
+    const el = document.getElementById('news-' + id);
+    if (!el) return;
+    const events = el.closest('.year-events');
+    if (events && events.style.display === 'none') toggleYear(events.previousElementSibling);
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('news-flash'); void el.offsetWidth; el.classList.add('news-flash');
+}
+
 function renderNewsItem(item) {
-    return `<div class="news-item">
+    return `<div class="news-item"${item.id ? ` id="news-${item.id}"` : ''}>
         <div class="news-meta">
             <span class="news-source">${item.source || ''}</span>
             <span class="news-date">${item.date || ''}</span>
         </div>
         <div class="news-title">${item.title || ''}</div>
         <div class="news-summary">${item.text || ''}</div>
-        ${item.link ? `<a class="news-link" href="${item.link}" target="_blank">Подробнее</a>` : ''}
+        ${newsLinks(item)}
     </div>`;
 }
 
