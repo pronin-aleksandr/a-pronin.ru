@@ -135,9 +135,32 @@ $kbTopics = [ordered]@{
     keys = 'HR-компетенции руководителя, адаптация 30-60-90, обратная связь руководителю, лид-ревью, вовлечение сотрудников, мотивация команды, Александр Пронин'
     links = [ordered]@{ 'HR-компетенции' = 'hr-kompetencii-rukovoditelya'; 'адаптации' = 'plan-adaptacii-30-60-90'; 'сессия' = 'sessiya-rukovoditeli-hr'; 'Лид-ревью' = 'lid-revyu'; 'соавторства' = 'arhitektura-soavtorstva'; 'мотивации' = 'karta-motivacii'; 'смысла' = 'dialogi-smysla'; 'RQ' = 'zerkalo-realnosti-rq' }
   }
+  'razvitie-rukovoditeley' = @{
+    h1 = 'Развитие руководителей'
+    lead = 'Как спроектировать программу развития руководителей, удержать мотивацию на длинной дистанции и закрепить инструменты в работе.'
+    title = 'Развитие руководителей: как спроектировать программу и закрепить результат — Александр Пронин'
+    desc = 'Каркас программы развития руководителей, источники содержания, закрепление по 10–20–70, учебные проекты, управленческий клуб и action learning.'
+    keys = 'программа развития руководителей, обучение руководителей, 10-20-70, action learning, управленческий клуб, учебные проекты, Александр Пронин'
+    links = [ordered]@{}
+  }
+  'strategiya-obucheniya' = @{
+    h1 = 'Стратегия обучения и способности компании'
+    lead = 'Как связать обучение со стратегией: снять запрос, выбрать стратегические способности компании и построить вокруг них систему развития.'
+    title = 'Стратегия обучения и способности компании: от запроса к системе развития — Александр Пронин'
+    desc = 'Обучение как продукт, capability и competency, выбор стратегических способностей, Capability Academy, академия против каталога курсов, экосистема развития.'
+    keys = 'стратегия обучения, capability, competency, стратегические способности компании, корпоративная академия, корпоративный университет, экосистема развития, Александр Пронин'
+    links = [ordered]@{}
+  }
+  'liderstvo-i-ii' = @{
+    h1 = 'Лидерство и ИИ'
+    lead = 'Что меняется в работе руководителя, когда ИИ становится частью работы команды: метакомпетенции, выбор задач для ИИ, перевод пилота в практику, обучение руководителей.'
+    title = 'Лидерство и ИИ: метакомпетенции руководителя и внедрение ИИ в команде — Александр Пронин'
+    desc = 'Оценка метакомпетенций руководителя, зоны задач для ИИ, перевод пилота в закреплённую практику и обучение руководителей работе с ИИ.'
+    keys = 'лидерство и ИИ, руководитель и искусственный интеллект, метакомпетенции, внедрение ИИ, обучение руководителей ИИ, Александр Пронин'
+    links = [ordered]@{}
+  }
 }
-$kbIndex = @{
-  h1 = 'База знаний'
+$kbIndex = @{  h1 = 'База знаний'
   lead = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Каждая страница — один инструмент: когда применять, как работает, типичные ошибки.'
   title = 'База знаний по корпоративному обучению и развитию персонала — Александр Пронин'
   desc = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Когда применять, как работает, типичные ошибки.'
@@ -203,7 +226,7 @@ function Md-Html([string[]]$lines, [string]$topic) {
       $txt = $Matches[1]; $kind = if ($l.StartsWith('- ')) { 'ul' } else { 'ol' }
       if ($list -and $list -ne $kind) { $o.Add("<$list>" + ($items -join '') + "</$list>"); $items = @() }
       $list = $kind
-      if ($related) { $href = Kb-Slug $txt $topic; if (-not $href) { throw "Нет страницы для «$txt»" }; $items += '<li><a href="' + $href + '">' + (Html-Esc $txt) + '</a></li>' }
+      if ($related) { $href = Kb-Related $txt $topic; if (-not $href) { throw "Нет страницы для «$txt»" }; $items += '<li><a href="' + $href + '">' + (Html-Esc $txt) + '</a></li>' }
       else { $items += '<li>' + (Md-Inline $txt) + '</li>' }
       $i++; continue }
     $para += $l; $i++
@@ -212,6 +235,27 @@ function Md-Html([string[]]$lines, [string]$topic) {
   if ($para.Count) { $o.Add((Kb-Para ($para -join ' ') ([ref]$related) $o)) }
   if ($related) { $o.Add('</div>') }
   return ($o -join "`n")
+}
+# все статьи базы: заголовок → адрес (для «Связанных инструментов», в том числе между темами)
+$kbTitles = @()
+foreach ($tdir in $kbTopics.Keys) {
+  foreach ($f in (Get-ChildItem (Join-Path $Root "_src/baza/$tdir") -Filter '*.md')) {
+    $md = [IO.File]::ReadAllText($f.FullName, $u8).Replace("`r`n", "`n").Split("`n")
+    $ml = $md | Where-Object { $_ -like '`*`*Для выкладки.`*`**' } | Select-Object -First 1
+    $kbTitles += @{ h1 = ($md[0] -replace '^#\s+', '').Trim(); path = [regex]::Match($ml, 'Адрес:\s*(\S+?)\.?\s+Title').Groups[1].Value; topic = $tdir }
+  }
+}
+function Kb-Norm([string]$t) { return ($t.ToLower() -replace '[«»"]', '').Trim() }
+function Kb-Related([string]$text, [string]$topic) {
+  $n = Kb-Norm $text
+  foreach ($k in $kbTitles) { if ((Kb-Norm $k.h1) -eq $n) { return $k.path } }
+  foreach ($k in $kbTitles) { if ((Kb-Norm $k.h1).StartsWith($n)) { return $k.path } }
+  if ($n.Length -gt 15) { foreach ($k in $kbTitles) { if ((Kb-Norm $k.h1).Contains($n)) { return $k.path } } }
+  $pre = ($n -split ':')[0].Trim()
+  foreach ($k in $kbTitles) { if ((Kb-Norm $k.h1).Split(':')[0].Trim() -eq $pre) { return $k.path } }
+  $s = Kb-Slug $text $topic; if ($s) { return $s }
+  foreach ($t2 in $kbTopics.Keys) { $s = Kb-Slug $text $t2; if ($s) { return $s } }
+  return $null
 }
 function Kb-Crumbs($list) {
   $parts = @('<a href="/">Александр Пронин</a>', '<a href="/consulting/">Консалтинг</a>')
