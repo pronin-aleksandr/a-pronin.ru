@@ -209,6 +209,8 @@ function Md-Formula([string]$tex) {
 function Kb-Para([string]$txt, [ref]$related, $o) {
   # абзац-источник («Источник: …», «Подробнее … в статье …») закрывает блок «Связанные инструменты»; строка курсивом целиком — подпись об авторе инструмента
   $src = $txt -match '^(Источник|Подробнее)' -and $txt -match '\]\(https?://'
+  # статья ещё не вышла на bitobe.ru: вместо ссылки на источник строка о происхождении материала
+  if (-not $src -and $txt -match '^(Материал из цикла|Подход разработан)') { $src = $true }
   if ($src -and $related.Value) { $o.Add('</div>'); $related.Value = $false }
   $cls = if ($src) { ' class="kb-source"' } elseif ($txt -match '^\*[^*].*[^*]\*$') { ' class="kb-author"' } else { '' }
   return "<p$cls>" + (Md-Inline $txt) + '</p>'
