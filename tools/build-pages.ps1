@@ -133,6 +133,13 @@ $kbTopics = [ordered]@{
     title = 'Руководитель и команда: инструменты для работы с людьми вместе с HR — Александр Пронин'
     desc = 'HR-компетенции руководителя, план адаптации 30–60–90, лид-ревью, карта мотивации, диалоги смысла и другие инструменты для руководителя, который развивает команду.'
     keys = 'HR-компетенции руководителя, адаптация 30-60-90, обратная связь руководителю, лид-ревью, вовлечение сотрудников, мотивация команды, Александр Пронин'
+    # группы карточек на странице темы: номера файлов
+    groups = [ordered]@{
+      'Обратная связь и разговоры' = @(4, 7, 13, 15, 16, 17, 26)
+      'Команда' = @(5, 14, 19, 20, 21, 22, 23, 24)
+      'Мотивация' = @(6, 8, 25, 27, 28)
+      'Руководитель и HR' = @(1, 2, 3, 9, 10, 11, 12, 18)
+    }
     links = [ordered]@{ 'HR-компетенции' = 'hr-kompetencii-rukovoditelya'; 'адаптации' = 'plan-adaptacii-30-60-90'; 'сессия' = 'sessiya-rukovoditeli-hr'; 'Лид-ревью' = 'lid-revyu'; 'соавторства' = 'arhitektura-soavtorstva'; 'мотивации' = 'karta-motivacii'; 'смысла' = 'dialogi-smysla'; 'RQ' = 'zerkalo-realnosti-rq' }
   }
   'razvitie-rukovoditeley' = @{
@@ -344,7 +351,7 @@ foreach ($topic in $kbTopics.Keys) {
   $T = $kbTopics[$topic]; $tn++
   $tpath = "/consulting/baza/$topic/"
   $crTopic = @($T.h1, $tpath)
-  $cards = @(); $listLd = @(); $n = 0
+  $cards = @(); $cardByNum = @{}; $listLd = @(); $n = 0
   foreach ($f in (Get-ChildItem (Join-Path $Root "_src/baza/$topic") -Filter '*.md' | Sort-Object Name)) {
     $md = [IO.File]::ReadAllText($f.FullName, $u8).Replace("`r`n", "`n").Split("`n")
     $h1 = ($md[0] -replace '^#\s+', '').Trim()
@@ -388,11 +395,18 @@ foreach ($topic in $kbTopics.Keys) {
       crumbs = @(@('Консалтинг', '/consulting/'), $crBaza, $crTopic, @($h1, $path))
       title = $title; desc = $desc; keys = ''; content = $html; node = (Kb-Node 'Article' $url $title $desc $extra)
     }
-    $cards += Kb-Card $n $path $h1 $desc
+    $cards += Kb-Card $n $path $h1 $desc; $cardByNum[$n] = $cards[-1]
     $llmsKb += "- [$h1]($url): $desc"
     $listLd += '{"@type": "ListItem", "position": ' + $n + ', "url": "' + $url + '", "name": ' + (JStr $h1) + '}'
   }
+  if ($T.groups) {
+    # тема с подзаголовками: каждая карточка должна попасть ровно в одну группу
+    $used = @($T.groups.Values | ForEach-Object { $_ }); if (($used | Sort-Object -Unique).Count -ne $used.Count -or $used.Count -ne $cards.Count -or @($used | Where-Object { -not $cardByNum.ContainsKey($_) }).Count) { throw "Группы темы $topic не совпадают с карточками ($($used.Count) из $($cards.Count))" }
+    $body = ''; foreach ($g in $T.groups.Keys) { $body += '<h2 class="kb-group">' + (Html-Esc $g) + "</h2>`n" + '<div class="kb-cards">' + "`n" + (($T.groups[$g] | ForEach-Object { $cardByNum[$_] }) -join "`n") + "`n</div>`n" }
+    $html = (Kb-Crumbs @($crBaza, $crTopic)) + "`n<h1>" + (Html-Esc $T.h1) + "</h1>`n" + '<p class="kb-lead">' + (Html-Esc $T.lead) + "</p>`n" + $body.TrimEnd()
+  } else {
   $html = (Kb-Crumbs @($crBaza, $crTopic)) + "`n<h1>" + (Html-Esc $T.h1) + "</h1>`n" + '<p class="kb-lead">' + (Html-Esc $T.lead) + "</p>`n" + '<div class="kb-cards">' + "`n" + ($cards -join "`n") + "`n</div>"
+  }
   $extra = ",`n      `"isPartOf`": { `"@id`": `"$site/consulting/baza/`" },`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"mainEntity`": { `"@type`": `"ItemList`", `"itemListElement`": [$($listLd -join ', ')] }"
   $pages["kb-$topic"] = @{
     path = $tpath; out = $tpath.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; kb = $true
