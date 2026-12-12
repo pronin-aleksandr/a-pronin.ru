@@ -167,6 +167,14 @@ $kbTopics = [ordered]@{
     keys = 'стратегическая сессия, тактическая сессия, командный коучинг, фасилитация стратегии, ИИ на стратегической сессии, операционная модель, Александр Пронин'
     links = [ordered]@{}
   }
+  'kadrovyy-rezerv' = @{
+    h1 = 'Кадровый резерв и таланты'
+    lead = 'Как сформировать и подготовить кадровый резерв, отличить HiPo от HiPro, оценить потенциал и выстроить внутреннюю мобильность. Материалы коллег-практиков в изложении Александра Пронина.'
+    title = 'Кадровый резерв и управление талантами: подготовка резерва, HiPo, 9 box, преемственность — Александр Пронин'
+    desc = 'Подготовка и управленческий кадровый резерв, HiPo и HiPro, оценка потенциала топ-менеджеров, матрица 9 box, карьерные карты, внутренний маркетплейс талантов, преемственность.'
+    keys = 'кадровый резерв, управленческий резерв, HiPo, HiPro, матрица 9 box, оценка потенциала, карьерные карты, преемственность, управление талантами, Александр Пронин'
+    links = [ordered]@{}
+  }
 }
 $kbIndex = @{  h1 = 'База знаний'
   lead = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Каждая страница — один инструмент: когда применять, как работает, типичные ошибки.'
@@ -307,12 +315,19 @@ foreach ($topic in $kbTopics.Keys) {
     $html = (Kb-Crumbs @($crBaza, $crTopic, @($h1, $path))) + "`n<article>`n<h1>" + (Html-Esc $h1) + "</h1>`n" +
       '<div class="kb-meta">Александр Пронин · <time datetime="' + $kbPublished + '">' + $kbPublishedRu + '</time></div>' + "`n" +
       '<div class="kb-body">' + "`n" + (Md-Html $body $topic) + "`n</div>`n</article>"
-    $contrib = ''
+    # автор материала из строки курсивом после H1 → contributor в Article
+    $contrib = ''; $names = @()
     $al = $body | Where-Object { $_ -match '^\*Автор[а-яё]* [а-яё]+ — ' } | Select-Object -First 1
+    $al2 = $body | Where-Object { $_ -match '^\*Изложение — .+ по материалам ' } | Select-Object -First 1
     if ($al) {
-      $names = ([regex]::Match($al, '^\*Автор[а-яё]* [а-яё]+ — ([^,.]+)').Groups[1].Value -split ' и ') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
-      if ($names) { $contrib = ",`n      `"contributor`": [" + (($names | ForEach-Object { '{"@type": "Person", "name": ' + (JStr $_) + '}' }) -join ', ') + "]" }
+      $names = @(([regex]::Match($al, '^\*Автор[а-яё]* [а-яё]+ — ([^,.]+)').Groups[1].Value -split ' и ') | ForEach-Object { $_.Trim() } | Where-Object { $_ })
     }
+    elseif ($al2) {
+      # «Изложение — … по материалам консультанта Ольги Базылевой»: имя в родительном падеже, приводим по словарю
+      $gen = @{ 'Ольги Базылевой' = 'Ольга Базылева' }
+      $names = @($gen.Keys | Where-Object { $al2.Contains($_) } | ForEach-Object { $gen[$_] })
+    }
+    if ($names.Count) { $contrib = ",`n      `"contributor`": [" + (($names | ForEach-Object { '{"@type": "Person", "name": ' + (JStr $_) + '}' }) -join ', ') + "]" }
     $extra = ",`n      `"headline`": $(JStr $h1),$($contrib.TrimStart(','))" + $(if ($contrib) { ',' } else { '' }) + "`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$kbPublished`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
     $pages["kb-$topic-$($path.TrimEnd('/').Split('/')[-1])"] = @{
       path = $path; out = $path.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; ogtype = 'article'; kb = $true
