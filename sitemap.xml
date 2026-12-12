@@ -157,6 +157,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/razvivayushchie-voprosy/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/model-4k/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -206,6 +218,18 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/razvitie-rukovoditeley/action-learning/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/razvitie-rukovoditeley/trening-ili-programma/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/razvitie-rukovoditeley/tri-podhoda-k-programme/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -307,6 +331,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/hr-akademiya/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/proverka-trenda/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -332,6 +368,12 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/liderstvo-i-ii/obuchenie-rukovoditeley-rabote-s-ii/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/liderstvo-i-ii/arhitektor-raboty/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -446,6 +488,24 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/kadrovyy-rezerv/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/cennosti/test-situacionnyh-suzhdeniy/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/cennosti/sem-oshibok-vnedreniya/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/cennosti/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
