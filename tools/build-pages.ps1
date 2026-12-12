@@ -231,6 +231,20 @@ $kbTopics = [ordered]@{
     links = [ordered]@{}
   }
 }
+$kbCcl = @('Organization', 'Центр творческого лидерства', 'Center for Creative Leadership')
+$kbContribManual = @{
+  'dacum' = @(, @('Organization', 'Центр образования и обучения для занятости Университета штата Огайо', 'Center on Education and Training for Employment, Ohio State University'))
+  'razvivayushchie-zadaniya' = @(, $kbCcl)
+  'ocenka-vyzov-podderzhka' = @(, $kbCcl)
+  'obratnaya-svyaz-sbi' = @(, $kbCcl)
+  'standart-assessment-centra' = @(, @('Organization', 'Международная рабочая группа по ассессмент-центрам', 'International Taskforce on Assessment Center Guidelines'))
+  'addie' = @(, @('Organization', 'Университет штата Флорида', 'Florida State University'))
+  'logicheskaya-model' = @(, @('Organization', 'Фонд Келлогга', 'W.K. Kellogg Foundation'))
+  'organizaciya-na-osnove-navykov' = @(, @('Organization', 'Deloitte', ''))
+  'obratnoe-nastavnichestvo' = @(, @('Organization', 'Harvard Business School', ''))
+  '4c-id' = @(, @('Person', 'Йерун ван Мерриенбур', 'Jeroen van Merriënboer'))
+  'rukovoditel-svyazuyushchiy' = @(@('Person', 'Джейми Рока', 'Jaime Roca'), @('Person', 'Салли Уайлд', 'Sari Wilde'))
+}
 $kbIndex = @{  h1 = 'База знаний'
   lead = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Каждая страница — один инструмент: когда применять, как работает, типичные ошибки.'
   title = 'База знаний по корпоративному обучению и развитию персонала — Александр Пронин'
@@ -397,7 +411,11 @@ foreach ($topic in $kbTopics.Keys) {
     }
     $names = @($names | ForEach-Object { $_ -replace 'Дрейфусы$', 'Дрейфус' } | Select-Object -Unique)
     if ($names.Count) { $contrib = ",`n      `"contributor`": [" + (($names | ForEach-Object { '{"@type": "Person", "name": ' + (JStr $_) + '}' }) -join ', ') + "]" }
-    $extra = ",`n      `"headline`": $(JStr $h1),$($contrib.TrimStart(','))" + $(if ($contrib) { ',' } else { '' }) + "`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$kbPublished`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
+    # авторы, которых не разобрать из строки курсивом: организации и латинские имена (ключ — последняя часть адреса)
+    $slug = $path.TrimEnd('/').Split('/')[-1]
+    if ($kbContribManual.ContainsKey($slug)) {
+      $contrib = ",`n      `"contributor`": [" + (($kbContribManual[$slug] | ForEach-Object { '{"@type": "' + $_[0] + '", "name": ' + (JStr $_[1]) + $(if ($_[2]) { ', "alternateName": ' + (JStr $_[2]) } else { '' }) + '}' }) -join ', ') + "]"
+    }    $extra = ",`n      `"headline`": $(JStr $h1),$($contrib.TrimStart(','))" + $(if ($contrib) { ',' } else { '' }) + "`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$kbPublished`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
     $pages["kb-$topic-$($path.TrimEnd('/').Split('/')[-1])"] = @{
       path = $path; out = $path.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; ogtype = 'article'; kb = $true
       crumbs = @(@('Консалтинг', '/consulting/'), $crBaza, $crTopic, @($h1, $path))
