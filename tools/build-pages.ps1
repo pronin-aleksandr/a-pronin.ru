@@ -123,6 +123,17 @@ $kbTopics = [ordered]@{
     title = 'Оценка эффективности обучения: модели Киркпатрика, Филлипса, Бринкерхоффа, Кауфмана, Андерсона — Александр Пронин'
     desc = 'Пять моделей оценки эффективности обучения персонала и как выбрать подходящую: четыре уровня Киркпатрика, ROI по Филлипсу, метод успешных случаев, модели Кауфмана и Андерсона.'
     keys = 'оценка эффективности обучения, модель Киркпатрика, ROI обучения, модель Филлипса, метод Бринкерхоффа, модель Кауфмана, модель Андерсона'
+    tableLinks = $true
+    # слово в тексте ссылки → адрес статьи (для «Связанных инструментов» и первой колонки таблиц)
+    links = [ordered]@{ 'Киркпатрик' = 'model-kirkpatrika'; 'Филлипс' = 'model-fillipsa-roi'; 'Бринкерхофф' = 'model-brinkerhoffa'; 'Кауфман' = 'model-kaufmana'; 'Андерсон' = 'model-andersona'; 'выбрать' = 'kak-vybrat-model' }
+  }
+  'rukovoditel-i-komanda' = @{
+    h1 = 'Руководитель и команда'
+    lead = 'Инструменты для руководителя, который работает с людьми вместе с HR: подбор и адаптация, обратная связь, вовлечение и мотивация команды.'
+    title = 'Руководитель и команда: инструменты для работы с людьми вместе с HR — Александр Пронин'
+    desc = 'HR-компетенции руководителя, план адаптации 30–60–90, лид-ревью, карта мотивации, диалоги смысла и другие инструменты для руководителя, который развивает команду.'
+    keys = 'HR-компетенции руководителя, адаптация 30-60-90, обратная связь руководителю, лид-ревью, вовлечение сотрудников, мотивация команды, Александр Пронин'
+    links = [ordered]@{ 'HR-компетенции' = 'hr-kompetencii-rukovoditelya'; 'адаптации' = 'plan-adaptacii-30-60-90'; 'сессия' = 'sessiya-rukovoditeli-hr'; 'Лид-ревью' = 'lid-revyu'; 'соавторства' = 'arhitektura-soavtorstva'; 'мотивации' = 'karta-motivacii'; 'смысла' = 'dialogi-smysla'; 'RQ' = 'zerkalo-realnosti-rq' }
   }
 }
 $kbIndex = @{
@@ -132,18 +143,19 @@ $kbIndex = @{
   desc = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Когда применять, как работает, типичные ошибки.'
   keys = 'база знаний, корпоративное обучение, T&D, L&D, оценка эффективности обучения, модели обучения, Александр Пронин'
 }
-# ключевые слова в тексте ссылки → адрес статьи (для блоков «Связанные инструменты» и таблиц)
-$kbLinkWords = [ordered]@{ 'Киркпатрик' = 'model-kirkpatrika'; 'Филлипс' = 'model-fillipsa-roi'; 'Бринкерхофф' = 'model-brinkerhoffa'; 'Кауфман' = 'model-kaufmana'; 'Андерсон' = 'model-andersona'; 'выбрать' = 'kak-vybrat-model' }
+
 
 function Html-Esc([string]$t) { return $t.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;') }
 function Md-Inline([string]$t) {
   $t = Html-Esc $t
   $t = [regex]::Replace($t, '\*\*(.+?)\*\*', '<strong>$1</strong>')
+  $t = [regex]::Replace($t, '(?<![\*\w])\*(?![\s\*])(.+?)(?<![\s\*])\*(?![\*\w])', '<em>$1</em>')
   $t = [regex]::Replace($t, '\[([^\]]+)\]\((https?://[^)\s]+)\)', '<a href="$2" rel="noopener" target="_blank">$1</a>')
   return $t
 }
 function Kb-Slug([string]$text, [string]$topic) {
-  foreach ($w in $kbLinkWords.Keys) { if ($text -match $w) { return "/consulting/baza/$topic/$($kbLinkWords[$w])/" } }
+  $lw = $kbTopics[$topic].links
+  foreach ($w in $lw.Keys) { if ($text -match [regex]::Escape($w)) { return "/consulting/baza/$topic/$($lw[$w])/" } }
   return $null
 }
 function Md-Formula([string]$tex) {
@@ -155,15 +167,20 @@ function Md-Formula([string]$tex) {
   return '<div class="kb-formula" role="math" aria-label="' + (Html-Esc ($m.Groups[1].Value.Trim() + ' = (' + $m.Groups[2].Value.Trim() + ') / (' + $m.Groups[3].Value.Trim() + ') ' + $tail)) + '">' +
     '<span>' + (Html-Esc $m.Groups[1].Value.Trim()) + ' =</span><span class="kb-frac"><span>' + (Html-Esc $m.Groups[2].Value.Trim().Replace(' - ', ' − ')) + '</span><span>' + (Html-Esc $m.Groups[3].Value.Trim()) + '</span></span><span>' + (Html-Esc $tail) + '</span></div>'
 }
+function Kb-Para([string]$txt, [ref]$related, $o) {
+  # абзац-источник («Источник: …», «Подробнее … в статье …») закрывает блок «Связанные инструменты»; строка курсивом целиком — подпись об авторе инструмента
+  $src = $txt -match '^(Источник|Подробнее)' -and $txt -match '\]\(https?://'
+  if ($src -and $related.Value) { $o.Add('</div>'); $related.Value = $false }
+  $cls = if ($src) { ' class="kb-source"' } elseif ($txt -match '^\*[^*].*[^*]\*$') { ' class="kb-author"' } else { '' }
+  return "<p$cls>" + (Md-Inline $txt) + '</p>'
+}
 function Md-Html([string[]]$lines, [string]$topic) {
   $o = New-Object System.Collections.Generic.List[string]
   $para = @(); $list = $null; $items = @(); $related = $false; $i = 0
   while ($i -lt $lines.Count) {
     $l = $lines[$i].TrimEnd()
     if ($list -and -not ($l -match '^(- |\d+\. )')) { $o.Add("<$list>" + ($items -join '') + "</$list>"); $list = $null; $items = @() }
-    if ($l -eq '') { if ($para.Count) { $txt = ($para -join ' '); $src = $txt -match 'bitobe\.ru'
-        if ($src -and $related) { $o.Add('</div>'); $related = $false }
-        $o.Add($(if ($src) { '<p class="kb-source">' } else { '<p>' }) + (Md-Inline $txt) + '</p>'); $para = @() }; $i++; continue }
+    if ($l -eq '') { if ($para.Count) { $o.Add((Kb-Para ($para -join ' ') ([ref]$related) $o)); $para = @() }; $i++; continue }
     if ($l -match '^## (.+)$') {
       if ($related) { $o.Add('</div>'); $related = $false }
       if ($Matches[1] -eq 'Связанные инструменты') { $o.Add('<div class="kb-related">'); $related = $true }
@@ -177,7 +194,7 @@ function Md-Html([string[]]$lines, [string]$topic) {
       $t = '<div class="kb-table"><table><thead><tr>' + ((& $cells $rows[0] | % { '<th>' + (Md-Inline $_) + '</th>' }) -join '') + '</tr></thead><tbody>'
       foreach ($r in $rows[2..($rows.Count - 1)]) {
         $c = @(& $cells $r); $first = Md-Inline $c[0]
-        $href = if ($c[0] -match '^[А-ЯЁ][а-яё]+$') { Kb-Slug $c[0] $topic } else { $null }
+        $href = if ($kbTopics[$topic].tableLinks -and $c[0] -match '^[А-ЯЁ][а-яё]+$') { Kb-Slug $c[0] $topic } else { $null }
         if ($href) { $first = '<a href="' + $href + '">' + $first + '</a>' }
         $t += '<tr><td>' + $first + '</td>' + (($c[1..($c.Count - 1)] | % { '<td>' + (Md-Inline $_) + '</td>' }) -join '') + '</tr>'
       }
@@ -192,7 +209,7 @@ function Md-Html([string[]]$lines, [string]$topic) {
     $para += $l; $i++
   }
   if ($list) { $o.Add("<$list>" + ($items -join '') + "</$list>") }
-  if ($para.Count) { $o.Add('<p>' + (Md-Inline ($para -join ' ')) + '</p>') }
+  if ($para.Count) { $o.Add((Kb-Para ($para -join ' ') ([ref]$related) $o)) }
   if ($related) { $o.Add('</div>') }
   return ($o -join "`n")
 }
