@@ -183,6 +183,14 @@ $kbTopics = [ordered]@{
     keys = 'корпоративные ценности, корпоративная культура, оценка ценностей, тест ситуационных суждений, внедрение ценностей, Александр Пронин'
     links = [ordered]@{}
   }
+  'diagnostika-potrebnostey' = @{
+    h1 = 'Диагностика потребностей в обучении'
+    lead = 'Классические зарубежные методики, которые помогают понять, нужно ли обучение, кому и чему, до того как заказан тренинг.'
+    title = 'Диагностика потребностей в обучении: Мейджер, Гилберт, Раммлер, карта действий, DACUM — Александр Пронин'
+    desc = 'Классические методики анализа потребностей в обучении: блок-схема Мейджера и Пайпа, модель Гилберта, консалтинг по результативности, карта действий, когнитивный анализ задач, DACUM, модель айсберга.'
+    keys = 'диагностика потребностей в обучении, анализ потребностей, training needs analysis, модель Гилберта, карта действий, DACUM, метод критических инцидентов, модель айсберга, Александр Пронин'
+    links = [ordered]@{}
+  }
 }
 $kbIndex = @{  h1 = 'База знаний'
   lead = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Каждая страница — один инструмент: когда применять, как работает, типичные ошибки.'
@@ -228,7 +236,7 @@ function Md-Html([string[]]$lines, [string]$topic) {
   $para = @(); $list = $null; $items = @(); $related = $false; $i = 0
   while ($i -lt $lines.Count) {
     $l = $lines[$i].TrimEnd()
-    if ($list -and -not ($l -match '^(- |\d+\. )')) { $o.Add("<$list>" + ($items -join '') + "</$list>"); $list = $null; $items = @() }
+    if ($list -and -not ($l -match '^(\s*- |\d+\. )')) { $o.Add("<$list>" + ($items -join '') + "</$list>"); $list = $null; $items = @() }
     if ($l -eq '') { if ($para.Count) { $o.Add((Kb-Para ($para -join ' ') ([ref]$related) $o)); $para = @() }; $i++; continue }
     if ($l -match '^## (.+)$') {
       if ($related) { $o.Add('</div>'); $related = $false }
@@ -248,6 +256,10 @@ function Md-Html([string[]]$lines, [string]$topic) {
         $t += '<tr><td>' + $first + '</td>' + (($c[1..($c.Count - 1)] | % { '<td>' + (Md-Inline $_) + '</td>' }) -join '') + '</tr>'
       }
       $o.Add($t + '</tbody></table></div>'); continue }
+    if ($list -and $items.Count -and $l -match '^\s{2,}- (.+)$') {
+      # вложенный список: строки с отступом добавляются к последнему пункту
+      $sub = @(); while ($i -lt $lines.Count -and $lines[$i] -match '^\s{2,}- (.+)$') { $sub += '<li>' + (Md-Inline $Matches[1].TrimEnd()) + '</li>'; $i++ }
+      $last = $items[-1]; $items[-1] = $last.Substring(0, $last.Length - 5) + '<ul>' + ($sub -join '') + '</ul></li>'; continue }
     if ($l -match '^- (.+)$' -or $l -match '^\d+\. (.+)$') {
       $txt = $Matches[1]; $kind = if ($l.StartsWith('- ')) { 'ul' } else { 'ol' }
       if ($list -and $list -ne $kind) { $o.Add("<$list>" + ($items -join '') + "</$list>"); $items = @() }
@@ -327,11 +339,17 @@ foreach ($topic in $kbTopics.Keys) {
       '<div class="kb-body">' + "`n" + (Md-Html $body $topic) + "`n</div>`n</article>"
     # автор материала из строки курсивом после H1 → contributor в Article
     $contrib = ''; $names = @()
-    $al = $body | Where-Object { $_ -match '^\*Автор[а-яё]* [а-яё]+ — ' } | Select-Object -First 1
+    $al = $body | Where-Object { $_ -match '^\*Автор[а-яё]* [а-яё ]+? — ' } | Select-Object -First 1
     $al2 = $body | Where-Object { $_ -match '^\*Изложение — .+ по материалам ' } | Select-Object -First 1
     if ($al) {
       # «Авторы модели — Татьяна Сайханова, Ольга Базылева и Нарек Степанян.»; должность после запятой отсекается: имя — два слова с заглавной
-      $names = @(([regex]::Match($al, '^\*Автор[а-яё]* [а-яё]+ — ([^.]+)').Groups[1].Value -split ',| и ') | ForEach-Object { $_.Trim() } | Where-Object { $_ -cmatch '^\p{Lu}\p{Ll}+ \p{Lu}\p{Ll}+$' })
+      # латинские имена в скобках убираем; «Лайл и Сигне Спенсер» → фамилия переносится на первое имя; допускаем три слова («Дана Гейнс Робинсон»)
+      $parts = @(([regex]::Match(($al -replace '\s*\([^)]*\)', ''), '^\*Автор[а-яё]* [а-яё ]+? — ([^.]+)').Groups[1].Value -split ',| и ') | ForEach-Object { $_.Trim() })
+      $names = @(); for ($q = 0; $q -lt $parts.Count; $q++) {
+        $pt = $parts[$q]
+        if ($pt -cmatch '^\p{Lu}\p{Ll}+$' -and $q + 1 -lt $parts.Count -and $parts[$q + 1] -cmatch '^\p{Lu}\p{Ll}+ (\p{Lu}\p{Ll}+)$') { $pt = "$pt $($Matches[1])" }
+        if ($pt -cmatch '^\p{Lu}\p{Ll}+( \p{Lu}\p{Ll}+){1,2}$') { $names += $pt }
+      }
     }
     elseif ($al2) {
       # «Изложение — … по материалам консультанта Ольги Базылевой»: имя в родительном падеже, приводим по словарю
