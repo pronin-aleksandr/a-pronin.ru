@@ -159,6 +159,14 @@ $kbTopics = [ordered]@{
     keys = 'лидерство и ИИ, руководитель и искусственный интеллект, метакомпетенции, внедрение ИИ, обучение руководителей ИИ, Александр Пронин'
     links = [ordered]@{}
   }
+  'strategicheskie-sessii' = @{
+    h1 = 'Стратегические сессии'
+    lead = 'Как подготовить и провести стратегическую сессию, перевести решения в действия и работать с ИИ, не теряя авторства команды. Материалы коллег-практиков в изложении Александра Пронина.'
+    title = 'Стратегические сессии: подготовка, проведение и работа с ИИ — Александр Пронин'
+    desc = 'Стратегия до, во время и после сессии, тактическая сессия, командный коучинг, командный радар, ИИ на стратегической сессии, протокол авторства выбора, операционная модель.'
+    keys = 'стратегическая сессия, тактическая сессия, командный коучинг, фасилитация стратегии, ИИ на стратегической сессии, операционная модель, Александр Пронин'
+    links = [ordered]@{}
+  }
 }
 $kbIndex = @{  h1 = 'База знаний'
   lead = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Каждая страница — один инструмент: когда применять, как работает, типичные ошибки.'
@@ -253,7 +261,12 @@ function Kb-Related([string]$text, [string]$topic) {
   if ($n.Length -gt 15) { foreach ($k in $kbTitles) { if ((Kb-Norm $k.h1).Contains($n)) { return $k.path } } }
   $pre = ($n -split ':')[0].Trim()
   foreach ($k in $kbTitles) { if ((Kb-Norm $k.h1).Split(':')[0].Trim() -eq $pre) { return $k.path } }
-  $s = Kb-Slug $text $topic; if ($s) { return $s }
+  # ссылка начинается с части заголовка до двоеточия (не короче двух слов)
+  foreach ($k in $kbTitles) { $kp = (Kb-Norm $k.h1).Split(':')[0].Trim(); if ($k.h1.Contains(':') -and $kp.Contains(' ') -and $n.StartsWith($kp)) { return $k.path } }
+  # почти совпадающий заголовок: доля общих слов не меньше 0,7 от слов ссылки
+  $w = @($n -split '[^\p{L}\d]+' | Where-Object { $_.Length -gt 2 }); $best = $null; $bs = 0
+  foreach ($k in $kbTitles) { $kw = @((Kb-Norm $k.h1) -split '[^\p{L}\d]+'); $hit = @($w | Where-Object { $kw -contains $_ }).Count; $sc = if ($w.Count) { $hit / $w.Count } else { 0 }; if ($sc -gt $bs) { $bs = $sc; $best = $k.path } }
+  if ($bs -ge 0.7) { return $best }  $s = Kb-Slug $text $topic; if ($s) { return $s }
   foreach ($t2 in $kbTopics.Keys) { $s = Kb-Slug $text $t2; if ($s) { return $s } }
   return $null
 }
@@ -294,7 +307,13 @@ foreach ($topic in $kbTopics.Keys) {
     $html = (Kb-Crumbs @($crBaza, $crTopic, @($h1, $path))) + "`n<article>`n<h1>" + (Html-Esc $h1) + "</h1>`n" +
       '<div class="kb-meta">Александр Пронин · <time datetime="' + $kbPublished + '">' + $kbPublishedRu + '</time></div>' + "`n" +
       '<div class="kb-body">' + "`n" + (Md-Html $body $topic) + "`n</div>`n</article>"
-    $extra = ",`n      `"headline`": $(JStr $h1),`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$kbPublished`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
+    $contrib = ''
+    $al = $body | Where-Object { $_ -match '^\*Автор[а-яё]* [а-яё]+ — ' } | Select-Object -First 1
+    if ($al) {
+      $names = ([regex]::Match($al, '^\*Автор[а-яё]* [а-яё]+ — ([^,.]+)').Groups[1].Value -split ' и ') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+      if ($names) { $contrib = ",`n      `"contributor`": [" + (($names | ForEach-Object { '{"@type": "Person", "name": ' + (JStr $_) + '}' }) -join ', ') + "]" }
+    }
+    $extra = ",`n      `"headline`": $(JStr $h1),$($contrib.TrimStart(','))" + $(if ($contrib) { ',' } else { '' }) + "`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$kbPublished`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
     $pages["kb-$topic-$($path.TrimEnd('/').Split('/')[-1])"] = @{
       path = $path; out = $path.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; ogtype = 'article'; kb = $true
       crumbs = @(@('Консалтинг', '/consulting/'), $crBaza, $crTopic, @($h1, $path))
