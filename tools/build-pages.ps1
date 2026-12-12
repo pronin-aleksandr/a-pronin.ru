@@ -270,6 +270,7 @@ function Kb-Node([string]$type, [string]$url, [string]$name, [string]$desc, [str
 }
 
 $crBaza = @('База знаний', '/consulting/baza/')
+$llmsKb = @(); $llmsTopics = @()
 $topicCards = @()
 $tn = 0
 foreach ($topic in $kbTopics.Keys) {
@@ -300,6 +301,7 @@ foreach ($topic in $kbTopics.Keys) {
       title = $title; desc = $desc; keys = ''; content = $html; node = (Kb-Node 'Article' $url $title $desc $extra)
     }
     $cards += Kb-Card $n $path $h1 $desc
+    $llmsKb += "- [$h1]($url): $desc"
     $listLd += '{"@type": "ListItem", "position": ' + $n + ', "url": "' + $url + '", "name": ' + (JStr $h1) + '}'
   }
   $html = (Kb-Crumbs @($crBaza, $crTopic)) + "`n<h1>" + (Html-Esc $T.h1) + "</h1>`n" + '<p class="kb-lead">' + (Html-Esc $T.lead) + "</p>`n" + '<div class="kb-cards">' + "`n" + ($cards -join "`n") + "`n</div>"
@@ -310,6 +312,7 @@ foreach ($topic in $kbTopics.Keys) {
     title = $T.title; desc = $T.desc; keys = $T.keys; content = $html; node = (Kb-Node 'CollectionPage' ($site + $tpath) $T.title $T.desc $extra)
   }
   $topicCards += Kb-Card $tn $tpath $T.h1 $T.lead
+  $llmsKb += ""; $llmsTopics += @{ h = $T.h1; url = $site + $tpath; lead = $T.lead; items = $llmsKb }; $llmsKb = @()
 }
 $html = (Kb-Crumbs @(, $crBaza)) + "`n<h1>" + (Html-Esc $kbIndex.h1) + "</h1>`n" + '<p class="kb-lead">' + (Html-Esc $kbIndex.lead) + "</p>`n" + '<div class="kb-cards">' + "`n" + ($topicCards -join "`n") + "`n</div>"
 $pages['kb'] = @{
@@ -342,7 +345,8 @@ foreach ($key in $pages.Keys) {
       "name": "Александр Пронин",
       "alternateName": "Starwij",
       "url": "$site/",
-      "image": "$($p.img)",
+      "image": "$site/img/02f31c072f5a.jpg",
+      "description": "Эксперт по корпоративному обучению и развитию персонала (T&D, L&D), руководитель практики обучения и развития персонала в BITOBE. Спортивный директор и соучредитель Федерации гонок дронов Санкт-Петербурга, FPV-пилот (Starwij).",
       "jobTitle": ["Руководитель практики обучения и развития персонала BITOBE", "Спортивный директор Федерации гонок дронов Санкт-Петербурга"],
       "worksFor": [
         { "@type": "Organization", "name": "BITOBE", "url": "https://bitobe.ru" },
@@ -417,3 +421,26 @@ foreach ($key in $pages.Keys) {
 $sm += "</urlset>`n"
 [IO.File]::WriteAllText((Join-Path $Root 'sitemap.xml'), $sm, $u8)
 Write-Output 'sitemap.xml обновлён'
+
+# llms.txt — краткая карта сайта для нейросетей (формат llmstxt.org)
+$L = @("# Александр Пронин", "",
+  "> Личный сайт Александра Пронина. Два направления: консалтинг в корпоративном обучении и развитии персонала (T&D, L&D) и гонки дронов FPV. Александр Пронин — руководитель практики обучения и развития персонала в BITOBE (Санкт-Петербург), спортивный директор и соучредитель Федерации гонок дронов Санкт-Петербурга, FPV-пилот под ником Starwij.", "",
+  "Сайт на русском языке. Материалы базы знаний можно цитировать со ссылкой на страницу.", "",
+  "## Консалтинг в корпоративном обучении",
+  "- [Профиль: консалтинг, T&D и L&D]($site/consulting/): $($pages['consulting'].desc)",
+  "- [Новости]($site/consulting/news/): $($pages['news-consulting'].desc)",
+  "- [Мероприятия]($site/consulting/events/): $($pages['events-consulting'].desc)",
+  "- [База знаний]($site/consulting/baza/): $($kbIndex.lead)", "")
+foreach ($t in $llmsTopics) { $L += "## База знаний: $($t.h)"; $L += "$($t.lead) Оглавление темы: $($t.url)"; $L += ""; $L += $t.items }
+$L += @("## Гонки дронов",
+  "- [Профиль: гонки дронов FPV]($site/drone/): $($pages['drone'].desc)",
+  "- [Новости]($site/drone/news/): $($pages['news-drone'].desc)",
+  "- [Соревнования]($site/drone/events/): $($pages['events-drone'].desc)", "",
+  "## Профили",
+  "- [Страница эксперта в BITOBE](https://bitobe.ru/team/4573/)",
+  "- [Эксперт РБК Компании](https://companies.rbc.ru/experts/25902/aleksandr-pronin/)",
+  "- [Telegram](https://t.me/Pronin_A_S)",
+  "- [ВКонтакте](https://vk.com/sansei4)",
+  "- [Федерация гонок дронов Санкт-Петербурга](https://fgd.spb.ru)", "")
+[IO.File]::WriteAllText((Join-Path $Root 'llms.txt'), (($L -join "`n").TrimEnd() + "`n"), $u8)
+Write-Output 'llms.txt обновлён'

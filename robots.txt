@@ -6,4 +6,22 @@ Disallow: /data/
 Disallow: /_src/
 Disallow: /tools/
 
+# Поисковые и ИИ-боты: сайт открыт так же, как для всех
+User-agent: Yandex
+User-agent: YandexBot
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /data/news.json
+Allow: /data/events.json
+Disallow: /data/
+Disallow: /_src/
+Disallow: /tools/
+
 Sitemap: https://a-pronin.ru/sitemap.xml
