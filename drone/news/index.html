@@ -1679,5 +1679,44 @@ async function loadContent() {
 document.addEventListener('DOMContentLoaded', loadContent);
 </script>
 <script src="/js/cursor-trail.js" defer></script>
+<!-- Уведомление о cookie: одна строка внизу, после «Понятно» больше не показывается (localStorage) -->
+<style>
+.cookie-note { position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 16px; z-index: 9000;
+  display: none; align-items: center; gap: 16px; max-width: calc(100% - 24px); box-sizing: border-box;
+  padding: 10px 12px 10px 18px; background: rgba(12,16,24,0.94); border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.85); font: 400 13px/1.4 'Inter', system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+.cookie-note.show { display: flex; }
+.cookie-note a { color: var(--cookie-accent, #c8a84b); text-decoration: underline; text-underline-offset: 2px; }
+.cookie-note button { flex-shrink: 0; cursor: pointer; border: 1px solid var(--cookie-accent, #c8a84b);
+  background: transparent; color: var(--cookie-accent, #c8a84b); padding: 7px 14px;
+  font: 600 11px 'Inter', system-ui, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+.cookie-note button:hover { background: var(--cookie-accent, #c8a84b); color: #0c1018; }
+@media (max-width: 600px) { .cookie-note { gap: 12px; font-size: 12px; padding: 9px 10px 9px 14px; } }
+</style>
+<div class="cookie-note" id="cookieNote" role="region" aria-label="Уведомление о cookie">
+<span>Сайт использует cookie и Яндекс Метрику. <a href="/privacy/">Подробнее</a></span>
+<button type="button" id="cookieOk">Понятно</button>
+</div>
+<script>
+(function () {
+  var KEY = 'cookie-ok';
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  var box = document.getElementById('cookieNote');
+  var sec = document.querySelector('.page-section.active');
+  if (sec && /drone/.test(sec.id)) box.style.setProperty('--cookie-accent', '#ff7733');
+  // на телефоне внизу закреплено меню профиля — встаём над ним
+  function place() {
+    var nav = document.querySelector('.mobile-bnav.active');
+    var h = nav && getComputedStyle(nav).display !== 'none' ? nav.offsetHeight : 0;
+    box.style.bottom = (h + 12) + 'px';
+  }
+  place(); window.addEventListener('resize', place);
+  box.classList.add('show');
+  document.getElementById('cookieOk').addEventListener('click', function () {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    box.classList.remove('show');
+  });
+})();
+</script>
 </body>
 </html>
