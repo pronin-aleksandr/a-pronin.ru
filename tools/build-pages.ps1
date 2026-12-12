@@ -191,6 +191,22 @@ $kbTopics = [ordered]@{
     keys = 'диагностика потребностей в обучении, анализ потребностей, training needs analysis, модель Гилберта, карта действий, DACUM, метод критических инцидентов, модель айсберга, Александр Пронин'
     links = [ordered]@{}
   }
+  'dizayn-obucheniya' = @{
+    h1 = 'Дизайн обучения'
+    lead = 'Модели и принципы, по которым проектируют курсы и программы: от классических ADDIE и Ганье до сценарного обучения.'
+    title = 'Дизайн обучения: ADDIE, SAM, Меррилл, Ганье, ARCS, 4C/ID, таксономия Блума — Александр Пронин'
+    desc = 'Модели проектирования обучения: ADDIE, SAM, первые принципы Меррилла, девять событий Ганье, ARCS, 4C/ID, обратный дизайн, таксономия Блума, сценарное обучение, андрагогика, цикл Колба.'
+    keys = 'дизайн обучения, instructional design, ADDIE, SAM, принципы Меррилла, события Ганье, ARCS, 4C/ID, таксономия Блума, андрагогика, цикл Колба, Александр Пронин'
+    links = [ordered]@{}
+  }
+  'nauka-obucheniya' = @{
+    h1 = 'Наука обучения'
+    lead = 'Что исследования говорят о том, как люди запоминают и осваивают навыки, и как использовать это в корпоративных программах.'
+    title = 'Наука обучения: интервальное повторение, практика извлечения, целенаправленная практика — Александр Пронин'
+    desc = 'Интервальное повторение, практика извлечения, желательные трудности, целенаправленная практика Эрикссона, обучение через моделирование поведения: что говорят исследования и как применять.'
+    keys = 'наука обучения, интервальное повторение, практика извлечения, желательные трудности, целенаправленная практика, моделирование поведения, Александр Пронин'
+    links = [ordered]@{}
+  }
 }
 $kbIndex = @{  h1 = 'База знаний'
   lead = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Каждая страница — один инструмент: когда применять, как работает, типичные ошибки.'
@@ -264,7 +280,7 @@ function Md-Html([string[]]$lines, [string]$topic) {
       $txt = $Matches[1]; $kind = if ($l.StartsWith('- ')) { 'ul' } else { 'ol' }
       if ($list -and $list -ne $kind) { $o.Add("<$list>" + ($items -join '') + "</$list>"); $items = @() }
       $list = $kind
-      if ($related) { $href = Kb-Related $txt $topic; if (-not $href) { throw "Нет страницы для «$txt»" }; $items += '<li><a href="' + $href + '">' + (Html-Esc $txt) + '</a></li>' }
+      if ($related) { $href = Kb-Related $txt $topic; if (-not $href) { Write-Host "  без ссылки (страницы пока нет): $txt"; $items += '<li>' + (Html-Esc $txt) + '</li>' } else { $items += '<li><a href="' + $href + '">' + (Html-Esc $txt) + '</a></li>' } }
       else { $items += '<li>' + (Md-Inline $txt) + '</li>' }
       $i++; continue }
     $para += $l; $i++
@@ -339,12 +355,12 @@ foreach ($topic in $kbTopics.Keys) {
       '<div class="kb-body">' + "`n" + (Md-Html $body $topic) + "`n</div>`n</article>"
     # автор материала из строки курсивом после H1 → contributor в Article
     $contrib = ''; $names = @()
-    $al = $body | Where-Object { $_ -match '^\*Автор[а-яё]* [а-яё ]+? — ' } | Select-Object -First 1
-    $al2 = $body | Where-Object { $_ -match '^\*Изложение — .+ по материалам ' } | Select-Object -First 1
+    $al = $body | Where-Object { $_ -match '^\*Автор[а-яё]*(?: [а-яё ]+?)? — ' } | Select-Object -First 1
+    $al2 = $body | Where-Object { $_ -match '^\*(Изложение — .+ по материалам |Основа — )' } | Select-Object -First 1
     if ($al) {
       # «Авторы модели — Татьяна Сайханова, Ольга Базылева и Нарек Степанян.»; должность после запятой отсекается: имя — два слова с заглавной
       # латинские имена в скобках убираем; «Лайл и Сигне Спенсер» → фамилия переносится на первое имя; допускаем три слова («Дана Гейнс Робинсон»)
-      $parts = @(([regex]::Match(($al -replace '\s*\([^)]*\)', ''), '^\*Автор[а-яё]* [а-яё ]+? — ([^.]+)').Groups[1].Value -split ',| и ') | ForEach-Object { $_.Trim() })
+      $parts = @(([regex]::Match(($al -replace '\s*\([^)]*\)', ''), '^\*Автор[а-яё]*(?: [а-яё ]+?)? — ([^.]+)').Groups[1].Value -replace ' с коллегами', '' -split ',|;| и ') | ForEach-Object { $_.Trim() })
       $names = @(); for ($q = 0; $q -lt $parts.Count; $q++) {
         $pt = $parts[$q]
         if ($pt -cmatch '^\p{Lu}\p{Ll}+$' -and $q + 1 -lt $parts.Count -and $parts[$q + 1] -cmatch '^\p{Lu}\p{Ll}+ (\p{Lu}\p{Ll}+)$') { $pt = "$pt $($Matches[1])" }
@@ -353,9 +369,10 @@ foreach ($topic in $kbTopics.Keys) {
     }
     elseif ($al2) {
       # «Изложение — … по материалам консультанта Ольги Базылевой»: имя в родительном падеже, приводим по словарю
-      $gen = @{ 'Ольги Базылевой' = 'Ольга Базылева' }
+      $gen = [ordered]@{ 'Ольги Базылевой' = 'Ольга Базылева'; 'Николаса Сепеды' = 'Николас Сепеда'; 'Пола Тейлора' = 'Пол Тейлор'; 'Дарлин Расс-Эфт' = 'Дарлин Расс-Эфт'; 'Дэниела Чана' = 'Дэниел Чан' }
       $names = @($gen.Keys | Where-Object { $al2.Contains($_) } | ForEach-Object { $gen[$_] })
     }
+    $names = @($names | ForEach-Object { $_ -replace 'Дрейфусы$', 'Дрейфус' } | Select-Object -Unique)
     if ($names.Count) { $contrib = ",`n      `"contributor`": [" + (($names | ForEach-Object { '{"@type": "Person", "name": ' + (JStr $_) + '}' }) -join ', ') + "]" }
     $extra = ",`n      `"headline`": $(JStr $h1),$($contrib.TrimStart(','))" + $(if ($contrib) { ',' } else { '' }) + "`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$kbPublished`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
     $pages["kb-$topic-$($path.TrimEnd('/').Split('/')[-1])"] = @{
