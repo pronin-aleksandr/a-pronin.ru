@@ -1101,9 +1101,16 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 
 
 /* Меню не уезжает под «← На главную», когда пункты не помещаются по ширине */
-.c-nav ul, .d-nav ul { justify-content: flex-start; }
-.c-nav ul > li:first-child, .d-nav ul > li:first-child { margin-left: auto; }
-.c-nav ul > li:last-child, .d-nav ul > li:last-child { margin-right: auto; }
+/* Меню профиля без горизонтальной прокрутки: пункты сжимаются, а если всё равно не помещаются — переносятся на вторую строку */
+.c-nav ul, .d-nav ul { justify-content: center; flex-wrap: wrap; overflow-x: visible; }
+.c-nav ul li a, .d-nav ul li a { padding-left: 18px; padding-right: 18px; }
+@media (max-width: 1800px) {
+  .c-nav ul li a, .d-nav ul li a { padding-left: 13px; padding-right: 13px; font-size: 11px; letter-spacing: 1.2px; }
+}
+@media (max-width: 1400px) {
+  .c-nav ul { padding-left: 130px; padding-right: 20px; }
+  .c-nav ul li a, .d-nav ul li a { padding-left: 9px; padding-right: 9px; letter-spacing: 1px; }
+}
 
 /* Ensure scan modal is always on top */
 .scan-modal-overlay { z-index: 99999 !important; }
