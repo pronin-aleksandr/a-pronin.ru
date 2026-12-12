@@ -1,6 +1,6 @@
 ﻿# Сборка страниц a-pronin.ru из одного исходника _src/site.html.
 #
-# Сайт — семь отдельных адресов (так поисковики видят консалтинг и дроны как разные страницы):
+# Сайт — семь основных адресов и раздел «База знаний» (/consulting/baza/, статьи из _src/baza/*.md) (так поисковики видят консалтинг и дроны как разные страницы):
 #   /                    заставка
 #   /consulting/         профиль: консалтинг в обучении        /consulting/news/  /consulting/events/
 #   /drone/              профиль: гонки дронов                 /drone/news/       /drone/events/
@@ -111,13 +111,165 @@ $hashRedirect = @'
 </script>
 '@.Replace("`r`n", "`n")
 
+# ── База знаний: /consulting/baza/ ─────────────────────────────────────────────
+# Статьи лежат в _src/baza/<тема>/NN-<адрес>.md. В начале файла: «# Заголовок» и абзац «**Для выкладки.** Адрес: … Title: «…». Description: «…».»
+# Этот абзац на сайт не выводится. Все страницы базы собираются из одного блока <!--@region baza--> в _src/site.html.
+$kbPublished = '2026-12-12'
+$kbPublishedRu = '12 декабря 2026'
+$kbTopics = [ordered]@{
+  'ocenka-obucheniya' = @{
+    h1 = 'Оценка эффективности обучения'
+    lead = 'Пять моделей оценки обучения и способ выбрать подходящую под задачу: от четырёх уровней Киркпатрика до расчёта ROI.'
+    title = 'Оценка эффективности обучения: модели Киркпатрика, Филлипса, Бринкерхоффа, Кауфмана, Андерсона — Александр Пронин'
+    desc = 'Пять моделей оценки эффективности обучения персонала и как выбрать подходящую: четыре уровня Киркпатрика, ROI по Филлипсу, метод успешных случаев, модели Кауфмана и Андерсона.'
+    keys = 'оценка эффективности обучения, модель Киркпатрика, ROI обучения, модель Филлипса, метод Бринкерхоффа, модель Кауфмана, модель Андерсона'
+  }
+}
+$kbIndex = @{
+  h1 = 'База знаний'
+  lead = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Каждая страница — один инструмент: когда применять, как работает, типичные ошибки.'
+  title = 'База знаний по корпоративному обучению и развитию персонала — Александр Пронин'
+  desc = 'Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Когда применять, как работает, типичные ошибки.'
+  keys = 'база знаний, корпоративное обучение, T&D, L&D, оценка эффективности обучения, модели обучения, Александр Пронин'
+}
+# ключевые слова в тексте ссылки → адрес статьи (для блоков «Связанные инструменты» и таблиц)
+$kbLinkWords = [ordered]@{ 'Киркпатрик' = 'model-kirkpatrika'; 'Филлипс' = 'model-fillipsa-roi'; 'Бринкерхофф' = 'model-brinkerhoffa'; 'Кауфман' = 'model-kaufmana'; 'Андерсон' = 'model-andersona'; 'выбрать' = 'kak-vybrat-model' }
+
+function Html-Esc([string]$t) { return $t.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;') }
+function Md-Inline([string]$t) {
+  $t = Html-Esc $t
+  $t = [regex]::Replace($t, '\*\*(.+?)\*\*', '<strong>$1</strong>')
+  $t = [regex]::Replace($t, '\[([^\]]+)\]\((https?://[^)\s]+)\)', '<a href="$2" rel="noopener" target="_blank">$1</a>')
+  return $t
+}
+function Kb-Slug([string]$text, [string]$topic) {
+  foreach ($w in $kbLinkWords.Keys) { if ($text -match $w) { return "/consulting/baza/$topic/$($kbLinkWords[$w])/" } }
+  return $null
+}
+function Md-Formula([string]$tex) {
+  # поддерживается вид «X = \frac{A}{B} \times 100\%» — выводится дробью на HTML, без сырого LaTeX
+  $t = [regex]::Replace($tex.Trim(), '\\text\{([^}]*)\}', '$1')
+  $m = [regex]::Match($t, '^(.*?)=\s*\\frac\{([^{}]*)\}\{([^{}]*)\}\s*(.*)$')
+  if (-not $m.Success) { throw "Формула не распознана: $tex" }
+  $tail = $m.Groups[4].Value.Replace('\times', '×').Replace('\%', '%').Trim()
+  return '<div class="kb-formula" role="math" aria-label="' + (Html-Esc ($m.Groups[1].Value.Trim() + ' = (' + $m.Groups[2].Value.Trim() + ') / (' + $m.Groups[3].Value.Trim() + ') ' + $tail)) + '">' +
+    '<span>' + (Html-Esc $m.Groups[1].Value.Trim()) + ' =</span><span class="kb-frac"><span>' + (Html-Esc $m.Groups[2].Value.Trim().Replace(' - ', ' − ')) + '</span><span>' + (Html-Esc $m.Groups[3].Value.Trim()) + '</span></span><span>' + (Html-Esc $tail) + '</span></div>'
+}
+function Md-Html([string[]]$lines, [string]$topic) {
+  $o = New-Object System.Collections.Generic.List[string]
+  $para = @(); $list = $null; $items = @(); $related = $false; $i = 0
+  while ($i -lt $lines.Count) {
+    $l = $lines[$i].TrimEnd()
+    if ($list -and -not ($l -match '^(- |\d+\. )')) { $o.Add("<$list>" + ($items -join '') + "</$list>"); $list = $null; $items = @() }
+    if ($l -eq '') { if ($para.Count) { $txt = ($para -join ' '); $src = $txt -match 'bitobe\.ru'
+        if ($src -and $related) { $o.Add('</div>'); $related = $false }
+        $o.Add($(if ($src) { '<p class="kb-source">' } else { '<p>' }) + (Md-Inline $txt) + '</p>'); $para = @() }; $i++; continue }
+    if ($l -match '^## (.+)$') {
+      if ($related) { $o.Add('</div>'); $related = $false }
+      if ($Matches[1] -eq 'Связанные инструменты') { $o.Add('<div class="kb-related">'); $related = $true }
+      $o.Add('<h2>' + (Md-Inline $Matches[1]) + '</h2>'); $i++; continue }
+    if ($l -match '^```') {
+      $buf = @(); $i++; while ($i -lt $lines.Count -and -not ($lines[$i] -match '^```')) { $buf += $lines[$i]; $i++ }; $i++
+      $o.Add((Md-Formula ($buf -join ' '))); continue }
+    if ($l -match '^\|') {
+      $rows = @(); while ($i -lt $lines.Count -and $lines[$i] -match '^\|') { $rows += $lines[$i].Trim(); $i++ }
+      $cells = { param($r) ($r.Trim('|').Split('|') | % { $_.Trim() }) }
+      $t = '<div class="kb-table"><table><thead><tr>' + ((& $cells $rows[0] | % { '<th>' + (Md-Inline $_) + '</th>' }) -join '') + '</tr></thead><tbody>'
+      foreach ($r in $rows[2..($rows.Count - 1)]) {
+        $c = @(& $cells $r); $first = Md-Inline $c[0]
+        $href = if ($c[0] -match '^[А-ЯЁ][а-яё]+$') { Kb-Slug $c[0] $topic } else { $null }
+        if ($href) { $first = '<a href="' + $href + '">' + $first + '</a>' }
+        $t += '<tr><td>' + $first + '</td>' + (($c[1..($c.Count - 1)] | % { '<td>' + (Md-Inline $_) + '</td>' }) -join '') + '</tr>'
+      }
+      $o.Add($t + '</tbody></table></div>'); continue }
+    if ($l -match '^- (.+)$' -or $l -match '^\d+\. (.+)$') {
+      $txt = $Matches[1]; $kind = if ($l.StartsWith('- ')) { 'ul' } else { 'ol' }
+      if ($list -and $list -ne $kind) { $o.Add("<$list>" + ($items -join '') + "</$list>"); $items = @() }
+      $list = $kind
+      if ($related) { $href = Kb-Slug $txt $topic; if (-not $href) { throw "Нет страницы для «$txt»" }; $items += '<li><a href="' + $href + '">' + (Html-Esc $txt) + '</a></li>' }
+      else { $items += '<li>' + (Md-Inline $txt) + '</li>' }
+      $i++; continue }
+    $para += $l; $i++
+  }
+  if ($list) { $o.Add("<$list>" + ($items -join '') + "</$list>") }
+  if ($para.Count) { $o.Add('<p>' + (Md-Inline ($para -join ' ')) + '</p>') }
+  if ($related) { $o.Add('</div>') }
+  return ($o -join "`n")
+}
+function Kb-Crumbs($list) {
+  $parts = @('<a href="/">Александр Пронин</a>', '<a href="/consulting/">Консалтинг</a>')
+  for ($j = 0; $j -lt $list.Count; $j++) { $parts += $(if ($j -eq $list.Count - 1) { Html-Esc $list[$j][0] } else { '<a href="' + $list[$j][1] + '">' + (Html-Esc $list[$j][0]) + '</a>' }) }
+  return '<nav class="kb-crumbs" aria-label="Хлебные крошки">' + ($parts -join '<span>/</span>') + '</nav>'
+}
+function Kb-Card([int]$n, [string]$href, [string]$title, [string]$desc) {
+  return '<a class="kb-card" href="' + $href + '"><div class="kb-card-num">' + $n.ToString('00') + '</div><div class="kb-card-title">' + (Html-Esc $title) + '</div><div class="kb-card-desc">' + (Html-Esc $desc) + '</div><div class="kb-card-more">Читать →</div></a>'
+}
+function Kb-Node([string]$type, [string]$url, [string]$name, [string]$desc, [string]$extra) {
+  return "{`n      `"@type`": `"$type`",`n      `"@id`": `"$url`",`n      `"url`": `"$url`",`n      `"name`": $(JStr $name),`n      `"description`": $(JStr $desc),`n      `"inLanguage`": `"ru`"$extra`n    }"
+}
+
+$crBaza = @('База знаний', '/consulting/baza/')
+$topicCards = @()
+$tn = 0
+foreach ($topic in $kbTopics.Keys) {
+  $T = $kbTopics[$topic]; $tn++
+  $tpath = "/consulting/baza/$topic/"
+  $crTopic = @($T.h1, $tpath)
+  $cards = @(); $listLd = @(); $n = 0
+  foreach ($f in (Get-ChildItem (Join-Path $Root "_src/baza/$topic") -Filter '*.md' | Sort-Object Name)) {
+    $md = [IO.File]::ReadAllText($f.FullName, $u8).Replace("`r`n", "`n").Split("`n")
+    $h1 = ($md[0] -replace '^#\s+', '').Trim()
+    $metaLine = ($md | Where-Object { $_ -like '`*`*Для выкладки.`*`**' } | Select-Object -First 1)
+    if (-not $metaLine) { throw "$($f.Name): нет блока «Для выкладки»" }
+    $path = [regex]::Match($metaLine, 'Адрес:\s*(\S+?)\.?\s+Title').Groups[1].Value
+    $title = [regex]::Match($metaLine, 'Title:\s*«(.+?)»\.\s*Description').Groups[1].Value
+    $desc = [regex]::Match($metaLine, 'Description:\s*«(.+)»').Groups[1].Value
+    if (-not ($path -and $title -and $desc)) { throw "$($f.Name): не разобран блок «Для выкладки»" }
+    if (-not $path.StartsWith($tpath)) { throw "$($f.Name): адрес $path вне темы $tpath" }
+    $body = $md | Select-Object -Skip 1 | Where-Object { $_ -ne $metaLine -and $_.Trim() -ne '---' }
+    $n++
+    $url = $site + $path
+    $html = (Kb-Crumbs @($crBaza, $crTopic, @($h1, $path))) + "`n<article>`n<h1>" + (Html-Esc $h1) + "</h1>`n" +
+      '<div class="kb-meta">Александр Пронин · <time datetime="' + $kbPublished + '">' + $kbPublishedRu + '</time></div>' + "`n" +
+      '<div class="kb-body">' + "`n" + (Md-Html $body $topic) + "`n</div>`n</article>"
+    $extra = ",`n      `"headline`": $(JStr $h1),`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$kbPublished`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
+    $pages["kb-$topic-$($path.TrimEnd('/').Split('/')[-1])"] = @{
+      path = $path; out = $path.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; ogtype = 'article'; kb = $true
+      crumbs = @(@('Консалтинг', '/consulting/'), $crBaza, $crTopic, @($h1, $path))
+      title = $title; desc = $desc; keys = ''; content = $html; node = (Kb-Node 'Article' $url $title $desc $extra)
+    }
+    $cards += Kb-Card $n $path $h1 $desc
+    $listLd += '{"@type": "ListItem", "position": ' + $n + ', "url": "' + $url + '", "name": ' + (JStr $h1) + '}'
+  }
+  $html = (Kb-Crumbs @($crBaza, $crTopic)) + "`n<h1>" + (Html-Esc $T.h1) + "</h1>`n" + '<p class="kb-lead">' + (Html-Esc $T.lead) + "</p>`n" + '<div class="kb-cards">' + "`n" + ($cards -join "`n") + "`n</div>"
+  $extra = ",`n      `"isPartOf`": { `"@id`": `"$site/consulting/baza/`" },`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"mainEntity`": { `"@type`": `"ItemList`", `"itemListElement`": [$($listLd -join ', ')] }"
+  $pages["kb-$topic"] = @{
+    path = $tpath; out = $tpath.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; kb = $true
+    crumbs = @(@('Консалтинг', '/consulting/'), $crBaza, $crTopic)
+    title = $T.title; desc = $T.desc; keys = $T.keys; content = $html; node = (Kb-Node 'CollectionPage' ($site + $tpath) $T.title $T.desc $extra)
+  }
+  $topicCards += Kb-Card $tn $tpath $T.h1 $T.lead
+}
+$html = (Kb-Crumbs @(, $crBaza)) + "`n<h1>" + (Html-Esc $kbIndex.h1) + "</h1>`n" + '<p class="kb-lead">' + (Html-Esc $kbIndex.lead) + "</p>`n" + '<div class="kb-cards">' + "`n" + ($topicCards -join "`n") + "`n</div>"
+$pages['kb'] = @{
+  path = '/consulting/baza/'; out = 'consulting/baza/index.html'; img = $imgC; region = 'baza'; kb = $true
+  crumbs = @(@('Консалтинг', '/consulting/'), $crBaza)
+  title = $kbIndex.title; desc = $kbIndex.desc; keys = $kbIndex.keys; content = $html
+  node = (Kb-Node 'CollectionPage' "$site/consulting/baza/" $kbIndex.title $kbIndex.desc ",`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"about`": { `"@id`": `"$site/#person`" }")
+}
+
 foreach ($key in $pages.Keys) {
   $p = $pages[$key]
   $url = $site + $p.path
-  $know = if ($key -like '*consulting') { $personC } elseif ($key -like '*drone') { $personD } else { $personAll }
+  $rk = if ($p.region) { $p.region } else { $key }
+  $know = if ($key -like '*consulting' -or $p.kb) { $personC } elseif ($key -like '*drone') { $personD } else { $personAll }
   $crumbs = @('{"@type": "ListItem", "position": 1, "name": "Александр Пронин", "item": "' + $site + '/"}')
   $pos = 2
   foreach ($c in $p.crumbs) { $crumbs += '{"@type": "ListItem", "position": ' + $pos + ', "name": ' + (JStr $c[0]) + ', "item": "' + $site + $c[1] + '"}'; $pos++ }
+  $node = if ($p.node) { $p.node } else {
+    $mainEnt = if ($p.type -eq 'ProfilePage') { ",`n      `"mainEntity`": { `"@id`": `"$site/#person`" }" } else { '' }
+    Kb-Node $p.type $url $p.title $p.desc (",`n      `"about`": { `"@id`": `"$site/#person`" }" + $mainEnt)
+  }
   $ld = @"
 <script type="application/ld+json">
 {
@@ -139,15 +291,7 @@ foreach ($key in $pages.Keys) {
       "sameAs": ["https://companies.rbc.ru/experts/25902/aleksandr-pronin/", "https://bitobe.ru/team/4573/", "https://vk.com/sansei4", "https://t.me/Pronin_A_S"],
       $know
     },
-    {
-      "@type": "$($p.type)",
-      "@id": "$url",
-      "url": "$url",
-      "name": $(JStr $p.title),
-      "description": $(JStr $p.desc),
-      "inLanguage": "ru",
-      "about": { "@id": "$site/#person" }$(if ($p.type -eq 'ProfilePage') { ",`n      `"mainEntity`": { `"@id`": `"$site/#person`" }" })
-    },
+    $node,
     {
       "@type": "BreadcrumbList",
       "itemListElement": [$($crumbs -join ', ')]
@@ -159,14 +303,14 @@ foreach ($key in $pages.Keys) {
   $head = @"
 <title>$(Esc $p.title)</title>
 <meta name="description" content="$(Esc $p.desc)"/>
-<meta name="keywords" content="$(Esc $p.keys)"/>
+$(if ($p.keys) { "<meta name=`"keywords`" content=`"$(Esc $p.keys)`"/>" } else { "<!-- -->" })
 <meta name="author" content="Александр Пронин"/>
 <link rel="canonical" href="$url"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-<meta property="og:type" content="profile"/>
+<meta property="og:type" content="$(if ($p.ogtype) { $p.ogtype } else { 'profile' })"/>
 <meta property="og:locale" content="ru_RU"/>
 <meta property="og:site_name" content="Александр Пронин"/>
 <meta property="og:title" content="$(Esc $p.title)"/>
@@ -178,32 +322,34 @@ foreach ($key in $pages.Keys) {
 <meta name="twitter:card" content="summary_large_image"/>
 $ld
 "@.Replace("`r`n", "`n")
+  $head = $head.Replace("<!-- -->`n", "")
   if ($key -eq 'home') { $head = $head + "`n" + $hashRedirect.TrimEnd("`n") }
   if ($metrikaId) { $head = $head + "`n" + $metrika.Replace("`r`n", "`n").Replace('COUNTER_ID', $metrikaId).TrimEnd("`n") }
 
   $s = $src.Replace('<!--@HEAD-->', $head.TrimEnd("`n"))
   # блоки других страниц убираем
   $s = [regex]::Replace($s, '<!--@region (\S+)-->\n?([\s\S]*?)<!--@end-->\n?', {
-      param($m) if ($m.Groups[1].Value -eq $key) { $m.Groups[2].Value } else { '' } })
+      param($m) if ($m.Groups[1].Value -eq $rk) { $m.Groups[2].Value } else { '' } })
   # своя страница сразу открыта, без JS
   if ($key -ne 'home') {
-    $s = [regex]::Replace($s, '(<div class="page-section[^"]*)(" id="' + [regex]::Escape($key) + '")', '$1 active$2')
-    $s = [regex]::Replace($s, '(class="back-btn)(" id="back-' + [regex]::Escape($key) + '")', '$1 visible$2')
-    $s = [regex]::Replace($s, '(class="mobile-bnav [^"]*)(" id="bnav-' + [regex]::Escape($key) + '")', '$1 active$2')
+    $s = [regex]::Replace($s, '(<div class="page-section[^"]*)(" id="' + [regex]::Escape($rk) + '")', '$1 active$2')
+    $s = [regex]::Replace($s, '(class="back-btn)(" id="back-' + [regex]::Escape($rk) + '")', '$1 visible$2')
+    $s = [regex]::Replace($s, '(class="mobile-bnav [^"]*)(" id="bnav-' + [regex]::Escape($rk) + '")', '$1 active$2')
   }
+  if ($p.content) { $s = $s.Replace('<!--@BAZA-->', $p.content) }
   $s = $s.Replace("<!DOCTYPE html>`n", "<!DOCTYPE html>`n<!-- Сгенерировано скриптом tools/build-pages.ps1 из _src/site.html. Руками не править: правки делать в _src/site.html и пересобрать. -->`n")
   if ($s.Contains('<!--@')) { throw "В $key остались метки сборки" }
   $out = Join-Path $Root $p.out
   New-Item -ItemType Directory -Force (Split-Path -Parent $out) | Out-Null
   [IO.File]::WriteAllText($out, $s, $u8)
-  Write-Output ("{0,-18} {1,-22} {2,7:N0} байт" -f $key, $p.path, $u8.GetByteCount($s))
+  Write-Output ("{0,-18} {1,-50} {2,7:N0} байт" -f $key, $p.path, $u8.GetByteCount($s))
 }
 
 # sitemap.xml
 $today = (Get-Date).ToString('yyyy-MM-dd')
 $sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n"
 foreach ($key in $pages.Keys) {
-  $pr = if ($key -eq 'home') { '1.0' } elseif ($key -in 'consulting', 'drone') { '0.9' } else { '0.7' }
+  $pr = if ($key -eq 'home') { '1.0' } elseif ($key -in 'consulting', 'drone') { '0.9' } elseif ($pages[$key].kb) { '0.8' } else { '0.7' }
   $cf = if ($key -like 'news-*' -or $key -like 'events-*') { 'weekly' } else { 'monthly' }
   $sm += "  <url>`n    <loc>$site$($pages[$key].path)</loc>`n    <lastmod>$today</lastmod>`n    <changefreq>$cf</changefreq>`n    <priority>$pr</priority>`n  </url>`n"
 }

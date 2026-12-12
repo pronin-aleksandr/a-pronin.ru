@@ -981,6 +981,56 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 }
 
 
+/* ── База знаний (/consulting/baza/) ── */
+.kb { max-width: 860px; }
+.kb-crumbs { font: 500 11px/1.6 'Inter', sans-serif; letter-spacing: 0.5px; color: var(--c-muted, #6b6b6b); margin-bottom: 28px; }
+.kb-crumbs a { color: #a8892f; text-decoration: none; }
+.kb-crumbs a:hover { text-decoration: underline; }
+.kb-crumbs span { margin: 0 8px; opacity: 0.5; }
+.kb h1 { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 600; line-height: 1.2; color: #0f1923; margin-bottom: 14px; }
+.kb-meta { font: 500 11px 'Inter', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #a8892f; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid rgba(200,168,75,0.3); }
+.kb-lead { font-size: 19px; line-height: 1.65; color: #2c2c2c; margin-bottom: 40px; max-width: 720px; }
+.kb-body { font-size: 17px; line-height: 1.75; color: #2c2c2c; max-width: 720px; }
+.kb-body p { margin: 0 0 18px; }
+.kb-body h2 { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 600; color: #0f1923; margin: 46px 0 16px; }
+.kb-body ul, .kb-body ol { margin: 0 0 22px; padding-left: 24px; }
+.kb-body li { margin-bottom: 8px; padding-left: 4px; }
+.kb-body ul li::marker { color: #c8a84b; }
+.kb-body ol li::marker { color: #a8892f; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; }
+.kb-body strong { color: #0f1923; font-weight: 500; }
+.kb-body a { color: #a8892f; text-underline-offset: 3px; }
+.kb-table { overflow-x: auto; margin: 8px 0 28px; max-width: 860px; }
+.kb-table table { border-collapse: collapse; width: 100%; min-width: 620px; font: 400 14px/1.5 'Inter', sans-serif; background: #fff; }
+.kb-table th { background: #0f1923; color: #e8c96a; text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 12px 14px; }
+.kb-table td { padding: 12px 14px; border-bottom: 1px solid rgba(200,168,75,0.25); vertical-align: top; color: #2c2c2c; }
+.kb-table td:first-child { font-weight: 600; color: #0f1923; white-space: nowrap; }
+.kb-formula { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 10px 0 26px; padding: 26px 20px; background: #fff; border-left: 3px solid #c8a84b; font-size: 18px; color: #0f1923; }
+.kb-frac { display: inline-flex; flex-direction: column; align-items: center; text-align: center; }
+.kb-frac > span:first-child { padding: 0 8px 6px; border-bottom: 1.5px solid #0f1923; }
+.kb-frac > span:last-child { padding: 6px 8px 0; }
+.kb-related { margin: 48px 0 0; padding: 28px 30px; background: #ede6d8; }
+.kb-related h2 { margin-top: 0; font-size: 20px; }
+.kb-related ul { list-style: none; padding: 0; margin: 0; }
+.kb-related li { padding: 0; margin: 0 0 10px; }
+.kb-related a { color: #0f1923; text-decoration: none; border-bottom: 1px solid rgba(200,168,75,0.6); }
+.kb-related a::after { content: ' →'; color: #c8a84b; }
+.kb-source { margin-top: 28px; font-size: 15px; color: var(--c-muted, #6b6b6b); }
+.kb-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.kb-card { display: block; padding: 26px 26px 24px; background: #fff; border: 1px solid rgba(200,168,75,0.3); text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+.kb-card:hover { border-color: #c8a84b; transform: translateY(-2px); }
+.kb-card-num { font: 600 11px 'Inter', sans-serif; letter-spacing: 1.5px; color: #c8a84b; margin-bottom: 10px; }
+.kb-card-title { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 600; line-height: 1.3; color: #0f1923; margin-bottom: 10px; }
+.kb-card-desc { font-size: 15px; line-height: 1.6; color: #2c2c2c; }
+.kb-card-more { margin-top: 14px; font: 600 10px 'Inter', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #a8892f; }
+@media (max-width: 700px) {
+  #baza .container { padding: 32px 22px 90px !important; }
+  .kb h1 { font-size: 29px; }
+  .kb-lead { font-size: 17px; }
+  .kb-body { font-size: 16px; }
+  .kb-cards { grid-template-columns: 1fr; }
+  .kb-related { padding: 22px 20px; }
+  .kb-formula { font-size: 15px; padding: 20px 12px; }
+}
 /* Scrollspy active state */
 .c-nav ul li a.spy-active { color: var(--c-gold, #c8a84b) !important; }
 .d-nav ul li a.spy-active { color: var(--d-orange, #ff5500) !important; }
@@ -1102,6 +1152,7 @@ a.back-btn { text-decoration: none; }
 <ul>
 <li><a href="/consulting/news/" style="color:#c8a84b;">Новости</a></li>
 <li><a href="/consulting/events/" style="color:#c8a84b;">Мероприятия</a></li>
+<li><a href="/consulting/baza/" style="color:#c8a84b;">База знаний</a></li>
 <li style="width:1px;background:rgba(200,168,75,0.25);margin:14px 6px;padding:0;pointer-events:none;"></li>
 <li><a href="#c-comp">Компетенции</a></li>
 <li><a href="#c-edu">Образование</a></li>
@@ -1702,6 +1753,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <li style="width:1px;background:rgba(255,255,255,0.15);align-self:stretch;margin:8px 4px;flex-shrink:0;"></li>
 <li><button onclick="showSection('news-consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,168,75,0.9);white-space:nowrap;">Новости</button></li>
 <li><button onclick="showSection('events-consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,168,75,0.9);white-space:nowrap;">Мероприятия</button></li>
+<li><a href="/consulting/baza/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">База знаний</a></li>
 </ul>
 </div>
 <!--@end-->
@@ -1711,6 +1763,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><button onclick="showSection('consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);">← Профиль</button></li>
 <li><button onclick="showSection('events-consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);">Мероприятия →</button></li>
+<li><a href="/consulting/baza/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">База знаний</a></li>
 </ul>
 </div>
 <!--@end-->
@@ -1720,6 +1773,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><button onclick="showSection('consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);">← Профиль</button></li>
 <li><button onclick="showSection('news-consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);">← Новости</button></li>
+<li><a href="/consulting/baza/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">База знаний</a></li>
 </ul>
 </div>
 <!--@end-->
@@ -1766,6 +1820,8 @@ window.addEventListener('DOMContentLoaded', function() {
 <button onclick="showSection('consulting')">← Профиль</button>
 <span class="sep"></span>
 <button onclick="showSection('events-consulting')">Мероприятия →</button>
+<span class="sep"></span>
+<a href="/consulting/baza/">База знаний</a>
 </nav>
 <div class="container" style="padding-top:72px;padding-bottom:80px;">
 <div class="sec-header" style="margin-bottom:48px;">
@@ -1776,7 +1832,34 @@ window.addEventListener('DOMContentLoaded', function() {
 </div>
 </div>
 <!--@end-->
-<!-- ══ NEWS — DRONE ════════════════════════════════════════ -->
+<!--@region baza-->
+<!-- ══ БАЗА ЗНАНИЙ — CONSULTING (шаблон для всех страниц /consulting/baza/…; содержимое подставляет сборка из _src/baza/) ══ -->
+<div class="mobile-bnav bnav-consulting" id="bnav-baza">
+<ul>
+<li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
+<li><a href="/consulting/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);display:flex;align-items:center;text-decoration:none;">← Профиль</a></li>
+<li><a href="/consulting/news/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Новости</a></li>
+<li><a href="/consulting/events/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Мероприятия</a></li>
+<li><a href="/consulting/baza/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">База знаний</a></li>
+</ul>
+</div>
+<div class="page-section page-c" id="baza" style="background:var(--cream,#f5f0e8);min-height:100vh;">
+<nav class="cross-nav cross-nav-c">
+<a class="nav-accent" href="/">← На главную</a>
+<span class="sep"></span>
+<a href="/consulting/">← Профиль</a>
+<span class="sep"></span>
+<a href="/consulting/news/">Новости</a>
+<span class="sep"></span>
+<a href="/consulting/events/">Мероприятия</a>
+<span class="sep"></span>
+<a href="/consulting/baza/">База знаний</a>
+</nav>
+<div class="container kb" style="padding-top:56px;padding-bottom:80px;">
+<!--@BAZA-->
+</div>
+</div>
+<!--@end--><!-- ══ NEWS — DRONE ════════════════════════════════════════ -->
 <!--@region news-drone-->
 <div class="page-section page-d" id="news-drone" style="background:#0e0e12;min-height:100vh;">
 <nav class="cross-nav cross-nav-d">
@@ -1804,6 +1887,8 @@ window.addEventListener('DOMContentLoaded', function() {
 <button onclick="showSection('consulting')">← Профиль</button>
 <span class="sep"></span>
 <button onclick="showSection('news-consulting')">Новости →</button>
+<span class="sep"></span>
+<a href="/consulting/baza/">База знаний</a>
 </nav>
 <div class="container" style="padding-top:72px;padding-bottom:80px;">
 <div class="sec-header" style="margin-bottom:48px;">
