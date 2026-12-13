@@ -1017,7 +1017,20 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 .kb-body p.kb-author { font-size: 15px; color: var(--c-muted, #6b6b6b); padding-left: 16px; border-left: 2px solid #c8a84b; margin-bottom: 26px; }
 .kb-source { margin-top: 28px; font-size: 15px; color: var(--c-muted, #6b6b6b); }
 .kb-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-.kb h2.kb-group { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 600; color: #0f1923; margin: 44px 0 18px; }
+.svc-cards { grid-template-columns: repeat(3, 1fr); }
+.kb-service { margin-top: 40px; padding: 20px 24px; background: #0f1923; color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.6; }
+.kb-service a { color: #e8c96a; text-decoration: none; border-bottom: 1px solid rgba(232,201,106,0.5); }
+.kb-service a::after { content: ' →'; }
+.svc-cta { margin: 6px 0 34px; }
+.svc-btn { display: inline-block; padding: 16px 30px; background: #0f1923; color: #e8c96a !important; font: 600 12px 'Inter', sans-serif; letter-spacing: 1.8px; text-transform: uppercase; text-decoration: none; border: 1px solid #c8a84b; transition: background 0.2s, color 0.2s; }
+.svc-btn:hover { background: #c8a84b; color: #0f1923 !important; }
+.svc .kb-lead { margin-bottom: 28px; }
+.svc-quote { margin: 8px 0 26px; padding: 22px 26px; background: #fff; border-left: 3px solid #c8a84b; }
+.svc-quote p { font-family: 'Lora', serif; font-style: italic; font-size: 18px; margin: 0 0 10px; color: #0f1923; }
+.svc-quote cite { font: 400 13px/1.5 'Inter', sans-serif; font-style: normal; color: var(--c-muted, #6b6b6b); }
+.svc-faq h3 { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 600; color: #0f1923; margin: 22px 0 6px; }
+.svc-faq p { margin-bottom: 8px; }
+@media (max-width: 1000px) { .svc-cards { grid-template-columns: 1fr 1fr; } }.kb h2.kb-group { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 600; color: #0f1923; margin: 44px 0 18px; }
 .kb h2.kb-group:first-of-type { margin-top: 8px; }
 .kb-card { display: block; padding: 26px 26px 24px; background: #fff; border: 1px solid rgba(200,168,75,0.3); text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
 .kb-card:hover { border-color: #c8a84b; transform: translateY(-2px); }
@@ -1030,7 +1043,7 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
   .kb h1 { font-size: 29px; }
   .kb-lead { font-size: 17px; }
   .kb-body { font-size: 16px; }
-  .kb-cards { grid-template-columns: 1fr; }
+  .kb-cards, .svc-cards { grid-template-columns: 1fr; }
   .kb-related { padding: 22px 20px; }
   .kb-formula { font-size: 15px; padding: 20px 12px; }
 }
@@ -1166,6 +1179,7 @@ a.back-btn { text-decoration: none; }
 <li><a href="/consulting/baza/" style="color:#c8a84b;">База знаний</a></li>
 <li style="width:1px;background:rgba(200,168,75,0.25);margin:14px 6px;padding:0;pointer-events:none;"></li>
 <li><a href="#c-comp">Компетенции</a></li>
+<li><a href="#c-services">Услуги</a></li>
 <li><a href="#c-edu">Образование</a></li>
 <li><a href="#c-awards">Благодарности</a></li>
 <li><a href="#c-press">СМИ</a></li>
@@ -1188,10 +1202,19 @@ a.back-btn { text-decoration: none; }
 </div>
 </div>
 </div>
+<!-- Услуги (карточки подставляет сборка из _src/uslugi/) -->
+<div class="c-section" id="c-services">
+<div class="container">
+<div class="sec-header"><span class="sec-num">02</span><h2 class="sec-title">Услуги</h2></div>
+<div class="kb-cards svc-cards">
+<!--@SERVICES-->
+</div>
+</div>
+</div>
 <!-- Образование -->
 <div class="c-section" id="c-edu">
 <div class="container">
-<div class="sec-header"><span class="sec-num">02</span><h2 class="sec-title">Образование</h2></div>
+<div class="sec-header"><span class="sec-num">03</span><h2 class="sec-title">Образование</h2></div>
 <div class="edu-list">
 <div class="edu-item">
 <div class="edu-year">СПбГЭУ</div>
@@ -1211,7 +1234,7 @@ a.back-btn { text-decoration: none; }
 <!-- Благодарности -->
 <div class="c-section" id="c-awards">
 <div class="container">
-<div class="sec-header"><span class="sec-num">03</span><h2 class="sec-title">Благодарности и сертификаты</h2></div>
+<div class="sec-header"><span class="sec-num">04</span><h2 class="sec-title">Благодарности и сертификаты</h2></div>
 <div class="awards-grid">
 <div class="award-card" onclick="openScan('/docs/scans/blagodarnost-rebko-final-luchshij-proekt-vypusknika-prezidentskoj-programmy-2026-pronin-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность директора Корпоративного университета СПб Э.М.Ребко за участие в проведении финала конкурса «Лучший проект выпускника Президентской программы Санкт-Петербурга 2026»</p><a class="award-link" href="/docs/blagodarnost-rebko-final-luchshij-proekt-vypusknika-prezidentskoj-programmy-2026-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
 <div class="award-card" onclick="openScan('/docs/scans/bitobe-otzyv-promsvyazbank-litvinova-2025-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарственное письмо ПАО «Промсвязьбанк» за успешную реализацию программы «Драйверы развития» для развития культуры непрерывного обучения</p><a class="award-link" href="/docs/bitobe-otzyv-promsvyazbank-litvinova-2025.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
@@ -1231,7 +1254,7 @@ a.back-btn { text-decoration: none; }
 <!-- СМИ -->
 <div class="c-section" id="c-press">
 <div class="container">
-<div class="sec-header"><span class="sec-num">04</span><h2 class="sec-title">Публикации в СМИ</h2></div>
+<div class="sec-header"><span class="sec-num">05</span><h2 class="sec-title">Публикации в СМИ</h2></div>
 <div class="press-grid"><a class="press-card press-card-extra" href="https://companies.rbc.ru/news/mlRSCELYPX/hr-kompetentsii-dlya-rukovoditelej-zachem-biznesu-obuchat-upravlentsev/" target="_blank"><span class="press-outlet">РБК</span><span class="press-title">HR-компетенции для руководителей: зачем бизнесу обучать управленцев</span><span class="press-arrow">→</span></a><a class="press-card press-card-extra" href="https://companies.rbc.ru/news/vE03g8fNyb/kak-izmeryat-effektivnost-obucheniya/" target="_blank"><span class="press-outlet">РБК</span><span class="press-title">Как измерять эффективность обучения</span><span class="press-arrow">→</span></a><a class="press-card press-card-extra" href="https://companies.rbc.ru/news/qNfEYQgnSf/trendyi-korporativnogo-obucheniya-2026-proverka-na-prochnost/" target="_blank"><span class="press-outlet">РБК</span><span class="press-title">Тренды корпоративного обучения 2026. Проверка на прочность</span><span class="press-arrow">→</span></a><a class="press-card press-card-extra" href="https://companies.rbc.ru/news/ACo29sfutI/metakompetentsii-liderov-stali-strategicheskim-preimuschestvom-dlya-kompanij/" target="_blank"><span class="press-outlet">РБК</span><span class="press-title">Метакомпетенции лидеров стали стратегическим преимуществом для компаний</span><span class="press-arrow">→</span></a><a class="press-card press-card-extra" href="https://companies.rbc.ru/news/eTitAYLaze/o-sotrudnikotsentrichnosti-bez-illyuzij-chto-polezno-znat-rukovoditelyu/" target="_blank"><span class="press-outlet">РБК</span><span class="press-title">О сотрудникоцентричности без иллюзий: что полезно знать руководителю</span><span class="press-arrow">→</span></a><a class="press-card press-card-extra" href="https://companies.rbc.ru/news/32WWeuKsy9/pochemu-korporativnoe-obuchenie-stalo-strategicheskim-aktivom/" target="_blank"><span class="press-outlet">РБК</span><span class="press-title">Почему корпоративное обучение стало стратегическим активом</span><span class="press-arrow">→</span></a><a class="press-card press-card-extra" href="https://companies.rbc.ru/news/k3tVT8ROIi/razrabotannaya-bitobe-metodologiya-pomogla-ustanovit-rekord-rossii/" style="display:none" target="_blank"><span class="press-outlet">РБК</span><span class="press-title">Разработанная BITOBE методология помогла установить рекорд России</span><span class="press-arrow">→</span></a><a class="press-card press-card-extra" href="https://abn.agency/2025/10/21/na-konferenczii-noteh-obsudili-kak-gotovit-kadry-dlya-stroitelnoj-otrasli-budushhego/" style="display:none" target="_blank"><span class="press-outlet">ABN.Agency</span><span class="press-title">На конференции «НОТЕХ» обсудили, как готовить кадры для строительной отрасли будущего</span><span class="press-arrow">→</span></a><a class="press-card press-card-extra" href="https://spb.dk.ru/news/237231320" style="display:none" target="_blank"><span class="press-outlet">Деловой Квартал</span><span class="press-title">Кадры для стройки будущего</span><span class="press-arrow">→</span></a><button class="show-more-btn" id="press-show-more" onclick="
   document.querySelectorAll('.press-card-extra[style]').forEach(el =&gt; el.style.display = '');
   this.style.display = 'none';
@@ -1241,7 +1264,7 @@ a.back-btn { text-decoration: none; }
 <!-- Публикации -->
 <div class="c-section" id="c-blog">
 <div class="container">
-<div class="sec-header"><span class="sec-num">05</span><h2 class="sec-title">Публикации в блоге BITOBE</h2></div>
+<div class="sec-header"><span class="sec-num">06</span><h2 class="sec-title">Публикации в блоге BITOBE</h2></div>
 <div class="articles-list">
 <a class="article-item" href="https://blog.bitobe.ru/article/arhitektura-capability-academy-ot-portfelya-kursov-k-ekosisteme-razvitiya/" target="_blank"><span class="art-num">01</span><span class="art-title">Архитектура Capability Academy: от портфеля курсов к экосистеме развития</span><span class="art-src">blog.bitobe.ru</span></a>
 <a class="article-item" href="https://blog.bitobe.ru/article/kak-opredelit-strategicheskie-sposobnosti-vashey-kompanii/" target="_blank"><span class="art-num">02</span><span class="art-title">Как определить стратегические способности вашей компании</span><span class="art-src">blog.bitobe.ru</span></a>
@@ -1264,7 +1287,7 @@ a.back-btn { text-decoration: none; }
 <!-- Видео -->
 <div class="c-section" id="c-video">
 <div class="container">
-<div class="sec-header"><span class="sec-num">06</span><h2 class="sec-title">Видео</h2></div>
+<div class="sec-header"><span class="sec-num">07</span><h2 class="sec-title">Видео</h2></div>
 <div class="videos-grid">
 <a class="video-card" href="https://rutube.ru/video/8441c655e0b6ca4bc0dae20fea413bf8/" target="_blank"><div class="video-thumb"><span class="vid-platform">Rutube</span><div class="play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="vid-title">ИИ уже в команде. Как управлять?</span></a>
 <a class="video-card" href="https://vkvideo.ru/video-120297739_456241144" target="_blank"><div class="video-thumb"><span class="vid-platform">VK Video</span><div class="play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="vid-title">Подкаст «Бизнес-сказки на ночь»: о командах, лидерстве и роли ИИ в развитии людей</span></a>
@@ -1363,7 +1386,7 @@ a.back-btn { text-decoration: none; }
 <!-- Контакты -->
 <div class="c-section" id="c-contacts">
 <div class="container">
-<div class="sec-header"><span class="sec-num">07</span><h2 class="sec-title">Контакты</h2></div>
+<div class="sec-header"><span class="sec-num">08</span><h2 class="sec-title">Контакты</h2></div>
 <div style="display:flex;gap:20px;flex-wrap:wrap;">
 <a href="https://vk.com/sansei4" style="display:inline-flex;align-items:center;gap:14px;background:#0f1923;border:1px solid rgba(200,168,75,0.3);padding:20px 28px;text-decoration:none;transition:border-color 0.2s;min-width:200px;" target="_blank">
 <svg fill="#c8a84b" height="22" viewbox="0 0 24 24" width="22"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14C20.67 22 22 20.67 22 15.07V8.93C22 3.33 20.67 2 15.07 2zm3.08 13.07h-1.48c-.56 0-.73-.45-1.73-1.46-.87-.84-1.25-.95-1.46-.95-.3 0-.38.08-.38.49v1.33c0 .35-.11.56-1.04.56-1.53 0-3.23-.93-4.42-2.66-1.8-2.53-2.29-4.42-2.29-4.81 0-.21.08-.4.49-.4h1.48c.37 0 .51.17.65.57.72 2.08 1.92 3.9 2.42 3.9.19 0 .27-.09.27-.57V9.38c-.06-1.02-.6-1.1-.6-1.47 0-.17.14-.35.37-.35h2.33c.31 0 .42.17.42.53v2.87c0 .31.14.42.23.42.19 0 .35-.11.7-.46 1.08-1.21 1.85-3.07 1.85-3.07.1-.21.28-.4.65-.4h1.48c.44 0 .54.23.44.54-.18.85-1.96 3.35-1.96 3.35-.15.25-.21.37 0 .65.15.21.65.65.98 1.04.61.7 1.08 1.29 1.2 1.7.12.4-.09.6-.51.6z"></path></svg>
@@ -1683,7 +1706,7 @@ function initScrollspy(navSelector, sectionIds) {
 
 function activateScrollspy(name) {
   if (name === 'consulting') {
-    initScrollspy('.c-nav', ['c-comp','c-edu','c-awards','c-press','c-blog','c-video','c-contacts']);
+    initScrollspy('.c-nav', ['c-comp','c-services','c-edu','c-awards','c-press','c-blog','c-video','c-contacts']);
   } else if (name === 'drone') {
     initScrollspy('.d-nav', ['d-cred','d-awards','d-press','d-video','d-contacts']);
   }
@@ -1755,6 +1778,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <ul>
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><a href="#c-comp">Компетенции</a></li>
+<li><a href="#c-services">Услуги</a></li>
 <li><a href="#c-edu">Образование</a></li>
 <li><a href="#c-awards">Благодарности</a></li>
 <li><a href="#c-press">СМИ</a></li>
@@ -1849,6 +1873,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <ul>
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><a href="/consulting/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);display:flex;align-items:center;text-decoration:none;">← Профиль</a></li>
+<li><a href="/consulting/#c-services" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Услуги</a></li>
 <li><a href="/consulting/news/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Новости</a></li>
 <li><a href="/consulting/events/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Мероприятия</a></li>
 <li><a href="/consulting/baza/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">База знаний</a></li>
@@ -1859,6 +1884,8 @@ window.addEventListener('DOMContentLoaded', function() {
 <a class="nav-accent" href="/">← На главную</a>
 <span class="sep"></span>
 <a href="/consulting/">← Профиль</a>
+<span class="sep"></span>
+<a href="/consulting/#c-services">Услуги</a>
 <span class="sep"></span>
 <a href="/consulting/news/">Новости</a>
 <span class="sep"></span>

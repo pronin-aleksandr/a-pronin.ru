@@ -433,6 +433,17 @@ foreach ($topic in $kbTopics.Keys) {
   } else {
   $html = (Kb-Crumbs @($crBaza, $crTopic)) + "`n<h1>" + (Html-Esc $T.h1) + "</h1>`n" + '<p class="kb-lead">' + (Html-Esc $T.lead) + "</p>`n" + '<div class="kb-cards">' + "`n" + ($cards -join "`n") + "`n</div>"
   }
+  # в конце хаба темы — ссылка на услугу
+  $svcHub = @{
+    'razvitie-rukovoditeley' = @('/consulting/razvitie-rukovoditeley/', 'Программа развития руководителей под задачи вашей компании')
+    'kadrovyy-rezerv' = @('/consulting/razvitie-rukovoditeley/', 'Программа развития руководителей и кадрового резерва под задачи вашей компании')
+    'strategicheskie-sessii' = @('/consulting/strategicheskie-sessii/', 'Проведение стратегической сессии для вашей управленческой команды')
+    'ocenka-obucheniya' = @('/consulting/sistema-obucheniya/', 'Система обучения и оценка его эффективности в вашей компании')
+    'strategiya-obucheniya' = @('/consulting/sistema-obucheniya/', 'Система корпоративного обучения, которая работает на стратегию')
+    'diagnostika-potrebnostey' = @('/consulting/sistema-obucheniya/', 'Аудит и построение системы обучения в вашей компании')
+    'perenos-obucheniya' = @('/consulting/sistema-obucheniya/', 'Система обучения, в которой знания доходят до работы')
+  }
+  if ($svcHub[$topic]) { $html += "`n" + '<p class="kb-service">Услуга: <a href="' + $svcHub[$topic][0] + '">' + (Html-Esc $svcHub[$topic][1]) + '</a></p>' }
   $extra = ",`n      `"isPartOf`": { `"@id`": `"$site/consulting/baza/`" },`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"mainEntity`": { `"@type`": `"ItemList`", `"itemListElement`": [$($listLd -join ', ')] }"
   $pages["kb-$topic"] = @{
     path = $tpath; out = $tpath.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; kb = $true
@@ -449,6 +460,77 @@ $pages['kb'] = @{
   title = $kbIndex.title; desc = $kbIndex.desc; keys = $kbIndex.keys; content = $html
   node = (Kb-Node 'CollectionPage' "$site/consulting/baza/" $kbIndex.title $kbIndex.desc ",`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"about`": { `"@id`": `"$site/#person`" }")
 }
+
+# ── Страницы услуг: /consulting/<адрес>/ ──────────────────────────────────────
+# Тексты лежат в _src/uslugi/NN-*.md. Шапка до первой строки «---» (URL, Title, Description, запросы) и блок после последней «---»
+# на сайт не выводятся. «## H1: …» — заголовок, первый абзац после него — лид, «[Кнопка: Текст → …]» — кнопка в Telegram.
+# Страницы собираются из того же блока <!--@region baza-->, что и база знаний.
+$svcTg = 'https://t.me/Pronin_A_S'
+function Svc-Inline([string]$t) {
+  $t = Md-Inline $t
+  $t = [regex]::Replace($t, '\[([^\]]+)\]\((/[^)\s]*)\)', '<a href="$2">$1</a>')
+  $t = $t.Replace('Telegram: @Pronin_A_S', 'Telegram: <a href="' + $svcTg + '" rel="noopener" target="_blank">@Pronin_A_S</a>')
+  $t = $t.Replace('ВКонтакте: vk.com/sansei4', 'ВКонтакте: <a href="https://vk.com/sansei4" rel="noopener" target="_blank">vk.com/sansei4</a>')
+  return $t
+}
+function Svc-Btn([string]$label) { return '<p class="svc-cta"><a class="svc-btn" href="' + $svcTg + '" rel="noopener" target="_blank">' + (Html-Esc $label) + '</a></p>' }
+$svcList = @()
+foreach ($f in (Get-ChildItem (Join-Path $Root '_src/uslugi') -Filter '*.md' | Sort-Object Name)) {
+  $lines = [IO.File]::ReadAllText($f.FullName, $u8).Replace("`r`n", "`n").Split("`n")
+  $meta = @{}
+  foreach ($l in $lines) { if ($l -match '^\*\*(URL|Title|Description):\*\*\s*(.+)$') { $meta[$Matches[1]] = $Matches[2].Trim() } }
+  foreach ($k in 'URL', 'Title', 'Description') { if (-not $meta[$k]) { throw "$($f.Name): нет поля $k" } }
+  $seps = @(); for ($i = 0; $i -lt $lines.Count; $i++) { if ($lines[$i].Trim() -eq '---') { $seps += $i } }
+  if ($seps.Count -lt 2) { throw "$($f.Name): нужны две строки «---»" }
+  $body = $lines[($seps[0] + 1)..($seps[-1] - 1)]
+  $h1 = ''; $lead = ''; $btn = 'Обсудить задачу'; $out = @(); $faq = @(); $sec = ''
+  $i = 0
+  while ($i -lt $body.Count) {
+    $l = $body[$i]
+    if ($l.Trim() -eq '') { $i++; continue }
+    if ($l -match '^## H1:\s*(.+)$') { $h1 = $Matches[1].Trim(); $i++; continue }
+    if ($l -match '^\[Кнопка:\s*(.+?)\s*→') { $btn = $Matches[1]; $out += Svc-Btn $btn; $i++; continue }
+    if ($l -match '^## (.+)$') { $sec = $Matches[1].Trim(); $out += '<h2>' + (Html-Esc $sec) + '</h2>'; $i++; continue }
+    # группа строк до пустой строки
+    $g = @(); while ($i -lt $body.Count -and $body[$i].Trim() -ne '' -and $body[$i] -notmatch '^## ') { $g += $body[$i]; $i++ }
+    if ($h1 -and -not $lead -and $out.Count -eq 0) { $lead = ($g -join ' '); $out += '<p class="kb-lead">' + (Svc-Inline $lead) + '</p>'; continue }
+    if ($g[0] -match '^- ') { $out += '<ul>' + (($g | ForEach-Object { '<li>' + (Svc-Inline ($_ -replace '^- ', '')) + '</li>' }) -join '') + '</ul>'; continue }
+    if ($g[0] -match '^\d+\. ') { $out += '<ol>' + (($g | ForEach-Object { '<li>' + (Svc-Inline ($_ -replace '^\d+\. ', '')) + '</li>' }) -join '') + '</ol>'; continue }
+    if ($g[0] -match '^> ') {
+      $q = $g | ForEach-Object { $_ -replace '^>\s?', '' }
+      $out += '<blockquote class="svc-quote"><p>' + (Svc-Inline $q[0]) + '</p>' + $(if ($q.Count -gt 1) { '<cite>' + (Svc-Inline (($q[1..($q.Count - 1)]) -join ' ')) + '</cite>' } else { '' }) + '</blockquote>'
+      continue
+    }
+    if ($sec -eq 'Частые вопросы') {
+      foreach ($x in $g) {
+        if ($x -notmatch '^\*\*(.+?)\*\*\s*(.+)$') { throw "$($f.Name): вопрос без ответа: $x" }
+        $faq += , @($Matches[1].Trim(), $Matches[2].Trim())
+        $out += '<div class="svc-faq"><h3>' + (Html-Esc $Matches[1].Trim()) + '</h3><p>' + (Svc-Inline $Matches[2].Trim()) + '</p></div>'
+      }
+      continue
+    }
+    # строки вида «**Задача:** …» идут отдельными абзацами, остальное склеивается в абзац
+    if (($g | Where-Object { $_ -notmatch '^\*\*' }).Count -eq 0 -or $sec -eq 'Контакты') { foreach ($x in $g) { $out += '<p>' + (Svc-Inline $x) + '</p>' } }
+    else { $out += '<p>' + (Svc-Inline ($g -join ' ')) + '</p>' }
+  }
+  if (-not $h1 -or -not $lead) { throw "$($f.Name): нет H1 или лида" }
+  $out += Svc-Btn $btn
+  $path = $meta.URL; $url = $site + $path
+  $html = (Kb-Crumbs @(, @($h1, $path))) + "`n<h1>" + (Html-Esc $h1) + "</h1>`n" + '<div class="kb-body svc">' + "`n" + ($out -join "`n") + "`n</div>"
+  $qa = ($faq | ForEach-Object { '{"@type": "Question", "name": ' + (JStr $_[0]) + ', "acceptedAnswer": {"@type": "Answer", "text": ' + (JStr $_[1]) + '}}' }) -join ', '
+  $node = "{`n      `"@type`": `"Service`",`n      `"@id`": `"$url#service`",`n      `"url`": `"$url`",`n      `"name`": $(JStr $h1),`n      `"description`": $(JStr $meta.Description),`n      `"provider`": { `"@id`": `"$site/#person`" },`n      `"areaServed`": { `"@type`": `"Country`", `"name`": `"Россия`" },`n      `"availableChannel`": { `"@type`": `"ServiceChannel`", `"serviceUrl`": `"$svcTg`" }`n    }"
+  if ($faq.Count) { $node += ",`n    {`n      `"@type`": `"FAQPage`",`n      `"@id`": `"$url`",`n      `"url`": `"$url`",`n      `"name`": $(JStr $meta.Title),`n      `"inLanguage`": `"ru`",`n      `"mainEntity`": [$qa]`n    }" }
+  $key = 'svc-' + ($path.Trim('/').Split('/')[-1])
+  $pages[$key] = @{
+    path = $path; out = $path.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; kb = $true; ogtype = 'website'
+    crumbs = @(@('Консалтинг', '/consulting/'), @($h1, $path))
+    title = $meta.Title; desc = $meta.Description; content = $html; node = $node
+  }
+  $svcList += @{ h1 = $h1; path = $path; desc = $meta.Description; url = $url }
+}
+# блок «Услуги» на /consulting/ (метка <!--@SERVICES--> в _src/site.html)
+$n = 0; $svcCards = ($svcList | ForEach-Object { $n++; (Kb-Card $n $_.path $_.h1 $_.desc).Replace('Читать →', 'Подробнее →') }) -join "`n"
+$src = $src.Replace('<!--@SERVICES-->', $svcCards)
 
 foreach ($key in $pages.Keys) {
   $p = $pages[$key]
@@ -559,6 +641,7 @@ $L = @("# Александр Пронин", "",
   "- [Новости]($site/consulting/news/): $($pages['news-consulting'].desc)",
   "- [Мероприятия]($site/consulting/events/): $($pages['events-consulting'].desc)",
   "- [База знаний]($site/consulting/baza/): $($kbIndex.lead)", "")
+$L = $L[0..($L.Count - 2)] + @($svcList | ForEach-Object { "- [Услуга: $($_.h1)]($($_.url)): $($_.desc)" }) + @("")
 foreach ($t in $llmsTopics) { $L += "## База знаний: $($t.h)"; $L += "$($t.lead) Оглавление темы: $($t.url)"; $L += ""; $L += $t.items }
 $L += @("## Гонки дронов",
   "- [Профиль: гонки дронов FPV]($site/drone/): $($pages['drone'].desc)",
