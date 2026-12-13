@@ -1123,6 +1123,7 @@ a.back-btn { text-decoration: none; }
 <a class="split-btn" href="/consulting/" onclick="event.stopPropagation()">Профиль</a>
 <a class="split-secondary-link" href="/consulting/news/" onclick="event.stopPropagation()">Новости</a>
 <a class="split-secondary-link" href="/consulting/events/" onclick="event.stopPropagation()">Мероприятия</a>
+<a class="split-secondary-link" href="/consulting/#c-services" onclick="event.stopPropagation()">Услуги</a>
 <a class="split-secondary-link" href="/consulting/baza/" onclick="event.stopPropagation()">База знаний</a>
 </div>
 </div>
@@ -1175,10 +1176,10 @@ a.back-btn { text-decoration: none; }
 <ul>
 <li><a href="/consulting/news/" style="color:#c8a84b;">Новости</a></li>
 <li><a href="/consulting/events/" style="color:#c8a84b;">Мероприятия</a></li>
+<li><a href="#c-services" style="color:#c8a84b;">Услуги</a></li>
 <li><a href="/consulting/baza/" style="color:#c8a84b;">База знаний</a></li>
 <li style="width:1px;background:rgba(200,168,75,0.25);margin:14px 6px;padding:0;pointer-events:none;"></li>
 <li><a href="#c-comp">Компетенции</a></li>
-<li><a href="#c-services">Услуги</a></li>
 <li><a href="#c-edu">Образование</a></li>
 <li><a href="#c-awards">Благодарности</a></li>
 <li><a href="#c-press">СМИ</a></li>
@@ -1777,7 +1778,6 @@ window.addEventListener('DOMContentLoaded', function() {
 <ul>
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><a href="#c-comp">Компетенции</a></li>
-<li><a href="#c-services">Услуги</a></li>
 <li><a href="#c-edu">Образование</a></li>
 <li><a href="#c-awards">Благодарности</a></li>
 <li><a href="#c-press">СМИ</a></li>
@@ -1787,6 +1787,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <li style="width:1px;background:rgba(255,255,255,0.15);align-self:stretch;margin:8px 4px;flex-shrink:0;"></li>
 <li><button onclick="showSection('news-consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,168,75,0.9);white-space:nowrap;">Новости</button></li>
 <li><button onclick="showSection('events-consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,168,75,0.9);white-space:nowrap;">Мероприятия</button></li>
+<li><a href="/consulting/#c-services" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Услуги</a></li>
 <li><a href="/consulting/baza/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">База знаний</a></li>
 </ul>
 </div>
@@ -1797,6 +1798,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><button onclick="showSection('consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);">← Профиль</button></li>
 <li><button onclick="showSection('events-consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);">Мероприятия →</button></li>
+<li><a href="/consulting/#c-services" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Услуги</a></li>
 <li><a href="/consulting/baza/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">База знаний</a></li>
 </ul>
 </div>
@@ -1807,6 +1809,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><button onclick="showSection('consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);">← Профиль</button></li>
 <li><button onclick="showSection('news-consulting')" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);">← Новости</button></li>
+<li><a href="/consulting/#c-services" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Услуги</a></li>
 <li><a href="/consulting/baza/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">База знаний</a></li>
 </ul>
 </div>
@@ -1855,6 +1858,8 @@ window.addEventListener('DOMContentLoaded', function() {
 <span class="sep"></span>
 <button onclick="showSection('events-consulting')">Мероприятия →</button>
 <span class="sep"></span>
+<a href="/consulting/#c-services">Услуги</a>
+<span class="sep"></span>
 <a href="/consulting/baza/">База знаний</a>
 </nav>
 <div class="container" style="padding-top:72px;padding-bottom:80px;">
@@ -1872,9 +1877,9 @@ window.addEventListener('DOMContentLoaded', function() {
 <ul>
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><a href="/consulting/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);display:flex;align-items:center;text-decoration:none;">← Профиль</a></li>
-<li><a href="/consulting/#c-services" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Услуги</a></li>
 <li><a href="/consulting/news/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Новости</a></li>
 <li><a href="/consulting/events/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Мероприятия</a></li>
+<li><a href="/consulting/#c-services" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Услуги</a></li>
 <li><a href="/consulting/baza/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">База знаний</a></li>
 </ul>
 </div>
@@ -1884,11 +1889,11 @@ window.addEventListener('DOMContentLoaded', function() {
 <span class="sep"></span>
 <a href="/consulting/">← Профиль</a>
 <span class="sep"></span>
-<a href="/consulting/#c-services">Услуги</a>
-<span class="sep"></span>
 <a href="/consulting/news/">Новости</a>
 <span class="sep"></span>
 <a href="/consulting/events/">Мероприятия</a>
+<span class="sep"></span>
+<a href="/consulting/#c-services">Услуги</a>
 <span class="sep"></span>
 <a href="/consulting/baza/">База знаний</a>
 </nav>
@@ -1924,6 +1929,8 @@ window.addEventListener('DOMContentLoaded', function() {
 <button onclick="showSection('consulting')">← Профиль</button>
 <span class="sep"></span>
 <button onclick="showSection('news-consulting')">Новости →</button>
+<span class="sep"></span>
+<a href="/consulting/#c-services">Услуги</a>
 <span class="sep"></span>
 <a href="/consulting/baza/">База знаний</a>
 </nav>
