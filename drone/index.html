@@ -1083,6 +1083,12 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 .kb-body p.kb-author { font-size: 15px; color: var(--c-muted, #6b6b6b); padding-left: 16px; border-left: 2px solid #c8a84b; margin-bottom: 26px; }
 .kb-source { margin-top: 28px; font-size: 15px; color: var(--c-muted, #6b6b6b); }
 .kb-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.svc-minis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.svc-mini { display: block; padding: 20px 20px 22px; background: #fff; border: 1px solid rgba(200,168,75,0.3); text-decoration: none; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; line-height: 1.3; color: #0f1923; transition: border-color 0.2s, transform 0.2s; }
+.svc-mini:hover { border-color: #c8a84b; transform: translateY(-2px); }
+.svc-mini span { display: block; font: 600 11px 'Inter', sans-serif; letter-spacing: 1.5px; color: #c8a84b; margin-bottom: 8px; }
+@media (max-width: 1000px) { .svc-minis { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .svc-minis { grid-template-columns: 1fr; } }
 .kb-service { margin-top: 40px; padding: 20px 24px; background: #0f1923; color: rgba(255,255,255,0.75); font-size: 16px; line-height: 1.6; }
 .kb-service a { color: #e8c96a; text-decoration: none; border-bottom: 1px solid rgba(232,201,106,0.5); }
 .kb-service a::after { content: ' →'; }
@@ -1465,7 +1471,7 @@ function initScrollspy(navSelector, sectionIds) {
 
 function activateScrollspy(name) {
   if (name === 'consulting') {
-    initScrollspy('.c-nav', ['c-comp','c-services','c-edu','c-awards','c-press','c-blog','c-video','c-contacts']);
+    initScrollspy('.c-nav', ['c-comp','c-edu','c-awards','c-press','c-blog','c-video','c-contacts']);
   } else if (name === 'drone') {
     initScrollspy('.d-nav', ['d-cred','d-awards','d-press','d-video','d-contacts']);
   }

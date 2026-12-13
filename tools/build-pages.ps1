@@ -516,21 +516,39 @@ foreach ($f in (Get-ChildItem (Join-Path $Root '_src/uslugi') -Filter '*.md' | S
   if (-not $h1 -or -not $lead) { throw "$($f.Name): нет H1 или лида" }
   $out += Svc-Btn $btn
   $path = $meta.URL; $url = $site + $path
-  $html = (Kb-Crumbs @(, @($h1, $path))) + "`n<h1>" + (Html-Esc $h1) + "</h1>`n" + '<div class="kb-body svc">' + "`n" + ($out -join "`n") + "`n</div>"
+  $html = (Kb-Crumbs @(@('Услуги', '/consulting/uslugi/'), @($h1, $path))) + "`n<h1>" + (Html-Esc $h1) + "</h1>`n" + '<div class="kb-body svc">' + "`n" + ($out -join "`n") + "`n</div>"
   $qa = ($faq | ForEach-Object { '{"@type": "Question", "name": ' + (JStr $_[0]) + ', "acceptedAnswer": {"@type": "Answer", "text": ' + (JStr $_[1]) + '}}' }) -join ', '
   $node = "{`n      `"@type`": `"Service`",`n      `"@id`": `"$url#service`",`n      `"url`": `"$url`",`n      `"name`": $(JStr $h1),`n      `"description`": $(JStr $meta.Description),`n      `"provider`": { `"@id`": `"$site/#person`" },`n      `"areaServed`": { `"@type`": `"Country`", `"name`": `"Россия`" },`n      `"availableChannel`": { `"@type`": `"ServiceChannel`", `"serviceUrl`": `"$svcTg`" }`n    }"
   if ($faq.Count) { $node += ",`n    {`n      `"@type`": `"FAQPage`",`n      `"@id`": `"$url`",`n      `"url`": `"$url`",`n      `"name`": $(JStr $meta.Title),`n      `"inLanguage`": `"ru`",`n      `"mainEntity`": [$qa]`n    }" }
   $key = 'svc-' + ($path.Trim('/').Split('/')[-1])
   $pages[$key] = @{
     path = $path; out = $path.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; kb = $true; ogtype = 'website'
-    crumbs = @(@('Консалтинг', '/consulting/'), @($h1, $path))
+    crumbs = @(@('Консалтинг', '/consulting/'), @('Услуги', '/consulting/uslugi/'), @($h1, $path))
     title = $meta.Title; desc = $meta.Description; content = $html; node = $node
   }
   $svcList += @{ h1 = $h1; path = $path; desc = $meta.Description; url = $url }
 }
-# блок «Услуги» на /consulting/ (метка <!--@SERVICES--> в _src/site.html)
+# компактный блок «Услуги» на /consulting/ (метка <!--@SERVICES--> в _src/site.html)
+$n = 0; $svcMini = ($svcList | ForEach-Object { $n++; '<a class="svc-mini" href="' + $_.path + '"><span>' + $n.ToString('00') + '</span>' + (Html-Esc $_.h1) + '</a>' }) -join "`n"
+$src = $src.Replace('<!--@SERVICES-->', $svcMini)
+# страница /consulting/uslugi/ — все услуги
 $n = 0; $svcCards = ($svcList | ForEach-Object { $n++; (Kb-Card $n $_.path $_.h1 $_.desc).Replace('Читать →', 'Подробнее →') }) -join "`n"
-$src = $src.Replace('<!--@SERVICES-->', $svcCards)
+$svcHubTitle = 'Услуги: программы для руководителей, стратегические сессии, система обучения — Александр Пронин'
+$svcHubDesc = 'Программы развития руководителей, проведение стратегических сессий, построение системы обучения и оценка его эффективности, модерация деловых мероприятий. Санкт-Петербург, Москва, онлайн.'
+$svcHubH1 = 'Услуги в корпоративном обучении и развитии руководителей'
+$html = (Kb-Crumbs @(, @('Услуги', '/consulting/uslugi/'))) + "`n<h1>" + (Html-Esc $svcHubH1) + "</h1>`n" + '<div class="kb-body svc">' + "`n" +
+  '<p class="kb-lead">Проектирую и провожу программы развития руководителей, готовлю и веду стратегические сессии, помогаю выстроить систему корпоративного обучения и оценку его эффективности, веду и модерирую деловые мероприятия. Работаю с первыми лицами, HR- и L&amp;D-командами.</p>' + "`n" +
+  (Svc-Btn 'Обсудить задачу') + "`n</div>`n" + '<div class="kb-cards">' + "`n" + $svcCards + "`n</div>`n" + '<div class="kb-body svc">' + "`n" +
+  "<h2>Как я работаю</h2>`n<ol><li><strong>Постановка задачи.</strong> Встреча с заказчиком: какой результат нужен и по каким признакам он будет виден.</li><li><strong>Диагностика и подготовка.</strong> Интервью с участниками, сбор данных, сценарий, программа или план мероприятия.</li><li><strong>Проведение.</strong> Модули программы, сессия или мероприятие.</li><li><strong>Результат.</strong> Отчёт, протокол решений, план действий с ответственными, сопровождение внедрения.</li></ol>`n" +
+  "<h2>Форматы и география</h2>`n<p>Очно в Санкт-Петербурге и Москве, выезд в другие города, онлайн.</p>`n" +
+  "<h2>Контакты</h2>`n" + '<p>Telegram: <a href="' + $svcTg + '" rel="noopener" target="_blank">@Pronin_A_S</a> · ВКонтакте: <a href="https://vk.com/sansei4" rel="noopener" target="_blank">vk.com/sansei4</a></p>' + "`n" + (Svc-Btn 'Обсудить задачу') + "`n</div>"
+$items = @(); $n = 0; foreach ($x in $svcList) { $n++; $items += '{"@type": "ListItem", "position": ' + $n + ', "item": {"@id": "' + $x.url + '#service"}}' }
+$pages['svc-hub'] = @{
+  path = '/consulting/uslugi/'; out = 'consulting/uslugi/index.html'; img = $imgC; region = 'baza'; kb = $true; ogtype = 'website'
+  crumbs = @(@('Консалтинг', '/consulting/'), @('Услуги', '/consulting/uslugi/'))
+  title = $svcHubTitle; desc = $svcHubDesc; content = $html
+  node = (Kb-Node 'CollectionPage' "$site/consulting/uslugi/" $svcHubTitle $svcHubDesc (",`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"mainEntity`": { `"@type`": `"ItemList`", `"itemListElement`": [" + ($items -join ', ') + "] }"))
+}
 
 foreach ($key in $pages.Keys) {
   $p = $pages[$key]
@@ -641,7 +659,7 @@ $L = @("# Александр Пронин", "",
   "- [Новости]($site/consulting/news/): $($pages['news-consulting'].desc)",
   "- [Мероприятия]($site/consulting/events/): $($pages['events-consulting'].desc)",
   "- [База знаний]($site/consulting/baza/): $($kbIndex.lead)", "")
-$L = $L[0..($L.Count - 2)] + @($svcList | ForEach-Object { "- [Услуга: $($_.h1)]($($_.url)): $($_.desc)" }) + @("")
+$L = $L[0..($L.Count - 2)] + @("- [Услуги]($site/consulting/uslugi/): $svcHubDesc") + @($svcList | ForEach-Object { "- [Услуга: $($_.h1)]($($_.url)): $($_.desc)" }) + @("")
 foreach ($t in $llmsTopics) { $L += "## База знаний: $($t.h)"; $L += "$($t.lead) Оглавление темы: $($t.url)"; $L += ""; $L += $t.items }
 $L += @("## Гонки дронов",
   "- [Профиль: гонки дронов FPV]($site/drone/): $($pages['drone'].desc)",
