@@ -95,7 +95,27 @@ function JStr([string]$t) { return '"' + $t.Replace('\', '\\').Replace('"', '\"'
 # Person — общий для всех страниц
 $personC = '"knowsAbout": ["Корпоративное обучение", "Развитие персонала", "T&D консалтинг", "L&D консалтинг", "Обучение руководителей", "Управленческий резерв", "HiPo", "Фасилитация"]'
 $personD = '"knowsAbout": ["Гонки дронов", "FPV", "Судейство соревнований по гонкам дронов", "Организация спортивных соревнований"]'
-$personAll = '"knowsAbout": ["Корпоративное обучение", "Развитие персонала", "T&D", "L&D консалтинг", "Гонки дронов", "FPV"]'
+# услуги и база знаний (p.kb): Person без BITOBE и без привязки к Петербургу; профиль, новости, мероприятия, главная и дроны — как было
+$personKb = '"knowsAbout": ["Корпоративное обучение", "Развитие персонала", "T&D консалтинг", "L&D консалтинг", "Обучение руководителей", "Управленческий резерв", "HiPo", "Фасилитация", "Программы развития руководителей", "Стратегические сессии", "Оценка эффективности обучения", "Модерация деловых мероприятий"]'
+$personBodyMain = @'
+"description": "Эксперт по корпоративному обучению и развитию персонала (T&D, L&D), руководитель практики обучения и развития персонала в BITOBE. Спортивный директор и соучредитель Федерации гонок дронов Санкт-Петербурга, FPV-пилот (Starwij).",
+      "jobTitle": ["Руководитель практики обучения и развития персонала BITOBE", "Спортивный директор Федерации гонок дронов Санкт-Петербурга"],
+      "worksFor": [
+        { "@type": "Organization", "name": "BITOBE", "url": "https://bitobe.ru" },
+        { "@type": "SportsOrganization", "name": "Федерация гонок дронов Санкт-Петербурга", "url": "https://fgd.spb.ru" }
+      ],
+      "address": { "@type": "PostalAddress", "addressLocality": "Санкт-Петербург", "addressCountry": "RU" },
+      "sameAs": ["https://companies.rbc.ru/experts/25902/aleksandr-pronin/", "https://bitobe.ru/team/4573/", "https://vk.com/sansei4", "https://t.me/Pronin_A_S"]
+'@.Trim().Replace("`r`n", "`n")
+$personBodyKb = @'
+"description": "Консультант по развитию руководителей и корпоративному обучению: программы развития руководителей, стратегические сессии, система обучения и оценка его эффективности, модерация деловых мероприятий. Работает с компаниями по всей России, очно и онлайн. Спортивный директор и соучредитель Федерации гонок дронов Санкт-Петербурга, FPV-пилот (Starwij).",
+      "jobTitle": ["Консультант по развитию руководителей и корпоративному обучению", "Спортивный директор Федерации гонок дронов Санкт-Петербурга"],
+      "worksFor": [
+        { "@type": "SportsOrganization", "name": "Федерация гонок дронов Санкт-Петербурга", "url": "https://fgd.spb.ru" }
+      ],
+      "sameAs": ["https://companies.rbc.ru/experts/25902/aleksandr-pronin/", "https://vk.com/sansei4", "https://t.me/Pronin_A_S"]
+'@.Trim().Replace("`r`n", "`n")
+$personAll ='"knowsAbout": ["Корпоративное обучение", "Развитие персонала", "T&D", "L&D консалтинг", "Гонки дронов", "FPV"]'
 
 # Старые адреса вида /#drone, /#news-consulting, /#c-awards ведут на новые страницы
 $hashRedirect = @'
@@ -365,6 +385,19 @@ function Kb-Node([string]$type, [string]$url, [string]$name, [string]$desc, [str
   return "{`n      `"@type`": `"$type`",`n      `"@id`": `"$url`",`n      `"url`": `"$url`",`n      `"name`": $(JStr $name),`n      `"description`": $(JStr $desc),`n      `"inLanguage`": `"ru`"$extra`n    }"
 }
 
+# строка «Эта тема — часть услуги …» в конце каждой статьи базы, перед «Связанными инструментами» (или перед строкой-источником)
+$kbSvc = @{}
+foreach ($t in 'razvitie-rukovoditeley', 'rukovoditel-i-komanda', 'kadrovyy-rezerv', 'liderstvo-i-ii') { $kbSvc[$t] = @('Программа развития руководителей', '/consulting/razvitie-rukovoditeley/') }
+foreach ($t in 'strategicheskie-sessii', 'izmeneniya', 'cennosti') { $kbSvc[$t] = @('Проведение стратегических сессий', '/consulting/strategicheskie-sessii/') }
+foreach ($t in 'ocenka-obucheniya', 'strategiya-obucheniya', 'diagnostika-potrebnostey', 'dizayn-obucheniya', 'nauka-obucheniya', 'perenos-obucheniya') { $kbSvc[$t] = @('Система корпоративного обучения', '/consulting/sistema-obucheniya/') }
+function Kb-SvcLine([string]$bh, [string]$topic) {
+  $s = $kbSvc[$topic]; if (-not $s) { Write-Host "  тема без услуги, ссылка на /consulting/uslugi/: $topic"; $s = @('Услуги', '/consulting/uslugi/') }
+  $line = '<p>Эта тема — часть услуги «<a href="' + $s[1] + '">' + (Html-Esc $s[0]) + '</a>».</p>'
+  $k = $bh.IndexOf('<div class="kb-related">')
+  if ($k -lt 0) { $k = $bh.LastIndexOf('<p class="kb-source">'); if ($k -ge 0 -and $bh.Substring($k).TrimEnd() -notmatch '^<p class="kb-source">[\s\S]*?</p>$') { $k = -1 } }
+  if ($k -lt 0) { return $bh + "`n" + $line }
+  return $bh.Substring(0, $k) + $line + "`n" + $bh.Substring($k)
+}
 $crBaza = @('База знаний', '/consulting/baza/')
 $llmsKb = @(); $llmsTopics = @()
 $topicCards = @()
@@ -389,7 +422,7 @@ foreach ($topic in $kbTopics.Keys) {
     $url = $site + $path
     $html = (Kb-Crumbs @($crBaza, $crTopic, @($h1, $path))) + "`n<article>`n<h1>" + (Html-Esc $h1) + "</h1>`n" +
       '<div class="kb-meta">Александр Пронин · <time datetime="' + $kbPublished + '">' + $kbPublishedRu + '</time></div>' + "`n" +
-      '<div class="kb-body">' + "`n" + (Md-Html $body $topic) + "`n</div>`n</article>"
+      '<div class="kb-body">' + "`n" + (Kb-SvcLine (Md-Html $body $topic) $topic) + "`n</div>`n</article>"
     # автор материала из строки курсивом после H1 → contributor в Article
     $contrib = ''; $names = @()
     $al = $body | Where-Object { $_ -match '^\*Автор[а-яё]*(?: [^—]+?)? — ' } | Select-Object -First 1
@@ -517,7 +550,8 @@ foreach ($f in (Get-ChildItem (Join-Path $Root '_src/uslugi') -Filter '*.md' | S
   $out += Svc-Btn $btn
   $path = $meta.URL; $url = $site + $path
   $html = (Kb-Crumbs @(@('Услуги', '/consulting/uslugi/'), @($h1, $path))) + "`n<h1>" + (Html-Esc $h1) + "</h1>`n" + '<div class="kb-body svc">' + "`n" + ($out -join "`n") + "`n</div>"
-  $qa = ($faq | ForEach-Object { '{"@type": "Question", "name": ' + (JStr $_[0]) + ', "acceptedAnswer": {"@type": "Answer", "text": ' + (JStr $_[1]) + '}}' }) -join ', '
+  # в FAQPage — тот же текст, что виден на странице: ссылки заменяются их текстом, без markdown
+  $qa = ($faq | ForEach-Object { '{"@type": "Question", "name": ' + (JStr $_[0]) + ', "acceptedAnswer": {"@type": "Answer", "text": ' + (JStr (([regex]::Replace($_[1], '\[([^\]]+)\]\([^)\s]*\)', '$1')) -replace '\*\*', '')) + '}}' }) -join ', '
   $node = "{`n      `"@type`": `"Service`",`n      `"@id`": `"$url#service`",`n      `"url`": `"$url`",`n      `"name`": $(JStr $h1),`n      `"description`": $(JStr $meta.Description),`n      `"provider`": { `"@id`": `"$site/#person`" },`n      `"areaServed`": { `"@type`": `"Country`", `"name`": `"Россия`" },`n      `"availableChannel`": { `"@type`": `"ServiceChannel`", `"serviceUrl`": `"$svcTg`" }`n    }"
   if ($faq.Count) { $node += ",`n    {`n      `"@type`": `"FAQPage`",`n      `"@id`": `"$url`",`n      `"url`": `"$url`",`n      `"name`": $(JStr $meta.Title),`n      `"inLanguage`": `"ru`",`n      `"mainEntity`": [$qa]`n    }" }
   $key = 'svc-' + ($path.Trim('/').Split('/')[-1])
@@ -554,7 +588,8 @@ foreach ($key in $pages.Keys) {
   $p = $pages[$key]
   $url = $site + $p.path
   $rk = if ($p.region) { $p.region } else { $key }
-  $know = if ($key -like '*consulting' -or $p.kb) { $personC } elseif ($key -like '*drone') { $personD } else { $personAll }
+  $know = if ($p.kb) { $personKb } elseif ($key -like '*consulting') { $personC } elseif ($key -like '*drone') { $personD } else { $personAll }
+  $personBody = if ($p.kb) { $personBodyKb } else { $personBodyMain }
   $crumbs = @('{"@type": "ListItem", "position": 1, "name": "Александр Пронин", "item": "' + $site + '/"}')
   $pos = 2
   foreach ($c in $p.crumbs) { $crumbs += '{"@type": "ListItem", "position": ' + $pos + ', "name": ' + (JStr $c[0]) + ', "item": "' + $site + $c[1] + '"}'; $pos++ }
@@ -574,14 +609,7 @@ foreach ($key in $pages.Keys) {
       "alternateName": "Starwij",
       "url": "$site/",
       "image": "$site/img/02f31c072f5a.jpg",
-      "description": "Эксперт по корпоративному обучению и развитию персонала (T&D, L&D), руководитель практики обучения и развития персонала в BITOBE. Спортивный директор и соучредитель Федерации гонок дронов Санкт-Петербурга, FPV-пилот (Starwij).",
-      "jobTitle": ["Руководитель практики обучения и развития персонала BITOBE", "Спортивный директор Федерации гонок дронов Санкт-Петербурга"],
-      "worksFor": [
-        { "@type": "Organization", "name": "BITOBE", "url": "https://bitobe.ru" },
-        { "@type": "SportsOrganization", "name": "Федерация гонок дронов Санкт-Петербурга", "url": "https://fgd.spb.ru" }
-      ],
-      "address": { "@type": "PostalAddress", "addressLocality": "Санкт-Петербург", "addressCountry": "RU" },
-      "sameAs": ["https://companies.rbc.ru/experts/25902/aleksandr-pronin/", "https://bitobe.ru/team/4573/", "https://vk.com/sansei4", "https://t.me/Pronin_A_S"],
+      $personBody,
       $know
     },
     $node,
