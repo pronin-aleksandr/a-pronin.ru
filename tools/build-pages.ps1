@@ -48,6 +48,7 @@ $pages = [ordered]@{
   'home' = @{
     path = '/'; out = 'index.html'; img = $imgHome; type = 'WebPage'; crumbs = @()
     title = 'Александр Пронин — консалтинг в корпоративном обучении и гонки дронов'
+    metaDesc = 'Александр Пронин: развитие руководителей, стратегические сессии и корпоративное обучение. Спортивный директор Федерации гонок дронов СПб, FPV-пилот.'
     desc  = 'Александр Пронин: консалтинг в корпоративном обучении и развитии персонала (T&D, L&D), руководитель практики BITOBE. Спортивный директор Федерации гонок дронов Санкт-Петербурга, FPV-пилот Starwij.'
     keys  = 'Александр Пронин, корпоративное обучение, развитие персонала, T&D, L&D, консалтинг, BITOBE, гонки дронов, FPV, ФГД СПб, Санкт-Петербург'
   }
@@ -623,7 +624,7 @@ foreach ($key in $pages.Keys) {
 "@
   $head = @"
 <title>$(Esc $p.title)</title>
-<meta name="description" content="$(Esc $p.desc)"/>
+<meta name="description" content="$(Esc $(if ($p.metaDesc) { $p.metaDesc } else { $p.desc }))"/>
 $(if ($p.keys) { "<meta name=`"keywords`" content=`"$(Esc $p.keys)`"/>" } else { "<!-- -->" })
 <meta name="author" content="Александр Пронин"/>
 <link rel="canonical" href="$url"/>
