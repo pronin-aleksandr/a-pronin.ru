@@ -1184,13 +1184,15 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 /* отдельные страницы: ссылки вместо кнопок и скрытый заголовок для поисковиков */
 a.split-btn { text-decoration: none; }
 a.back-btn { text-decoration: none; }
+.splash-h1 { position: absolute; top: 18px; left: 0; right: 0; margin: 0; padding: 0 24px; text-align: center; font-family: 'Playfair Display', serif; font-weight: 400; font-size: 17px; line-height: 1.35; letter-spacing: .02em; color: #e9dcc0; text-shadow: 0 1px 8px rgba(0,0,0,.7); pointer-events: none; z-index: 20; }
+@media (max-width: 600px) { .splash-h1 { font-size: 14px; padding: 0 16px; } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 </style>
 </head>
 <body>
 <!-- ══ SPLASH ═════════════════════════════════════════════ -->
-<h1 class="sr-only">Александр Пронин — консалтинг в корпоративном обучении (T&amp;D, L&amp;D) и гонки дронов FPV в Санкт-Петербурге</h1>
 <div id="splash">
+<h1 class="splash-h1">Александр Пронин — консалтинг в корпоративном обучении и гонки дронов FPV</h1>
 <div class="split split-left" onclick="showSection('consulting')">
 <img alt="Александр Пронин" class="split-photo" src="/img/02f31c072f5a.jpg"/>
 <img alt="Александр Пронин" class="split-photo-mobile" src="/img/eda1bd8b489e.jpg"/>
