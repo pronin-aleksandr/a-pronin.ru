@@ -136,6 +136,9 @@ $hashRedirect = @'
 # Статьи лежат в _src/baza/<тема>/NN-<адрес>.md. В начале файла: «# Заголовок» и абзац «**Для выкладки.** Адрес: … Title: «…». Description: «…».»
 # Этот абзац на сайт не выводится. Все страницы базы собираются из одного блока <!--@region baza--> в _src/site.html.
 $kbPublished = '2026-12-12'
+# статьи, дописанные позже: последняя часть адреса → дата изменения (dateModified в JSON-LD)
+$kbModified = @{}
+foreach ($s in 'model-kirkpatrika', 'model-fillipsa-roi', 'kak-vybrat-model', 'karkas-programmy', 'trening-ili-programma', 'do-vo-vremya-posle', 'takticheskaya-sessiya', 'model-grow', 'konveyer-liderstva') { $kbModified[$s] = '2026-12-21' }
 $kbPublishedRu = '12 декабря 2026'
 $kbTopics = [ordered]@{
   'ocenka-obucheniya' = @{
@@ -280,7 +283,25 @@ function Md-Inline([string]$t) {
   $t = [regex]::Replace($t, '\*\*(.+?)\*\*', '<strong>$1</strong>')
   $t = [regex]::Replace($t, '(?<![\*\w])\*(?![\s\*])(.+?)(?<![\s\*])\*(?![\*\w])', '<em>$1</em>')
   $t = [regex]::Replace($t, '\[([^\]]+)\]\((https?://[^)\s]+)\)', '<a href="$2" rel="noopener" target="_blank">$1</a>')
+  # внутренние ссылки вида [текст](/consulting/...)
+  $t = [regex]::Replace($t, '\[([^\]]+)\]\((/[^)\s]*)\)', '<a href="$2">$1</a>')
   return $t
+}
+# «## Частые вопросы»: каждый абзац вида «**Вопрос?** Ответ.» — вопрос с ответом; идут на страницу и в FAQPage
+function Kb-Faq([string[]]$lines) {
+  $sec = ''; $qa = @()
+  foreach ($l in $lines) {
+    if ($l -match '^## (.+)$') { $sec = $Matches[1].Trim(); continue }
+    if ($sec -eq 'Частые вопросы' -and $l -match '^\*\*(.+?)\*\*\s+(.+)$') {
+      $q = $Matches[1].Trim(); $a = ([regex]::Replace($Matches[2].Trim(), '\[([^\]]+)\]\([^)\s]*\)', '$1') -replace '\*\*', '')
+      $qa += '{"@type": "Question", "name": ' + (JStr $q) + ', "acceptedAnswer": {"@type": "Answer", "text": ' + (JStr $a) + '}}'
+    }
+  }
+  return ($qa -join ', ')
+}
+function Kb-FaqNode([string]$url, [string]$name, [string]$qa) {
+  if (-not $qa) { return '' }
+  return ",`n    {`n      `"@type`": `"FAQPage`",`n      `"@id`": `"$url#faq`",`n      `"url`": `"$url`",`n      `"name`": $(JStr $name),`n      `"inLanguage`": `"ru`",`n      `"mainEntity`": [$qa]`n    }"
 }
 function Kb-Slug([string]$text, [string]$topic) {
   $lw = $kbTopics[$topic].links
@@ -297,6 +318,10 @@ function Md-Formula([string]$tex) {
     '<span>' + (Html-Esc $m.Groups[1].Value.Trim()) + ' =</span><span class="kb-frac"><span>' + (Html-Esc $m.Groups[2].Value.Trim().Replace(' - ', ' − ')) + '</span><span>' + (Html-Esc $m.Groups[3].Value.Trim()) + '</span></span><span>' + (Html-Esc $tail) + '</span></div>'
 }
 function Kb-Para([string]$txt, [ref]$related, $o) {
+  if ($script:kbSec -eq 'Частые вопросы' -and $txt -match '^\*\*(.+?)\*\*\s+(.+)$') {
+    $fq = $Matches[1].Trim(); $fa = $Matches[2].Trim()
+    return '<div class="svc-faq"><h3>' + (Md-Inline $fq) + '</h3><p>' + (Md-Inline $fa) + '</p></div>'
+  }
   # абзац-источник («Источник: …», «Подробнее … в статье …») закрывает блок «Связанные инструменты»; строка курсивом целиком — подпись об авторе инструмента
   $src = $txt -match '^(Источник|Подробнее)' -and $txt -match '\]\(https?://'
   # статья ещё не вышла на bitobe.ru: вместо ссылки на источник строка о происхождении материала
@@ -307,13 +332,14 @@ function Kb-Para([string]$txt, [ref]$related, $o) {
 }
 function Md-Html([string[]]$lines, [string]$topic) {
   $o = New-Object System.Collections.Generic.List[string]
-  $para = @(); $list = $null; $items = @(); $related = $false; $i = 0
+  $para = @(); $list = $null; $items = @(); $related = $false; $i = 0; $script:kbSec = ''
   while ($i -lt $lines.Count) {
     $l = $lines[$i].TrimEnd()
     if ($list -and -not ($l -match '^(\s*- |\d+\. )')) { $o.Add("<$list>" + ($items -join '') + "</$list>"); $list = $null; $items = @() }
     if ($l -eq '') { if ($para.Count) { $o.Add((Kb-Para ($para -join ' ') ([ref]$related) $o)); $para = @() }; $i++; continue }
     if ($l -match '^## (.+)$') {
       if ($related) { $o.Add('</div>'); $related = $false }
+      $script:kbSec = $Matches[1].Trim()
       if ($Matches[1] -eq 'Связанные инструменты') { $o.Add('<div class="kb-related">'); $related = $true }
       $o.Add('<h2>' + (Md-Inline $Matches[1]) + '</h2>'); $i++; continue }
     if ($l -match '^```') {
@@ -449,11 +475,11 @@ foreach ($topic in $kbTopics.Keys) {
     $slug = $path.TrimEnd('/').Split('/')[-1]
     if ($kbContribManual.ContainsKey($slug)) {
       $contrib = ",`n      `"contributor`": [" + (($kbContribManual[$slug] | ForEach-Object { '{"@type": "' + $_[0] + '", "name": ' + (JStr $_[1]) + $(if ($_[2]) { ', "alternateName": ' + (JStr $_[2]) } else { '' }) + '}' }) -join ', ') + "]"
-    }    $extra = ",`n      `"headline`": $(JStr $h1),$($contrib.TrimStart(','))" + $(if ($contrib) { ',' } else { '' }) + "`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$kbPublished`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
+    }    $extra = ",`n      `"headline`": $(JStr $h1),$($contrib.TrimStart(','))" + $(if ($contrib) { ',' } else { '' }) + "`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$(if ($kbModified[$slug]) { $kbModified[$slug] } else { $kbPublished })`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
     $pages["kb-$topic-$($path.TrimEnd('/').Split('/')[-1])"] = @{
       path = $path; out = $path.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; ogtype = 'article'; kb = $true
       crumbs = @(@('Консалтинг', '/consulting/'), $crBaza, $crTopic, @($h1, $path))
-      title = $title; desc = $desc; keys = ''; content = $html; node = (Kb-Node 'Article' $url $title $desc $extra)
+      title = $title; desc = $desc; keys = ''; content = $html; node = ((Kb-Node 'Article' $url $title $desc $extra) + (Kb-FaqNode $url $h1 (Kb-Faq $body)))
     }
     $cards += Kb-Card $n $path $h1 $desc; $cardByNum[$n] = $cards[-1]
     $llmsKb += "- [$h1]($url): $desc"
@@ -477,12 +503,24 @@ foreach ($topic in $kbTopics.Keys) {
     'diagnostika-potrebnostey' = @('/consulting/sistema-obucheniya/', 'Аудит и построение системы обучения в вашей компании')
     'perenos-obucheniya' = @('/consulting/sistema-obucheniya/', 'Система обучения, в которой знания доходят до работы')
   }
+  # текст хаба: _src/baza-hubs/<тема>.md; часть до строки <!--cards--> идёт перед карточками, после неё — под карточками
+  $hubFaq = ''
+  $hubMd = Join-Path $Root "_src/baza-hubs/$topic.md"
+  if (Test-Path $hubMd) {
+    $hl = [IO.File]::ReadAllText($hubMd, $u8).Replace("`r`n", "`n").Split("`n")
+    $cut = [array]::IndexOf($hl, '<!--cards-->'); if ($cut -lt 0) { throw "$topic.md: нет строки <!--cards-->" }
+    $pre = if ($cut -gt 0) { $hl[0..($cut - 1)] } else { @() }; $post = $hl[($cut + 1)..($hl.Count - 1)]
+    $k = $html.IndexOf('<h2 class="kb-group">'); if ($k -lt 0) { $k = $html.IndexOf('<div class="kb-cards">') }
+    if (@($pre | Where-Object { $_.Trim() }).Count) { $html = $html.Substring(0, $k) + '<div class="kb-body kb-hub">' + "`n" + (Md-Html $pre $topic) + "`n</div>`n" + $html.Substring($k) }
+    $html += "`n" + '<div class="kb-body kb-hub">' + "`n" + (Md-Html $post $topic) + "`n</div>"
+    $hubFaq = Kb-FaqNode ($site + $tpath) $T.h1 (Kb-Faq $hl)
+  }
   if ($svcHub[$topic]) { $html += "`n" + '<p class="kb-service">Услуга: <a href="' + $svcHub[$topic][0] + '">' + (Html-Esc $svcHub[$topic][1]) + '</a></p>' }
   $extra = ",`n      `"isPartOf`": { `"@id`": `"$site/consulting/baza/`" },`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"mainEntity`": { `"@type`": `"ItemList`", `"itemListElement`": [$($listLd -join ', ')] }"
   $pages["kb-$topic"] = @{
     path = $tpath; out = $tpath.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; kb = $true
     crumbs = @(@('Консалтинг', '/consulting/'), $crBaza, $crTopic)
-    title = $T.title; desc = $T.desc; keys = $T.keys; content = $html; node = (Kb-Node 'CollectionPage' ($site + $tpath) $T.title $T.desc $extra)
+    title = $T.title; desc = $T.desc; keys = $T.keys; content = $html; node = ((Kb-Node 'CollectionPage' ($site + $tpath) $T.title $T.desc $extra) + $hubFaq)
   }
   $topicCards += Kb-Card $tn $tpath $T.h1 $T.lead
   $llmsKb += ""; $llmsTopics += @{ h = $T.h1; url = $site + $tpath; lead = $T.lead; items = $llmsKb }; $llmsKb = @()
