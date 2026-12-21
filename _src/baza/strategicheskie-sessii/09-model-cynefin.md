@@ -1,6 +1,6 @@
 # Модель Cynefin
 
-**Для выкладки.** Адрес: /consulting/baza/strategicheskie-sessii/model-cynefin/. Title: «Модель Cynefin Дэйва Сноудена: как выбирать способ решения под тип ситуации — Александр Пронин». Description: «Пять областей модели Cynefin: ясная, сложная (complicated), запутанная (complex), хаотичная и беспорядок. Как руководителю определить тип ситуации и выбрать способ действий.»
+**Для выкладки.** Адрес: /consulting/baza/strategicheskie-sessii/model-cynefin/. Title: «Модель Cynefin Дэйва Сноудена: способ решения под тип ситуации». Description: «Пять областей модели Cynefin: ясная, сложная (complicated), запутанная (complex), хаотичная и беспорядок.»
 
 *Авторы — Дэйв Сноуден и Мэри Бун (David Snowden, Mary Boone), статья «A Leader's Framework for Decision Making», Harvard Business Review, 2007. Изложение — Александр Пронин.*
 

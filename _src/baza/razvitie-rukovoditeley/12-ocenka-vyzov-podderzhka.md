@@ -1,6 +1,6 @@
 # Оценка, вызов, поддержка
 
-**Для выкладки.** Адрес: /consulting/baza/razvitie-rukovoditeley/ocenka-vyzov-podderzhka/. Title: «Модель ACS Центра творческого лидерства: оценка, вызов и поддержка в развитии руководителей — Александр Пронин». Description: «Три элемента развивающего опыта по модели Center for Creative Leadership. Как проверить по ним программу, проект или назначение и что добавить, если элемента не хватает.»
+**Для выкладки.** Адрес: /consulting/baza/razvitie-rukovoditeley/ocenka-vyzov-podderzhka/. Title: «Модель ACS: оценка, вызов и поддержка в развитии руководителей». Description: «Три элемента развивающего опыта по модели Center for Creative Leadership.»
 
 *Модель разработана Центром творческого лидерства (Center for Creative Leadership, CCL). Изложение — Александр Пронин.*
 

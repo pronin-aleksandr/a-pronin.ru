@@ -1,6 +1,6 @@
 # Операционная модель: четыре фрейма
 
-**Для выкладки.** Адрес: /consulting/baza/strategicheskie-sessii/operacionnaya-model/. Title: «Операционная модель компании: TOM, 7S, Operating Model Canvas и цепочка ценности — Александр Пронин». Description: «Что такое операционная модель, зачем она нужна после стратегической сессии и какой из четырёх фреймов выбрать: Target Operating Model, McKinsey 7S, Operating Model Canvas, цепочка ценности Портера.»
+**Для выкладки.** Адрес: /consulting/baza/strategicheskie-sessii/operacionnaya-model/. Title: «Операционная модель компании: TOM, 7S, Operating Model Canvas». Description: «Что такое операционная модель, зачем она нужна после стратегической сессии и как выбрать фрейм: TOM, McKinsey 7S, Operating Model Canvas, цепочка ценности.»
 
 *Автор материала — Ирина Ковпак, консультант. Изложение — Александр Пронин.*
 

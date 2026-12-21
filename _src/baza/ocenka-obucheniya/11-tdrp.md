@@ -1,6 +1,6 @@
 # Стандарт отчётности TDRp
 
-**Для выкладки.** Адрес: /consulting/baza/ocenka-obucheniya/tdrp/. Title: «Talent Development Reporting Principles (TDRp): метрики и отчёты для управления обучением как бизнесом — Александр Пронин». Description: «Три типа метрик функции обучения: эффективность, результативность и результат. Три отчёта TDRp и как перейти от отчёта о часах к управлению по целям.»
+**Для выкладки.** Адрес: /consulting/baza/ocenka-obucheniya/tdrp/. Title: «Talent Development Reporting Principles (TDRp): метрики и отчёты». Description: «Три типа метрик функции обучения: эффективность, результативность и результат. Три отчёта TDRp и как перейти от отчёта о часах к управлению по целям.»
 
 *Автор подхода — Дэвид Вэнс (David Vance) и Center for Talent Reporting, 2012. Изложение — Александр Пронин.*
 

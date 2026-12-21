@@ -1,6 +1,6 @@
 # Освобождающие структуры
 
-**Для выкладки.** Адрес: /consulting/baza/strategicheskie-sessii/osvobozhdayushchie-struktury/. Title: «Освобождающие структуры (Liberating Structures): 33 формата, которые вовлекают всех участников встречи — Александр Пронин». Description: «Что такое освобождающие структуры Липмановича и Маккэндлесса, чем они отличаются от обычных совещаний и презентаций, и пять форматов, с которых удобно начать.»
+**Для выкладки.** Адрес: /consulting/baza/strategicheskie-sessii/osvobozhdayushchie-struktury/. Title: «Освобождающие структуры (Liberating Structures): 33 формата встреч». Description: «Что такое освобождающие структуры Липмановича и Маккэндлесса, чем они отличаются от обычных совещаний и презентаций, и пять форматов, с которых удобно начать.»
 
 *Авторы — Анри Липманович и Кит Маккэндлесс (Henri Lipmanowicz, Keith McCandless), книга «The Surprising Power of Liberating Structures», 2013. Изложение — Александр Пронин.*
 

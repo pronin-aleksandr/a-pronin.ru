@@ -1,6 +1,6 @@
 # Способность к обучению (learning agility)
 
-**Для выкладки.** Адрес: /consulting/baza/kadrovyy-rezerv/learning-agility/. Title: «Learning agility: способность учиться на опыте как критерий потенциала — Александр Пронин». Description: «Что такое learning agility по Ломбардо и Айхингеру, четыре её грани, как оценивать её при отборе в кадровый резерв и почему её путают с высокой результативностью.»
+**Для выкладки.** Адрес: /consulting/baza/kadrovyy-rezerv/learning-agility/. Title: «Learning agility: способность учиться на опыте как критерий потенциала». Description: «Learning agility по Ломбардо и Айхингеру: четыре грани способности учиться на опыте, оценка при отборе в резерв и отличие от результативности.»
 
 *Авторы концепции — Майкл Ломбардо и Роберт Айхингер (Michael Lombardo, Robert Eichinger), статья «High Potentials as High Learners», 2000. Изложение — Александр Пронин.*
 

@@ -1,6 +1,6 @@
 # Опросник системы переноса LTSI
 
-**Для выкладки.** Адрес: /consulting/baza/perenos-obucheniya/oprosnik-ltsi/. Title: «Опросник LTSI Холтона и Бейтса: как измерить условия переноса обучения — Александр Пронин». Description: «Что измеряет Learning Transfer System Inventory: факторы, которые помогают или мешают применять обучение в работе. Группы факторов и как использовать опросник до и после программы.»
+**Для выкладки.** Адрес: /consulting/baza/perenos-obucheniya/oprosnik-ltsi/. Title: «Опросник LTSI Холтона и Бейтса: как измерить условия переноса обучения». Description: «Что измеряет Learning Transfer System Inventory: факторы, которые помогают или мешают применять обучение в работе.»
 
 *Авторы — Элвуд Холтон, Рид Бейтс, Венди Руона (Elwood Holton, Reid Bates, Wendy Ruona), 2000. Изложение — Александр Пронин.*
 

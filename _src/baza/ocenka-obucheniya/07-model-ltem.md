@@ -1,6 +1,6 @@
 # Модель оценки LTEM Тальхаймера
 
-**Для выкладки.** Адрес: /consulting/baza/ocenka-obucheniya/model-ltem/. Title: «Модель LTEM Уилла Тальхаймера: восемь уровней оценки обучения вместо четырёх — Александр Пронин». Description: «Восемь уровней Learning-Transfer Evaluation Model: от посещаемости до эффектов переноса. Чем LTEM отличается от модели Киркпатрика и как выбрать уровень оценки для программы.»
+**Для выкладки.** Адрес: /consulting/baza/ocenka-obucheniya/model-ltem/. Title: «Модель LTEM Уилла Тальхаймера: восемь уровней оценки обучения». Description: «Восемь уровней Learning-Transfer Evaluation Model: от посещаемости до эффектов переноса.»
 
 *Автор модели — Уилл Тальхаймер (Will Thalheimer), 2018. Изложение — Александр Пронин.*
 
