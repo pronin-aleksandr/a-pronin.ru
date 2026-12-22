@@ -1233,7 +1233,7 @@ a.back-btn { text-decoration: none; }
 <div class="cred-grid">
 <div class="cred-card"><div class="cred-n">Роль</div><p class="cred-text">Соучредитель и Спортивный директор Федерации гонок дронов (беспилотных воздушных судов) Санкт-Петербурга</p></div>
 <div class="cred-card"><div class="cred-n">Судейство</div><p class="cred-text">Судья II категории по гонкам дронов. Главный судья соревнований, в том числе первой в России Студенческой лиги гонок дронов</p></div>
-<div class="cred-card"><div class="cred-n">Спортивные разряды</div><p class="cred-text">3-й спортивный разряд по гонкам дронов. 2-й спортивный разряд по компьютерному спорту (дисциплина: технический симулятор)</p></div>
+<div class="cred-card"><div class="cred-n">Спортивные разряды</div><p class="cred-text">2-й спортивный разряд по гонкам дронов. 2-й спортивный разряд по компьютерному спорту (дисциплина: технический симулятор)</p></div>
 <div class="cred-card"><div class="cred-n">Команда</div><p class="cred-text">Капитан команд Random Lite, Random SPb и Dash. OSD Name: Starwij</p></div>
 <div class="cred-card"><div class="cred-n">Организатор</div><p class="cred-text">Организатор соревнований в Санкт-Петербурге, Ленинградской и Псковской областях, университетах ИТМО и СПбГУТ, клубах ATOM.GAME, 3DFPV, Федерации скейтбординга СПб и других организациях</p></div>
 <div class="cred-card"><div class="cred-n">Уникальный рекорд</div><p class="cred-text">Один из двух пилотов из 240+ участников, принявших участие во всех 8 дисциплинах соревнований сезона 2024</p></div>
@@ -1247,6 +1247,12 @@ a.back-btn { text-decoration: none; }
 <!-- СПОРТИВНЫЕ -->
 <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:#fff;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(255,85,0,0.2);">Спортивные результаты</h3>
 <div class="d-awards-grid" style="margin-bottom:48px;">
+<div class="d-award-card" onclick="openScan('russia_2026_top6')" style="cursor:pointer">
+<div class="d-award-year">2026</div>
+<div class="d-award-badge d-badge-org">6</div>
+<p class="d-award-text">Топ-6 чемпионата и Кубка России 2026 — с&nbsp;Николаем Якубовским, командный зачёт<br><span style="opacity:.65;font-size:.9em">Чемпионат России: 330&nbsp;мм — 6&nbsp;место, 200&nbsp;мм — 8&nbsp;место<br>Кубок России: 330&nbsp;мм — 6&nbsp;место, 200&nbsp;мм — 6&nbsp;место</span></p>
+<div class="d-award-view">Открыть итоги</div>
+</div>
 <div class="d-award-card" onclick="openScan('rostec_finisher')" style="cursor:pointer">
 <div class="d-award-year">2026</div>
 <div class="d-award-badge d-badge-org">✦</div>
@@ -1286,7 +1292,7 @@ a.back-btn { text-decoration: none; }
 <p class="d-award-text">Кубок Санкт-Петербурга 2025, Класс 200 мм</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card" onclick="openScan('img43')" style="cursor:pointer">
+<div class="d-award-card show-more-item" onclick="openScan('img43')" style="display:none">
 <div class="d-award-year">2025</div>
 <div class="d-award-badge d-badge-2">2</div>
 <p class="d-award-text">Открытый чемпионат ИТМО, 200 мм (командный зачёт) — с Иваном Шустиным</p>
@@ -1673,6 +1679,7 @@ var eventsDrones = [
 
 
 var scanData = {
+'russia_2026_top6': '/img/8a9580f7dc80.jpg',
 'rostec_finisher': '/img/950b392ab1c2.jpg',
 'kubok_330_new': '/img/f8202e074cda.jpg',
 'szfo_200_1st': '/img/5e2f3f6e070e.jpg',
