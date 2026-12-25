@@ -534,7 +534,7 @@ $pages['kb'] = @{
 }
 
 # ── Страницы услуг: /consulting/<адрес>/ ──────────────────────────────────────
-# Тексты лежат в _src/uslugi/NN-*.md. Шапка до первой строки «---» (URL, Title, Description, запросы) и блок после последней «---»
+# Тексты лежат в _src/uslugi/NN-*.md. Шапка до первой строки «---» (URL, Title, Description, Keywords, запросы) и блок после последней «---»
 # на сайт не выводятся. «## H1: …» — заголовок, первый абзац после него — лид, «[Кнопка: Текст → …]» — кнопка в Telegram.
 # Страницы собираются из того же блока <!--@region baza-->, что и база знаний.
 $svcTg = 'https://t.me/Pronin_A_S'
@@ -550,7 +550,7 @@ $svcList = @()
 foreach ($f in (Get-ChildItem (Join-Path $Root '_src/uslugi') -Filter '*.md' | Sort-Object Name)) {
   $lines = [IO.File]::ReadAllText($f.FullName, $u8).Replace("`r`n", "`n").Split("`n")
   $meta = @{}
-  foreach ($l in $lines) { if ($l -match '^\*\*(URL|Title|Description):\*\*\s*(.+)$') { $meta[$Matches[1]] = $Matches[2].Trim() } }
+  foreach ($l in $lines) { if ($l -match '^\*\*(URL|Title|Description|Keywords):\*\*\s*(.+)$') { $meta[$Matches[1]] = $Matches[2].Trim() } }
   foreach ($k in 'URL', 'Title', 'Description') { if (-not $meta[$k]) { throw "$($f.Name): нет поля $k" } }
   $seps = @(); for ($i = 0; $i -lt $lines.Count; $i++) { if ($lines[$i].Trim() -eq '---') { $seps += $i } }
   if ($seps.Count -lt 2) { throw "$($f.Name): нужны две строки «---»" }
@@ -597,7 +597,7 @@ foreach ($f in (Get-ChildItem (Join-Path $Root '_src/uslugi') -Filter '*.md' | S
   $pages[$key] = @{
     path = $path; out = $path.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; kb = $true; ogtype = 'website'
     crumbs = @(@('Консалтинг', '/consulting/'), @('Услуги', '/consulting/uslugi/'), @($h1, $path))
-    title = $meta.Title; desc = $meta.Description; content = $html; node = $node
+    title = $meta.Title; desc = $meta.Description; keys = $meta.Keywords; content = $html; node = $node
   }
   $svcList += @{ h1 = $h1; path = $path; desc = $meta.Description; url = $url }
 }
@@ -608,6 +608,7 @@ $src = $src.Replace('<!--@SERVICES-->', $svcMini)
 $n = 0; $svcCards = ($svcList | ForEach-Object { $n++; (Kb-Card $n $_.path $_.h1 $_.desc).Replace('Читать →', 'Подробнее →') }) -join "`n"
 $svcHubTitle = 'Услуги: программы для руководителей, стратсессии, система обучения'
 $svcHubDesc = 'Программы развития руководителей, проведение стратегических сессий, построение системы обучения и оценка его эффективности, модерация деловых мероприятий.'
+$svcHubKeys = 'программы развития руководителей, проведение стратегической сессии, система обучения персонала, оценка эффективности обучения, модератор мероприятия, Александр Пронин'
 $svcHubH1 = 'Услуги в корпоративном обучении и развитии руководителей'
 $html = (Kb-Crumbs @(, @('Услуги', '/consulting/uslugi/'))) + "`n<h1>" + (Html-Esc $svcHubH1) + "</h1>`n" + '<div class="kb-body svc">' + "`n" +
   '<p class="kb-lead">Проектирую и провожу программы развития руководителей, готовлю и веду стратегические сессии, помогаю выстроить систему корпоративного обучения и оценку его эффективности, веду и модерирую деловые мероприятия. Работаю с первыми лицами, HR- и L&amp;D-командами.</p>' + "`n" +
@@ -619,7 +620,7 @@ $items = @(); $n = 0; foreach ($x in $svcList) { $n++; $items += '{"@type": "Lis
 $pages['svc-hub'] = @{
   path = '/consulting/uslugi/'; out = 'consulting/uslugi/index.html'; img = $imgC; region = 'baza'; kb = $true; ogtype = 'website'
   crumbs = @(@('Консалтинг', '/consulting/'), @('Услуги', '/consulting/uslugi/'))
-  title = $svcHubTitle; desc = $svcHubDesc; content = $html
+  title = $svcHubTitle; desc = $svcHubDesc; keys = $svcHubKeys; content = $html
   node = (Kb-Node 'CollectionPage' "$site/consulting/uslugi/" $svcHubTitle $svcHubDesc (",`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"mainEntity`": { `"@type`": `"ItemList`", `"itemListElement`": [" + ($items -join ', ') + "] }"))
 }
 
@@ -663,7 +664,7 @@ foreach ($key in $pages.Keys) {
   $head = @"
 <title>$(Esc $p.title)</title>
 <meta name="description" content="$(Esc $(if ($p.metaDesc) { $p.metaDesc } else { $p.desc }))"/>
-$(if ($p.keys) { "<meta name=`"keywords`" content=`"$(Esc $p.keys)`"/>" } else { "<!-- -->" })
+$(if ($p['keys']) { "<meta name=`"keywords`" content=`"$(Esc $p['keys'])`"/>" } else { "<!-- -->" })
 <meta name="author" content="Александр Пронин"/>
 <link rel="canonical" href="$url"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
