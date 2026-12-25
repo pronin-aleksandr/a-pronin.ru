@@ -817,6 +817,10 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 }
 .news-link::after { content: '→'; }
 .news-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.news-flash { outline: 2px solid transparent; outline-offset: 4px; animation: placeFlash 3s ease-out; }
+@keyframes placeFlash { 0%, 60% { outline-color: #c8a84b; } 100% { outline-color: transparent; } }
+#drone .news-flash, .page-d .news-flash { animation-name: placeFlashD; }
+@keyframes placeFlashD { 0%, 60% { outline-color: #ff5500; } 100% { outline-color: transparent; } }
 .news-item.news-flash { animation: newsFlash 2.2s ease-out; }
 @keyframes newsFlash { 0%, 35% { background: rgba(200,168,75,0.14); } 100% { background: transparent; } }
 .page-d .news-item.news-flash { animation-name: newsFlashD; }
@@ -1283,12 +1287,12 @@ a.back-btn { text-decoration: none; }
 <div class="container">
 <div class="sec-header"><span class="sec-num">01</span><h2 class="sec-title">Ключевые компетенции</h2></div>
 <div class="comp-grid">
-<div class="comp-card"><div class="comp-n">01</div><p class="comp-text">T&amp;D и L&amp;D консалтинг — разработка стратегии обучения и развития персонала</p></div>
-<div class="comp-card"><div class="comp-n">02</div><p class="comp-text">Проектирование и реализация сложных образовательных решений</p></div>
-<div class="comp-card"><div class="comp-n">03</div><p class="comp-text">Формирование и обучение управленческих резервов</p></div>
-<div class="comp-card"><div class="comp-n">04</div><p class="comp-text">Работа с талантами и HiPo-сотрудниками</p></div>
-<div class="comp-card"><div class="comp-n">05</div><p class="comp-text">Фасилитация, модерация круглых столов и стратегических сессий</p></div>
-<div class="comp-card"><div class="comp-n">06</div><p class="comp-text">Развитие управленческих команд и бизнес-коучинг</p></div>
+<div id="mesto-3ebf484f" class="comp-card"><div class="comp-n">01</div><p class="comp-text">T&amp;D и L&amp;D консалтинг — разработка стратегии обучения и развития персонала</p></div>
+<div id="mesto-84d1fcee" class="comp-card"><div class="comp-n">02</div><p class="comp-text">Проектирование и реализация сложных образовательных решений</p></div>
+<div id="mesto-ae4e8537" class="comp-card"><div class="comp-n">03</div><p class="comp-text">Формирование и обучение управленческих резервов</p></div>
+<div id="mesto-51c9a0eb" class="comp-card"><div class="comp-n">04</div><p class="comp-text">Работа с талантами и HiPo-сотрудниками</p></div>
+<div id="mesto-b714342d" class="comp-card"><div class="comp-n">05</div><p class="comp-text">Фасилитация, модерация круглых столов и стратегических сессий</p></div>
+<div id="mesto-70c45a0d" class="comp-card"><div class="comp-n">06</div><p class="comp-text">Развитие управленческих команд и бизнес-коучинг</p></div>
 </div>
 </div>
 </div>
@@ -1310,15 +1314,15 @@ a.back-btn { text-decoration: none; }
 <div class="container">
 <div class="sec-header"><span class="sec-num">03</span><h2 class="sec-title">Образование</h2></div>
 <div class="edu-list">
-<div class="edu-item">
+<div id="mesto-2e842592" class="edu-item">
 <div class="edu-year">СПбГЭУ</div>
 <div><div class="edu-org">Санкт-Петербургский государственный экономический университет</div><div class="edu-prog">Президентская программа подготовки управленческих кадров; Менеджмент</div></div>
 </div>
-<div class="edu-item">
+<div id="mesto-3d9dae81" class="edu-item">
 <div class="edu-year">ИПП «Иматон»</div>
 <div><div class="edu-org">Институт практической психологии «Иматон»</div><div class="edu-prog">Тренер и группа: секреты профессионального мастерства</div></div>
 </div>
-<div class="edu-item">
+<div id="mesto-53223439" class="edu-item">
 <div class="edu-year">PowerLexis</div>
 <div><div class="edu-org">Коммуникационная компания PowerLexis</div><div class="edu-prog">Фундаментальные принципы и инструменты фасилитации: методология, компетенции и этика фасилитатора</div></div>
 </div>
@@ -1330,18 +1334,18 @@ a.back-btn { text-decoration: none; }
 <div class="container">
 <div class="sec-header"><span class="sec-num">04</span><h2 class="sec-title">Благодарности и сертификаты</h2></div>
 <div class="awards-grid">
-<div class="award-card" onclick="openScan('/docs/scans/blagodarnost-rebko-final-luchshij-proekt-vypusknika-prezidentskoj-programmy-2026-pronin-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность директора Корпоративного университета СПб Э.М.Ребко за участие в проведении финала конкурса «Лучший проект выпускника Президентской программы Санкт-Петербурга 2026»</p><a class="award-link" href="/docs/blagodarnost-rebko-final-luchshij-proekt-vypusknika-prezidentskoj-programmy-2026-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card" onclick="openScan('/docs/scans/bitobe-otzyv-promsvyazbank-litvinova-2025-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарственное письмо ПАО «Промсвязьбанк» за успешную реализацию программы «Драйверы развития» для развития культуры непрерывного обучения</p><a class="award-link" href="/docs/bitobe-otzyv-promsvyazbank-litvinova-2025.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card" onclick="openScan('/docs/scans/blagodarnost-administracii-gubernatora-spb-pronin-2024-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность Администрации Губернатора СПб за вклад в реализацию приоритетных направлений кадровой политики в исполнительных органах государственной власти</p><a class="award-link" href="/docs/blagodarnost-administracii-gubernatora-spb-pronin-2024.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card" onclick="openScan('/docs/scans/blagodarstvennoe-pismo-vice-gubernatora-spb-knyagnin-pronin-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарственное письмо Вице-губернатора СПб В.Н.Княгнина за добросовестный труд и вклад в реализацию Президентской программы</p><a class="award-link" href="/docs/blagodarstvennoe-pismo-vice-gubernatora-spb-knyagnin-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card" onclick="openScan('/docs/scans/blagodarstvennoe-pismo-rebko-za-uchastie-v-konkurse-luchshie-kadrovye-tekhnologii-szfo-2024-pronin-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарственное письмо директора Корпоративного университета СПб Э.М.Ребко за участие в конкурсе «Лучшие кадровые технологии СЗФО — 2024»</p><a class="award-link" href="/docs/blagodarstvennoe-pismo-rebko-za-uchastie-v-konkurse-luchshie-kadrovye-tekhnologii-szfo-2024-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card" onclick="openScan('/docs/scans/blagodarstvennoe-pismo-mihajlova-za-razvitie-mentorstva-pronin-2023-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарственное письмо А.С.Михайлова за развитие менторства на государственной гражданской службе Санкт-Петербурга</p><a class="award-link" href="/docs/blagodarstvennoe-pismo-mihajlova-za-razvitie-mentorstva-pronin-2023.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-spikeru-foruma-truda-2024-pronin-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность спикеру VIII Санкт-Петербургского международного Форума Труда</p><a class="award-link" href="/docs/blagodarnost-spikeru-foruma-truda-2024-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-knyagnina-za-uchastie-v-kachestve-moderatora-komandy-guap-pronin-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность Вице-губернатора Княгнина за участие в качестве модератора программы «От идеи до результата»</p><a class="award-link" href="/docs/blagodarnost-knyagnina-za-uchastie-v-kachestve-moderatora-komandy-guap-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnostyu-baltijskogo-foruma-za-vklad-v-organizaciyu-i-provedenie-pronin-2022-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность Балтийского форума за вклад в организацию II Балтийского форума выпускников Президентской программы</p><a class="award-link" href="/docs/blagodarnostyu-baltijskogo-foruma-za-vklad-v-organizaciyu-i-provedenie-pronin-2022.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-fbu-federalnyj-resursnyj-centr-bunkin-pronin-2021-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность ФБУ «Федеральный ресурсный центр» за участие в реализации программы подготовки управленческих кадров для организаций народного хозяйства РФ</p><a class="award-link" href="/docs/blagodarnost-fbu-federalnyj-resursnyj-centr-bunkin-pronin-2021.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-sankt-peterburgskogo-mezhregionalnogo-resursnogo-centra-pahorukov-pronin-2020-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность СПб межрегионального ресурсного центра за добросовестный труд и высокие результаты в работе</p><a class="award-link" href="/docs/blagodarnost-sankt-peterburgskogo-mezhregionalnogo-resursnogo-centra-pahorukov-pronin-2020.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
-<div class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-spbutuieh-za-vysokij-uroven-masterstva-pronin-2019-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность СПбУТУиЭ за высокий уровень мастерства на мероприятии «Профессиональное развитие на государственной службе»</p><a class="award-link" href="/docs/blagodarnost-spbutuieh-za-vysokij-uroven-masterstva-pronin-2019.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-3b9614c7" class="award-card" onclick="openScan('/docs/scans/blagodarnost-rebko-final-luchshij-proekt-vypusknika-prezidentskoj-programmy-2026-pronin-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность директора Корпоративного университета СПб Э.М.Ребко за участие в проведении финала конкурса «Лучший проект выпускника Президентской программы Санкт-Петербурга 2026»</p><a class="award-link" href="/docs/blagodarnost-rebko-final-luchshij-proekt-vypusknika-prezidentskoj-programmy-2026-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-1e920881" class="award-card" onclick="openScan('/docs/scans/bitobe-otzyv-promsvyazbank-litvinova-2025-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарственное письмо ПАО «Промсвязьбанк» за успешную реализацию программы «Драйверы развития» для развития культуры непрерывного обучения</p><a class="award-link" href="/docs/bitobe-otzyv-promsvyazbank-litvinova-2025.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-560cfcb8" class="award-card" onclick="openScan('/docs/scans/blagodarnost-administracii-gubernatora-spb-pronin-2024-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность Администрации Губернатора СПб за вклад в реализацию приоритетных направлений кадровой политики в исполнительных органах государственной власти</p><a class="award-link" href="/docs/blagodarnost-administracii-gubernatora-spb-pronin-2024.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-36e0772b" class="award-card" onclick="openScan('/docs/scans/blagodarstvennoe-pismo-vice-gubernatora-spb-knyagnin-pronin-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарственное письмо Вице-губернатора СПб В.Н.Княгнина за добросовестный труд и вклад в реализацию Президентской программы</p><a class="award-link" href="/docs/blagodarstvennoe-pismo-vice-gubernatora-spb-knyagnin-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-c8948ce3" class="award-card" onclick="openScan('/docs/scans/blagodarstvennoe-pismo-rebko-za-uchastie-v-konkurse-luchshie-kadrovye-tekhnologii-szfo-2024-pronin-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарственное письмо директора Корпоративного университета СПб Э.М.Ребко за участие в конкурсе «Лучшие кадровые технологии СЗФО — 2024»</p><a class="award-link" href="/docs/blagodarstvennoe-pismo-rebko-za-uchastie-v-konkurse-luchshie-kadrovye-tekhnologii-szfo-2024-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-d2837efe" class="award-card" onclick="openScan('/docs/scans/blagodarstvennoe-pismo-mihajlova-za-razvitie-mentorstva-pronin-2023-1.jpg')" style="cursor:pointer"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарственное письмо А.С.Михайлова за развитие менторства на государственной гражданской службе Санкт-Петербурга</p><a class="award-link" href="/docs/blagodarstvennoe-pismo-mihajlova-za-razvitie-mentorstva-pronin-2023.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-e83b6898" class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-spikeru-foruma-truda-2024-pronin-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность спикеру VIII Санкт-Петербургского международного Форума Труда</p><a class="award-link" href="/docs/blagodarnost-spikeru-foruma-truda-2024-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-d418218c" class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-knyagnina-za-uchastie-v-kachestve-moderatora-komandy-guap-pronin-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность Вице-губернатора Княгнина за участие в качестве модератора программы «От идеи до результата»</p><a class="award-link" href="/docs/blagodarnost-knyagnina-za-uchastie-v-kachestve-moderatora-komandy-guap-pronin.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-39ce460a" class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnostyu-baltijskogo-foruma-za-vklad-v-organizaciyu-i-provedenie-pronin-2022-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность Балтийского форума за вклад в организацию II Балтийского форума выпускников Президентской программы</p><a class="award-link" href="/docs/blagodarnostyu-baltijskogo-foruma-za-vklad-v-organizaciyu-i-provedenie-pronin-2022.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-87251653" class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-fbu-federalnyj-resursnyj-centr-bunkin-pronin-2021-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность ФБУ «Федеральный ресурсный центр» за участие в реализации программы подготовки управленческих кадров для организаций народного хозяйства РФ</p><a class="award-link" href="/docs/blagodarnost-fbu-federalnyj-resursnyj-centr-bunkin-pronin-2021.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-5600aa32" class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-sankt-peterburgskogo-mezhregionalnogo-resursnogo-centra-pahorukov-pronin-2020-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность СПб межрегионального ресурсного центра за добросовестный труд и высокие результаты в работе</p><a class="award-link" href="/docs/blagodarnost-sankt-peterburgskogo-mezhregionalnogo-resursnogo-centra-pahorukov-pronin-2020.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
+<div id="mesto-f9b743f7" class="award-card show-more-item" onclick="openScan('/docs/scans/blagodarnost-spbutuieh-za-vysokij-uroven-masterstva-pronin-2019-1.jpg')" style="cursor:pointer;display:none"><div class="award-icon"><svg viewbox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"></path></svg></div><p class="award-text">Благодарность СПбУТУиЭ за высокий уровень мастерства на мероприятии «Профессиональное развитие на государственной службе»</p><a class="award-link" href="/docs/blagodarnost-spbutuieh-za-vysokij-uroven-masterstva-pronin-2019.pdf" onclick="event.preventDefault()">Открыть документ</a></div>
 <button class="show-more-btn" id="c-awards-show-more" onclick="document.querySelectorAll('#c-awards .show-more-item').forEach(el=&gt;el.style.display='');this.style.display='none'">Показать все →</button></div>
 </div>
 </div>
@@ -1386,7 +1390,7 @@ a.back-btn { text-decoration: none; }
 <a class="video-card" href="https://rutube.ru/video/8441c655e0b6ca4bc0dae20fea413bf8/" target="_blank"><div class="video-thumb"><span class="vid-platform">Rutube</span><div class="play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="vid-title">ИИ уже в команде. Как управлять?</span></a>
 <a class="video-card" href="https://vkvideo.ru/video-120297739_456241144" target="_blank"><div class="video-thumb"><span class="vid-platform">VK Video</span><div class="play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="vid-title">Подкаст «Бизнес-сказки на ночь»: о командах, лидерстве и роли ИИ в развитии людей</span></a>
 <a class="video-card" href="https://vkvideo.ru/video-200393_456239163" target="_blank"><div class="video-thumb"><span class="vid-platform">VK Video</span><div class="play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="vid-title">3 вопроса за 3 минуты: Александр Пронин</span></a>
-<div class="video-card" style="cursor:pointer" onclick="document.getElementById('vmv-modal').classList.add('open');document.body.style.overflow='hidden'">
+<div id="mesto-ca6540a8" class="video-card" style="cursor:pointer" onclick="document.getElementById('vmv-modal').classList.add('open');document.body.style.overflow='hidden'">
   <div class="video-thumb" style="background:linear-gradient(135deg,#0f1923 60%,rgba(200,168,75,0.15))">
     <span class="vid-platform">Серия · 6 эпизодов</span>
     <div class="play-btn" style="border-color:var(--c-gold)"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
@@ -1583,7 +1587,12 @@ window.addEventListener('DOMContentLoaded', function() {
   if (active) activateScrollspy(active.id);
   // ссылка вида /consulting/#c-awards — докрутить до блока, когда загрузятся картинки
   var hashTarget = location.hash && document.getElementById(location.hash.slice(1));
-  if (hashTarget) window.addEventListener('load', function() { hashTarget.scrollIntoView({ block: 'start' }); });
+  if (hashTarget && /^mesto-/.test(hashTarget.id)) { // карточка из поиска
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(function(e) { window.addEventListener(e, function() { moved = true; }, { once: true, passive: true }); });
+    showListItem(hashTarget.id, 'instant');
+    window.addEventListener('load', function() { if (!moved) showListItem(hashTarget.id, 'instant'); });
+  } else if (hashTarget) window.addEventListener('load', function() { hashTarget.scrollIntoView({ block: 'start' }); });
 
   // Внутренние якоря профиля — плавный скролл без смены адреса
   document.addEventListener('click', function(e) {
@@ -1862,7 +1871,7 @@ function newsLinks(item) {
     return out.length > 1 ? `<div class="news-links">${out.join('')}</div>` : out[0];
 }
 
-// Прокрутить к новости на этой странице и коротко подсветить её
+// Прокрутить к новости или карточке на этой странице, раскрыв то, под чем она спрятана, и коротко подсветить её
 function showNewsItem(id) { showListItem('news-' + id); }
 function showListItem(id, behavior) {
     const el = document.getElementById(id);
@@ -1871,6 +1880,11 @@ function showListItem(id, behavior) {
     if (past && past.style.display === 'none') togglePast(past.id, past.previousElementSibling);
     const events = el.closest('.year-events');
     if (events && events.style.display === 'none') toggleYear(events.previousElementSibling);
+    // карточка профиля под кнопкой «Показать все»: нажимаем ближайшую такую кнопку после неё
+    if (!el.offsetParent) {
+        const btn = [...document.querySelectorAll('.show-more-btn')].find(b => el.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        if (btn) btn.click();
+    }
     el.scrollIntoView({ behavior: behavior || 'smooth', block: 'center' });
     el.classList.remove('news-flash'); void el.offsetWidth; el.classList.add('news-flash');
 }
