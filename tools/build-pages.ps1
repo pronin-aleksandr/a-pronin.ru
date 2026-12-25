@@ -142,7 +142,7 @@ foreach ($s in 'model-kirkpatrika', 'model-fillipsa-roi', 'kak-vybrat-model', 'k
 foreach ($s in 'ocenka-metakompetenciy', 'zony-zadach-dlya-ii', 'ot-pilota-k-praktike', 'obuchenie-rukovoditeley-rabote-s-ii', 'arhitektor-raboty', 'nerovnaya-granica-ii') { $kbModified[$s] = '2026-12-25' }
 $kbPublishedRu = '12 декабря 2026'
 # статьи, выложенные позже: последняя часть адреса → дата публикации и она же словами
-$kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026') }
+$kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026'); 'matrica-eyzenhauera' = @('2026-12-26', '26 декабря 2026') }
 $kbTopics = [ordered]@{
   'ocenka-obucheniya' = @{
     h1 = 'Оценка эффективности обучения'
@@ -165,7 +165,7 @@ $kbTopics = [ordered]@{
       'Обратная связь и разговоры' = @(4, 7, 13, 15, 16, 17, 26)
       'Команда' = @(5, 14, 19, 20, 21, 22, 23, 24)
       'Мотивация' = @(6, 8, 25, 27, 28)
-      'Руководитель и HR' = @(1, 2, 3, 9, 10, 11, 12, 18)
+      'Руководитель и HR' = @(1, 2, 3, 9, 10, 11, 12, 18, 29)
     }
     links = [ordered]@{ 'HR-компетенции' = 'hr-kompetencii-rukovoditelya'; 'адаптации' = 'plan-adaptacii-30-60-90'; 'сессия' = 'sessiya-rukovoditeli-hr'; 'Лид-ревью' = 'lid-revyu'; 'соавторства' = 'arhitektura-soavtorstva'; 'мотивации' = 'karta-motivacii'; 'смысла' = 'dialogi-smysla'; 'RQ' = 'zerkalo-realnosti-rq' }
   }
@@ -430,6 +430,53 @@ function Kb-SvcLine([string]$bh, [string]$topic) {
   return $bh.Substring(0, $k) + $line + "`n" + $bh.Substring($k)
 }
 $crBaza = @('База знаний', '/consulting/baza/')
+
+# ── Поиск: /js/poisk.js ищет по /js/poisk-index.json, индекс собирается здесь ──
+# Правила отсечения окончаний попадают в индекс, браузер применяет к запросу те же самые.
+$psStem = @(
+  '^(.{3,})(?:ся|сь)$',
+  '^(.{3,}?)(?:ениями|аниями|ениях|аниях|ением|анием|ениям|аниям|ение|ания|ение|ании|ения|ению|анию|ание|ений|аний|ении|остями|остью|ости|ость|остей|циями|циях|циям|цией|ция|ции|цию|ций|ировать|ируйте|ирует|ируют|ируем|ывать|ивать|ывает|ивает|ывают|ивают|ываем|иваем|ующий|ующая|ующие|ующих|ующего|ающий|ающие|ающих|иями|ями|ами|ыми|ими|ого|его|ому|ему|ией|иям|иях|ать|ять|ить|еть|уть|ает|яет|ают|яют|аем|яем|ите|йте|ишь|ешь|ала|яла|ила|ела|али|яли|или|ели|ало|ило|ая|яя|ое|ее|ие|ые|ый|ий|ой|ей|ом|ем|ам|ям|ах|ях|ую|юю|ых|их|ым|им|ов|ев|ия|ья|ию|ью|ии|ет|ут|ют|ит|ат|ят|ал|ял|ил|ел|а|я|о|е|и|ы|у|ю|ь|й)$',
+  '^(.{4,}?)(?:иров|ирова|ива|ыва)$'
+)
+$psStop = 'а без бы был была были быть в вам вас ваш весь во вот все всё вы где да для до его ее её если есть еще ещё же за и из или им их к как какие какой когда кто ли мне может можно мой мы на над надо найти не нет нее неё них но о об он она они оно от по под после потом при про с сам свой себя со так также такое такой там то того тоже только том тот ты у уже чего чем что чтобы это этого этот эта эти я нужно нужен инструмент инструменты модели'
+$psStopSet = @{}; foreach ($w in $psStop.Replace('ё', 'е').Split(' ')) { $psStopSet[$w] = 1 }
+$psRe = @($psStem | ForEach-Object { New-Object regex($_) }); $psCache = @{}
+$psWord = New-Object regex('[a-zа-я0-9]+'); $psCyr = New-Object regex('^[а-я]+$')
+function Ps-Stems([string]$t) {
+  $r = New-Object 'System.Collections.Generic.HashSet[string]'
+  foreach ($m in $psWord.Matches($t.ToLowerInvariant().Replace('ё', 'е').Replace('&', ''))) {
+    $w = $m.Value; if ($psStopSet[$w]) { continue }
+    if (-not $psCache.ContainsKey($w)) { $x = $w; if ($psCyr.IsMatch($x)) { foreach ($re in $psRe) { $x = $re.Replace($x, '$1') } }; $psCache[$w] = $x }
+    [void]$r.Add($psCache[$w])
+  }
+  return , $r
+}
+$psPages = New-Object System.Collections.Generic.List[string]
+$psHeads = New-Object 'System.Collections.Generic.SortedDictionary[string,object]' ([StringComparer]::Ordinal)
+$psBody = New-Object 'System.Collections.Generic.SortedDictionary[string,object]' ([StringComparer]::Ordinal)
+$psTopics = @($kbTopics.Keys | ForEach-Object { $kbTopics[$_].h1 })
+# $topicNo — номер темы базы или -1, тогда вместо темы подпись $label; $from — время выхода, до него страница в поиске не видна
+function Ps-Add([string]$path, [string]$h1, [string]$desc, [int]$topicNo, [string]$label, [string[]]$lines, [string]$keys = '', [string]$from = '') {
+  $id = $psPages.Count
+  $psPages.Add('{"u":' + (JStr $path) + ',"t":' + (JStr $h1) + ',"d":' + (JStr $desc) + $(if ($topicNo -ge 0) { ',"s":' + $topicNo } else { ',"g":' + (JStr $label) }) + $(if ($keys) { ',"k":' + (JStr $keys) }) + $(if ($from) { ',"f":"' + $from + '"' }) + '}')
+  $clean = $lines | ForEach-Object { [regex]::Replace($_, '\]\([^)]*\)', ']') }
+  foreach ($part in @(@($psHeads, ($clean | Where-Object { $_ -match '^#' })), @($psBody, ($clean | Where-Object { $_ -notmatch '^#' })))) {
+    foreach ($s in (Ps-Stems ($part[1] -join ' '))) { if (-not $part[0].ContainsKey($s)) { $part[0][$s] = New-Object System.Collections.Generic.List[int] }; $part[0][$s].Add($id) }
+  }
+}
+function Ps-B36([int]$n) { $d = '0123456789abcdefghijklmnopqrstuvwxyz'; $r = ''; do { $r = $d[$n % 36] + $r; $n = [int][math]::Floor($n / 36) } while ($n); return $r }
+# «основа:номера страниц»; номера — разности в системе по основанию 36; слова, которые есть почти везде, в индекс не идут
+function Ps-Pack($dict) {
+  $recs = foreach ($e in $dict.GetEnumerator()) { if ($e.Value.Count -le $psPages.Count * 0.4) { $prev = 0; $e.Key + ':' + (($e.Value | ForEach-Object { Ps-B36 ($_ - $prev); $prev = $_ }) -join ',') } }
+  return ($recs -join ';')
+}
+function Ps-Form([bool]$live, [string]$ver) {
+  $ex = @('Обратная связь', 'Оценка обучения', 'Кадровый резерв', 'Нейросети', 'Мотивация') | ForEach-Object { '<a href="/consulting/baza/?q=' + [uri]::EscapeDataString($_.ToLower()) + '" data-q="' + $_.ToLower() + '">' + $_ + '</a>' }
+  return '<form class="poisk" role="search" action="/consulting/baza/" method="get"' + $(if ($live) { ' data-live data-index="/js/poisk-index.json?v=' + $ver + '"' } else { '' }) + '>' + "`n" +
+    '<label class="sr-only" for="poisk">Поиск по базе знаний</label>' + "`n" +
+    '<div class="poisk-row"><input id="poisk" name="q" type="search" placeholder="Что ищете?" autocomplete="off" enterkeyhint="search"/><button type="submit">Найти</button></div>' + "`n" +
+    '<p class="poisk-ex">Часто нужно: ' + ($ex -join ' ') + "</p>`n</form>"
+}
 $llmsKb = @(); $llmsTopics = @()
 $topicCards = @()
 $tn = 0
@@ -489,6 +536,7 @@ foreach ($topic in $kbTopics.Keys) {
     }
     $cards += Kb-Card $n $path $h1 $desc; $cardByNum[$n] = $cards[-1]
     $llmsKb += "- [$h1]($url): $desc"
+    Ps-Add $path $h1 $desc ($tn - 1) '' $body
     $listLd += '{"@type": "ListItem", "position": ' + $n + ', "url": "' + $url + '", "name": ' + (JStr $h1) + '}'
   }
   if ($T.groups) {
@@ -529,9 +577,10 @@ foreach ($topic in $kbTopics.Keys) {
     title = $T.title; desc = $T.desc; keys = $T.keys; content = $html; node = ((Kb-Node 'CollectionPage' ($site + $tpath) $T.title $T.desc $extra) + $hubFaq)
   }
   $topicCards += Kb-Card $tn $tpath $T.h1 $T.lead
+  Ps-Add $tpath $T.h1 $T.desc -1 'Тема базы знаний' @()
   $llmsKb += ""; $llmsTopics += @{ h = $T.h1; url = $site + $tpath; lead = $T.lead; items = $llmsKb }; $llmsKb = @()
 }
-$html = (Kb-Crumbs @(, $crBaza)) + "`n<h1>" + (Html-Esc $kbIndex.h1) + "</h1>`n" + '<p class="kb-lead">' + (Html-Esc $kbIndex.lead) + "</p>`n" + '<div class="kb-cards">' + "`n" + ($topicCards -join "`n") + "`n</div>"
+$html = (Kb-Crumbs @(, $crBaza)) + "`n<h1>" + (Html-Esc $kbIndex.h1) + "</h1>`n" + '<p class="kb-lead">' + (Html-Esc $kbIndex.lead) + "</p>`n<!--@POISK-->`n" + '<div id="poisk-out" aria-live="polite"></div>' + "`n" + '<div class="kb-cards" id="poisk-rest">' + "`n" + ($topicCards -join "`n") + "`n</div>`n" + '<script defer src="/js/poisk.js"></script>'
 $pages['kb'] = @{
   path = '/consulting/baza/'; out = 'consulting/baza/index.html'; img = $imgC; region = 'baza'; kb = $true
   crumbs = @(@('Консалтинг', '/consulting/'), $crBaza)
@@ -606,6 +655,7 @@ foreach ($f in (Get-ChildItem (Join-Path $Root '_src/uslugi') -Filter '*.md' | S
     title = $meta.Title; desc = $meta.Description; keys = $meta.Keywords; content = $html; node = $node
   }
   $svcList += @{ h1 = $h1; path = $path; desc = $meta.Description; url = $url }
+  Ps-Add $path $h1 $meta.Description -1 'Услуга' $body
 }
 # компактный блок «Услуги» на /consulting/ (метка <!--@SERVICES--> в _src/site.html)
 $n = 0; $svcMini = ($svcList | ForEach-Object { $n++; '<a class="svc-mini" href="' + $_.path + '"><span>' + $n.ToString('00') + '</span>' + (Html-Esc $_.h1) + '</a>' }) -join "`n"
@@ -629,6 +679,65 @@ $pages['svc-hub'] = @{
   title = $svcHubTitle; desc = $svcHubDesc; keys = $svcHubKeys; content = $html
   node = (Kb-Node 'CollectionPage' "$site/consulting/uslugi/" $svcHubTitle $svcHubDesc (",`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"mainEntity`": { `"@type`": `"ItemList`", `"itemListElement`": [" + ($items -join ', ') + "] }"))
 }
+
+# ── Страница «Из роликов»: /consulting/roliki/ ────────────────────────────────
+# Серии лежат в _src/roliki/NN.json (поля описаны в _src/roliki/README.md). Вышедшие попадают в страницу сразу,
+# будущие — в <template>, их открывает js/roliki.js, когда наступит время выхода.
+$rolH1 = 'Из роликов'
+$rolLead = 'Здесь инструменты из мультиков «Корпоративное обучение, а не успешный успех». Найдите свою серию: рядом коротко, как пользоваться, и ссылка на подробный разбор.'
+$rolTitle = 'Из роликов: инструменты из серии «Корпоративное обучение»'
+$rolDesc = 'Инструменты из мультиков Александра Пронина «Корпоративное обучение, а не успешный успех»: по каждой серии коротко, как применить, и ссылка на разбор.'
+$rolCards = @(); $rolFirst = ''
+foreach ($f in (Get-ChildItem (Join-Path $Root '_src/roliki') -Filter '*.json' | Sort-Object Name -Descending)) {
+  $r = [IO.File]::ReadAllText($f.FullName, $u8) | ConvertFrom-Json
+  $no = [int]$f.BaseName
+  $day = [datetime]::ParseExact($r.vyhod, 'yyyy-MM-dd HH:mm', [Globalization.CultureInfo]::InvariantCulture)
+  $from = $day.ToString("yyyy-MM-dd'T'HH:mm':00+03:00'")
+  $dayRu = $day.ToString('d MMMM yyyy', [Globalization.CultureInfo]::GetCultureInfo('ru-RU'))
+  foreach ($l in $r.ssylki) { if (-not (Test-Path (Join-Path $Root $l[1].Trim('/'))) -and -not ($pages.Values | Where-Object { $_.path -eq $l[1] })) { throw "$($f.Name): нет страницы $($l[1])" } }
+  $links = @($r.ssylki | ForEach-Object { '<li><a href="' + $_[1] + '">' + (Html-Esc $_[0]) + '</a></li>' })
+  # ролик грузится только по нажатию: до этого на странице одна обложка (js/roliki.js меняет её на <video>)
+  if (-not (Test-Path (Join-Path $Root "video/roliki/seriya-$no.mp4"))) { throw "Серия ${no}: нет файла video/roliki/seriya-$no.mp4" }
+  $video = '<div class="rolik-video"><a class="rolik-play" href="/video/roliki/seriya-' + $no + '.mp4"><img src="/img/roliki/seriya-' + $no + '.webp" width="540" height="960" loading="lazy" alt="Смотреть серию ' + $no + ' «' + (Esc $r.nazvanie) + '»"/></a>' +
+    $(if ($r.youtube) { '<a class="rolik-yt" href="' + (Esc $r.youtube) + '" rel="noopener" target="_blank">Смотреть на YouTube</a>' } else { '' }) + '</div>'
+  $card = '<section class="rolik" id="seriya-' + $no + '">' + "`n" +
+    $video + "`n" +
+    '<div class="kb-body">' + "`n" + '<p class="rolik-num">Серия ' + $no + ' · <time datetime="' + $from + '">' + $dayRu + "</time></p>`n" +
+    '<h2>' + (Html-Esc $r.instrument) + "</h2>`n" + '<p class="rolik-name">Ролик «' + (Html-Esc $r.nazvanie) + "»</p>`n" + (Md-Html $r.tekst 'liderstvo-i-ii') + "`n" +
+    $(if ($links.Count) { '<ul class="rolik-links">' + ($links -join '') + "</ul>`n" } else { '' }) +
+    "</div>`n</section>"
+  $mini = '<section class="rolik-mini"><h2>Ролик об этом</h2>' + "`n$video`n</section>"
+  if ([DateTimeOffset]::Parse($from) -gt [DateTimeOffset]::Now) {
+    $card = '<template data-from="' + $from + '">' + "`n$card`n</template>"
+    $mini = '<template data-from="' + $from + '">' + "`n$mini`n</template>"
+  }
+  if ($r.stranica) {
+    $tp = $pages.Values | Where-Object { $_.path -eq $r.stranica } | Select-Object -First 1
+    $at = if ($tp) { $tp.content.IndexOf('<p>Эта тема — часть услуги') } else { -1 }
+    if ($at -lt 0) { throw "$($f.Name): некуда поставить ролик, $($r.stranica)" }
+    $tp.content = $tp.content.Insert($at, "$mini`n") + "`n" + '<script defer src="/js/roliki.js"></script>'
+  }
+  $rolCards += $card; if (-not $rolFirst -or $from -lt $rolFirst) { $rolFirst = $from }
+  Ps-Add "/consulting/roliki/#seriya-$no" $r.instrument "Серия $no, ролик «$($r.nazvanie)». Коротко, как пользоваться." -1 'Из роликов' $r.tekst "$($r.nazvanie) $($r.slova)" $from
+}
+$psSyn = [IO.File]::ReadAllText((Join-Path $Root '_src/poisk-sinonimy.txt'), $u8).Replace("`r`n", "`n").Split("`n") | Where-Object { $_.Trim() -and $_ -notmatch '^#' } |
+  ForEach-Object { '[' + (($_.Split(',') | ForEach-Object { JStr $_.Trim() }) -join ',') + ']' }
+$psJson = '{"stem":[' + (($psStem | ForEach-Object { JStr $_ }) -join ',') + '],"stop":' + (JStr $psStop) + ',"syn":[' + ($psSyn -join ',') + '],"topics":[' + (($psTopics | ForEach-Object { JStr $_ }) -join ',') +
+  "],`n`"pages`":[`n" + ($psPages -join ",`n") + "`n],`n`"heads`":" + (JStr (Ps-Pack $psHeads)) + ",`n`"body`":" + (JStr (Ps-Pack $psBody)) + "}`n"
+[IO.File]::WriteAllText((Join-Path $Root 'js/poisk-index.json'), $psJson, $u8)
+$psVer = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($u8.GetBytes($psJson))).Replace('-', '').Substring(0, 8).ToLower()
+$pages['kb'].content = $pages['kb'].content.Replace('<!--@POISK-->', (Ps-Form $true $psVer))
+$html = (Kb-Crumbs @(, @($rolH1, '/consulting/roliki/'))) + "`n<h1>$rolH1</h1>`n" + '<p class="kb-lead">' + (Html-Esc $rolLead) + "</p>`n" +
+  '<p class="kb-lead" id="roliki-pusto">Первая серия скоро выйдет. А пока можно поискать инструмент по базе знаний.</p>' + "`n" + ($rolCards -join "`n") + "`n" +
+  '<h2 class="kb-group">Не нашли? Поищите по базе знаний</h2>' + "`n" + (Ps-Form $false '') + "`n" + '<script src="/js/roliki.js"></script>'
+# пока ни одной серии нет, нет и страницы, и ссылок на неё (метки <!--@ROLIKI--> … <!--@/ROLIKI--> в _src/site.html)
+$src = if ($rolCards.Count) { $src.Replace('<!--@ROLIKI-->', '').Replace('<!--@/ROLIKI-->', '').Replace('ROLIKI_FROM', $rolFirst) } else { [regex]::Replace($src, '<!--@ROLIKI-->[\s\S]*?<!--@/ROLIKI-->', '') }
+if ($rolCards.Count) { $pages['roliki'] = @{
+  path = '/consulting/roliki/'; out = 'consulting/roliki/index.html'; img = $imgC; region = 'baza'; kb = $true; ogtype = 'website'
+  crumbs = @(@('Консалтинг', '/consulting/'), @($rolH1, '/consulting/roliki/'))
+  title = $rolTitle; desc = $rolDesc; keys = ''; content = $html
+  node = (Kb-Node 'CollectionPage' "$site/consulting/roliki/" $rolTitle $rolDesc ",`n      `"author`": { `"@id`": `"$site/#person`" }")
+} }
 
 foreach ($key in $pages.Keys) {
   $p = $pages[$key]
@@ -733,7 +842,7 @@ $L = @("# Александр Пронин", "",
   "- [Новости]($site/consulting/news/): $($pages['news-consulting'].desc)",
   "- [Мероприятия]($site/consulting/events/): $($pages['events-consulting'].desc)",
   "- [База знаний]($site/consulting/baza/): $($kbIndex.lead)", "")
-$L = $L[0..($L.Count - 2)] + @("- [Услуги]($site/consulting/uslugi/): $svcHubDesc") + @($svcList | ForEach-Object { "- [Услуга: $($_.h1)]($($_.url)): $($_.desc)" }) + @("")
+$L = $L[0..($L.Count - 2)] + $(if ($rolCards.Count) { @("- [Из роликов]($site/consulting/roliki/): $rolDesc") } else { @() }) + @("- [Услуги]($site/consulting/uslugi/): $svcHubDesc") + @($svcList | ForEach-Object { "- [Услуга: $($_.h1)]($($_.url)): $($_.desc)" }) + @("")
 foreach ($t in $llmsTopics) { $L += "## База знаний: $($t.h)"; $L += "$($t.lead) Оглавление темы: $($t.url)"; $L += ""; $L += $t.items }
 $L += @("## Гонки дронов",
   "- [Профиль: гонки дронов FPV]($site/drone/): $($pages['drone'].desc)",
