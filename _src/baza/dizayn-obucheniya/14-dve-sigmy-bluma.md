@@ -37,6 +37,6 @@
 
 - Практика извлечения
 - Целенаправленная практика Эрикссона
-- Неровная граница возможностей ИИ
+- Возможности ИИ в работе: где он помогает, а где ошибается
 
 Источник: B. Bloom [«The 2 Sigma Problem: The Search for Methods of Group Instruction as Effective as One-to-One Tutoring»](https://web.mit.edu/5.95/readings/bloom-two-sigma.pdf), Educational Researcher, 1984.
