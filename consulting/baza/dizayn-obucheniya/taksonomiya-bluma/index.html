@@ -1123,6 +1123,50 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
   .kb-related { padding: 22px 20px; }
   .kb-formula { font-size: 15px; padding: 20px 12px; }
 }
+/* Поиск и страница «Из роликов» */
+.poisk { margin: 0 0 40px; scroll-margin-top: 16px; }
+.poisk.busy { margin-bottom: 24px; }
+.poisk.busy .poisk-ex { display: none; }
+.poisk-row { display: flex; background: #fff; border: 1px solid #c8a84b; }
+.poisk-row:focus-within { outline: 2px solid #a8892f; outline-offset: 2px; }
+.poisk input { flex: 1; min-width: 0; padding: 17px 20px; border: 0; outline: 0; background: none; border-radius: 0; -webkit-appearance: none; appearance: none; font: 400 17px/1.3 'Inter', sans-serif; color: #0f1923; }
+.poisk input::placeholder { color: #6b6b6b; }
+.poisk button { padding: 0 28px; border: 0; border-radius: 0; background: #0f1923; color: #e8c96a; font: 600 12px 'Inter', sans-serif; letter-spacing: 1.8px; text-transform: uppercase; cursor: pointer; }
+.poisk-ex { margin-top: 12px; font: 400 14px/2 'Inter', sans-serif; color: #6b6b6b; }
+.poisk-ex a { display: inline-block; margin-right: 10px; color: #7d6417; text-underline-offset: 3px; }
+.poisk-count { margin: 0 0 14px; font: 400 14px/1.5 'Inter', sans-serif; color: #6b6b6b; }
+.poisk-item { display: block; padding: 18px 0 20px; border-top: 1px solid rgba(200,168,75,0.4); text-decoration: none; }
+.poisk-item span { display: block; }
+.poisk-topic { font: 500 12px/1.4 'Inter', sans-serif; color: #7d6417; margin-bottom: 4px; }
+.poisk-title { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 600; line-height: 1.3; color: #0f1923; margin-bottom: 6px; }
+.poisk-item:hover .poisk-title { text-decoration: underline; text-decoration-color: #c8a84b; text-underline-offset: 4px; }
+.poisk-desc { font-size: 15px; line-height: 1.6; color: #2c2c2c; }
+.poisk-more { padding: 14px 24px; border: 1px solid #c8a84b; background: none; font: 600 13px 'Inter', sans-serif; color: #0f1923; cursor: pointer; }
+.split-rolik { margin-bottom: 14px; }
+.split-rolik a { display: inline-block; padding: 15px 24px; background: #e8c96a; color: #0f1923; font: 600 16px/1.2 'Inter', sans-serif; text-decoration: none; white-space: nowrap; transition: background 0.2s; }
+.split-rolik a:hover { background: #fff; }
+@media (max-width: 700px) { .split-rolik a { padding: 13px 8px; font-size: 12.5px; } }
+.rolik { display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: start; padding: 36px 0; border-top: 1px solid rgba(200,168,75,0.4); scroll-margin-top: 56px; }
+.rolik-play { display: block; position: relative; }
+.rolik-play img, .rolik-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #0f1923; }
+.rolik-play::after { content: ''; position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: #0f1923 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e8c96a'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 40px no-repeat; transition: transform 0.2s; }
+.rolik-play:hover::after { transform: scale(1.08); }
+.rolik-play:focus-visible { outline: 3px solid #a8892f; outline-offset: 3px; }
+.rolik-yt { display: inline-block; margin-top: 12px; font: 500 14px/1.4 'Inter', sans-serif; color: #7d6417; text-underline-offset: 3px; }
+.rolik-mini { margin: 46px 0 32px; }
+.rolik-mini .rolik-video { max-width: 260px; }
+.rolik .kb-body h2 { margin: 0 0 4px; font-size: 28px; line-height: 1.25; }
+.rolik .kb-body .rolik-num { margin: 0 0 8px; font: 500 13px/1.4 'Inter', sans-serif; color: #7d6417; }
+.rolik .kb-body .rolik-name { font-style: italic; color: #6b6b6b; }
+.rolik .kb-body ul.rolik-links { list-style: none; padding: 0; }
+.rolik-links li { padding: 0; }
+.rolik-links a::after { content: '\00a0→'; }
+@media (max-width: 700px) {
+  .poisk input { padding: 15px 14px; font-size: 16px; }
+  .poisk button { padding: 0 18px; letter-spacing: 1px; }
+  .rolik { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+  .rolik-video { max-width: 260px; }
+}
 /* Scrollspy active state */
 .c-nav ul li a.spy-active { color: var(--c-gold, #c8a84b) !important; }
 .d-nav ul li a.spy-active { color: var(--d-orange, #ff5500) !important; }
@@ -1286,6 +1330,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <div class="mobile-bnav bnav-consulting active" id="bnav-baza">
 <ul>
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
+<li><a href="/consulting/baza/#poisk" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Поиск</a></li>
 <li><a href="/consulting/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);display:flex;align-items:center;text-decoration:none;">← Профиль</a></li>
 <li><a href="/consulting/news/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Новости</a></li>
 <li><a href="/consulting/events/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Мероприятия</a></li>
@@ -1306,6 +1351,8 @@ window.addEventListener('DOMContentLoaded', function() {
 <a href="/consulting/uslugi/">Услуги</a>
 <span class="sep"></span>
 <a href="/consulting/baza/">База знаний</a>
+<span class="sep"></span>
+<a href="/consulting/baza/#poisk">Поиск</a>
 </nav>
 <div class="container kb" style="padding-top:56px;padding-bottom:80px;">
 <nav class="kb-crumbs" aria-label="Хлебные крошки"><a href="/">Александр Пронин</a><span>/</span><a href="/consulting/">Консалтинг</a><span>/</span><a href="/consulting/baza/">База знаний</a><span>/</span><a href="/consulting/baza/dizayn-obucheniya/">Дизайн обучения</a><span>/</span>Пересмотренная таксономия Блума</nav>
