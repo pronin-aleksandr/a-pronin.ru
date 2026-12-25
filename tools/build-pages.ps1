@@ -455,10 +455,11 @@ $psPages = New-Object System.Collections.Generic.List[string]
 $psHeads = New-Object 'System.Collections.Generic.SortedDictionary[string,object]' ([StringComparer]::Ordinal)
 $psBody = New-Object 'System.Collections.Generic.SortedDictionary[string,object]' ([StringComparer]::Ordinal)
 $psTopics = @($kbTopics.Keys | ForEach-Object { $kbTopics[$_].h1 })
+# $cat — раздел в выдаче (список разделов в js/poisk.js); новости и мероприятия браузер берёт сам из /data/*.json, их пополняет бот.
 # $topicNo — номер темы базы или -1, тогда вместо темы подпись $label; $from — время выхода, до него страница в поиске не видна
-function Ps-Add([string]$path, [string]$h1, [string]$desc, [int]$topicNo, [string]$label, [string[]]$lines, [string]$keys = '', [string]$from = '') {
+function Ps-Add([string]$path, [string]$h1, [string]$desc, [int]$topicNo, [string]$label, [string[]]$lines, [string]$keys = '', [string]$from = '', [string]$cat = 'baza') {
   $id = $psPages.Count
-  $psPages.Add('{"u":' + (JStr $path) + ',"t":' + (JStr $h1) + ',"d":' + (JStr $desc) + $(if ($topicNo -ge 0) { ',"s":' + $topicNo } else { ',"g":' + (JStr $label) }) + $(if ($keys) { ',"k":' + (JStr $keys) }) + $(if ($from) { ',"f":"' + $from + '"' }) + '}')
+  $psPages.Add('{"c":"' + $cat + '","u":' + (JStr $path) + ',"t":' + (JStr $h1) + ',"d":' + (JStr $desc) + $(if ($topicNo -ge 0) { ',"s":' + $topicNo } else { ',"g":' + (JStr $label) }) + $(if ($keys) { ',"k":' + (JStr $keys) }) + $(if ($from) { ',"f":"' + $from + '"' }) + '}')
   $clean = $lines | ForEach-Object { [regex]::Replace($_, '\]\([^)]*\)', ']') }
   foreach ($part in @(@($psHeads, ($clean | Where-Object { $_ -match '^#' })), @($psBody, ($clean | Where-Object { $_ -notmatch '^#' })))) {
     foreach ($s in (Ps-Stems ($part[1] -join ' '))) { if (-not $part[0].ContainsKey($s)) { $part[0][$s] = New-Object System.Collections.Generic.List[int] }; $part[0][$s].Add($id) }
@@ -470,10 +471,11 @@ function Ps-Pack($dict) {
   $recs = foreach ($e in $dict.GetEnumerator()) { if ($e.Value.Count -le $psPages.Count * 0.4) { $prev = 0; $e.Key + ':' + (($e.Value | ForEach-Object { Ps-B36 ($_ - $prev); $prev = $_ }) -join ',') } }
   return ($recs -join ';')
 }
-function Ps-Form([bool]$live, [string]$ver) {
-  $ex = @('Обратная связь', 'Оценка обучения', 'Кадровый резерв', 'Нейросети', 'Мотивация') | ForEach-Object { '<a href="/consulting/baza/?q=' + [uri]::EscapeDataString($_.ToLower()) + '" data-q="' + $_.ToLower() + '">' + $_ + '</a>' }
-  return '<form class="poisk" role="search" action="/consulting/baza/" method="get"' + $(if ($live) { ' data-live data-index="/js/poisk-index.json?v=' + $ver + '"' } else { '' }) + '>' + "`n" +
-    '<label class="sr-only" for="poisk">Поиск по базе знаний</label>' + "`n" +
+# $first — раздел, находки из которого идут первыми; $live — поле с выдачей на этой же странице
+function Ps-Form([bool]$live, [string]$ver, [string]$first = 'baza') {
+  $ex = @('Обратная связь', 'Оценка обучения', 'Кадровый резерв', 'Нейросети', 'Мотивация') | ForEach-Object { '<a href="/poisk/?q=' + [uri]::EscapeDataString($_.ToLower()) + '" data-q="' + $_.ToLower() + '">' + $_ + '</a>' }
+  return '<form class="poisk" role="search" action="/poisk/" method="get" data-first="' + $first + '"' + $(if ($live) { ' data-live data-index="/js/poisk-index.json?v=' + $ver + '"' } else { '' }) + '>' + "`n" +
+    '<label class="sr-only" for="poisk">Поиск по сайту</label>' + "`n" +
     '<div class="poisk-row"><input id="poisk" name="q" type="search" placeholder="Что ищете?" autocomplete="off" enterkeyhint="search"/><button type="submit">Найти</button></div>' + "`n" +
     '<p class="poisk-ex">Часто нужно: ' + ($ex -join ' ') + "</p>`n</form>"
 }
@@ -655,7 +657,7 @@ foreach ($f in (Get-ChildItem (Join-Path $Root '_src/uslugi') -Filter '*.md' | S
     title = $meta.Title; desc = $meta.Description; keys = $meta.Keywords; content = $html; node = $node
   }
   $svcList += @{ h1 = $h1; path = $path; desc = $meta.Description; url = $url }
-  Ps-Add $path $h1 $meta.Description -1 'Услуга' $body
+  Ps-Add $path $h1 $meta.Description -1 'Услуга' $body '' '' 'uslugi'
 }
 # компактный блок «Услуги» на /consulting/ (метка <!--@SERVICES--> в _src/site.html)
 $n = 0; $svcMini = ($svcList | ForEach-Object { $n++; '<a class="svc-mini" href="' + $_.path + '"><span>' + $n.ToString('00') + '</span>' + (Html-Esc $_.h1) + '</a>' }) -join "`n"
@@ -718,8 +720,37 @@ foreach ($f in (Get-ChildItem (Join-Path $Root '_src/roliki') -Filter '*.json' |
     $tp.content = $tp.content.Insert($at, "$mini`n") + "`n" + '<script defer src="/js/roliki.js"></script>'
   }
   $rolCards += $card; if (-not $rolFirst -or $from -lt $rolFirst) { $rolFirst = $from }
-  Ps-Add "/consulting/roliki/#seriya-$no" $r.instrument "Серия $no, ролик «$($r.nazvanie)». Коротко, как пользоваться." -1 'Из роликов' $r.tekst "$($r.nazvanie) $($r.slova)" $from
+  Ps-Add "/consulting/roliki/#seriya-$no" $r.instrument "Серия $no, ролик «$($r.nazvanie)». Коротко, как пользоваться." -1 'Из роликов' $r.tekst "$($r.nazvanie) $($r.slova)" $from 'roliki'
 }
+# профили: публикации, СМИ, видео, благодарности и достижения берутся из вёрстки _src/site.html
+function Ps-Text([string]$h) { return ([regex]::Replace([Net.WebUtility]::HtmlDecode([regex]::Replace($h, '<[^>]+>', ' ')), '\s+', ' ')).Trim() }
+function Ps-Cards([string]$open, [string]$cls, [string]$page, [string]$label, [string]$cat, [string]$srcCls = '') {
+  foreach ($m in [regex]::Matches($src, $open)) {
+    $end = $src.IndexOf($(if ($m.Value.StartsWith('<a')) { '</a>' } else { '<!--' }), $m.Index); $chunk = $src.Substring($m.Index, [math]::Min(2500, $src.Length - $m.Index))
+    if ($m.Value.StartsWith('<a') -and $end -gt 0) { $chunk = $src.Substring($m.Index, $end - $m.Index) }
+    $t = [regex]::Match($chunk, '<(\w+) class="' + $cls + '"[^>]*>([\s\S]*?)</\1>'); if (-not $t.Success) { throw "Поиск: карточка без $cls ($($m.Value))" }
+    $href = [regex]::Match($m.Value, 'href="([^"]+)"').Groups[1].Value; if (-not $href -or $href -match 'instagram\.com') { $href = $page }
+    $from = if ($srcCls) { Ps-Text ([regex]::Match($chunk, 'class="' + $srcCls + '"[^>]*>([\s\S]*?)</').Groups[1].Value) } else { '' }
+    if ($from -match 'bitobe') { $from = '' }
+    Ps-Add ([Net.WebUtility]::HtmlDecode($href)) (Ps-Text $t.Groups[2].Value) '' -1 $(if ($from) { "$label, $from" } else { $label }) @() '' '' $cat
+  }
+}
+function Ps-Section([string]$id, [string]$page, [string]$h1, [string]$desc, [string]$label, [string]$cat) {
+  $m = [regex]::Match($src, '<div class="[cd]-section" id="' + $id + '">([\s\S]*?)<div class="[cd]-section" id='); if (-not $m.Success) { throw "Поиск: нет блока $id" }
+  Ps-Add "$page#$id" $h1 $desc -1 $label @((Ps-Text $m.Groups[1].Value)) '' '' $cat
+}
+Ps-Add '/consulting/' 'Александр Пронин: консалтинг в корпоративном обучении' $pages['consulting'].desc -1 'Профиль' @() 'контакты телеграм' '' 'profil'
+Ps-Section 'c-comp' '/consulting/' 'Ключевые компетенции' 'Чем занимается Александр Пронин в корпоративном обучении.' 'Профиль' 'profil'
+Ps-Section 'c-edu' '/consulting/' 'Образование' 'Где учился Александр Пронин.' 'Профиль' 'profil'
+Ps-Cards '<a class="article-item[^>]*>' 'art-title' '' 'Публикация' 'profil'
+Ps-Cards '<a class="press-card[^>]*>' 'press-title' '' 'СМИ' 'profil' 'press-outlet'
+Ps-Cards '<(?:a|div) class="video-card[^>]*>' 'vid-title' '/consulting/#c-video' 'Видео' 'profil' 'vid-platform'
+Ps-Cards '<div class="award-card[^>]*>' 'award-text' '/consulting/#c-awards' 'Благодарность' 'profil'
+Ps-Add '/drone/' 'Александр Пронин (Starwij): гонки дронов FPV' $pages['drone'].desc -1 'Профиль пилота' @() 'дрон коптер федерация' '' 'drony'
+Ps-Section 'd-cred' '/drone/' 'Статус и роли в гонках дронов' 'Федерация, судейство, команда.' 'Профиль пилота' 'drony'
+Ps-Cards '<div class="d-award-card[^>]*>' 'd-award-text' '/drone/#d-awards' 'Достижение' 'drony' 'd-award-year'
+Ps-Cards '<a class="d-press-card[^>]*>' 'd-press-title' '' 'СМИ о гонках' 'drony' 'd-press-outlet'
+Ps-Cards '<a class="d-video-card[^>]*>' 'd-vid-title' '/drone/#d-video' 'Видео гонок' 'drony' 'd-vid-platform'
 $psSyn = [IO.File]::ReadAllText((Join-Path $Root '_src/poisk-sinonimy.txt'), $u8).Replace("`r`n", "`n").Split("`n") | Where-Object { $_.Trim() -and $_ -notmatch '^#' } |
   ForEach-Object { '[' + (($_.Split(',') | ForEach-Object { JStr $_.Trim() }) -join ',') + ']' }
 $psJson = '{"stem":[' + (($psStem | ForEach-Object { JStr $_ }) -join ',') + '],"stop":' + (JStr $psStop) + ',"syn":[' + ($psSyn -join ',') + '],"topics":[' + (($psTopics | ForEach-Object { JStr $_ }) -join ',') +
@@ -727,9 +758,20 @@ $psJson = '{"stem":[' + (($psStem | ForEach-Object { JStr $_ }) -join ',') + '],
 [IO.File]::WriteAllText((Join-Path $Root 'js/poisk-index.json'), $psJson, $u8)
 $psVer = [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($u8.GetBytes($psJson))).Replace('-', '').Substring(0, 8).ToLower()
 $pages['kb'].content = $pages['kb'].content.Replace('<!--@POISK-->', (Ps-Form $true $psVer))
+# ── /poisk/ — поиск по всему сайту. Ссылки «Поиск» в меню передают раздел, откуда пришёл человек: ?iz=novosti ──
+$psDesc = 'Поиск по сайту Александра Пронина: база знаний, услуги, новости, мероприятия, публикации и гонки дронов.'
+$psSections = @(@('/consulting/baza/', 'База знаний'), @('/consulting/uslugi/', 'Услуги'), @('/consulting/news/', 'Новости'), @('/consulting/events/', 'Мероприятия'), @('/consulting/', 'Профиль: консалтинг'), @('/drone/', 'Гонки дронов'))
+$html = '<nav class="kb-crumbs" aria-label="Хлебные крошки"><a href="/">Александр Пронин</a><span>/</span>Поиск</nav>' + "`n<h1>Поиск по сайту</h1>`n" + (Ps-Form $true $psVer) + "`n" + '<div id="poisk-out" aria-live="polite"></div>' + "`n" +
+  '<div class="kb-related" id="poisk-rest"><h2>Разделы сайта</h2><ul>' + (($psSections | ForEach-Object { '<li><a href="' + $_[0] + '">' + $_[1] + '</a></li>' }) -join '') + "</ul></div>`n" + '<script defer src="/js/poisk.js"></script>'
+$pages['poisk'] = @{
+  path = '/poisk/'; out = 'poisk/index.html'; img = $imgHome; region = 'baza'; kb = $true; ogtype = 'website'; noindex = $true
+  crumbs = @(, @('Поиск', '/poisk/'))
+  title = 'Поиск по сайту — Александр Пронин'; desc = $psDesc; keys = ''; content = $html
+  node = (Kb-Node 'WebPage' "$site/poisk/" 'Поиск по сайту' $psDesc '')
+}
 $html = (Kb-Crumbs @(, @($rolH1, '/consulting/roliki/'))) + "`n<h1>$rolH1</h1>`n" + '<p class="kb-lead">' + (Html-Esc $rolLead) + "</p>`n" +
-  '<p class="kb-lead" id="roliki-pusto">Первая серия скоро выйдет. А пока можно поискать инструмент по базе знаний.</p>' + "`n" + ($rolCards -join "`n") + "`n" +
-  '<h2 class="kb-group">Не нашли? Поищите по базе знаний</h2>' + "`n" + (Ps-Form $false '') + "`n" + '<script src="/js/roliki.js"></script>'
+  '<p class="kb-lead" id="roliki-pusto">Первая серия скоро выйдет. А пока можно поискать инструмент на сайте.</p>' + "`n" + ($rolCards -join "`n") + "`n" +
+  '<h2 class="kb-group">Не нашли? Поищите по сайту</h2>' + "`n" + (Ps-Form $false '') + "`n" + '<script src="/js/roliki.js"></script>'
 # пока ни одной серии нет, нет и страницы, и ссылок на неё (метки <!--@ROLIKI--> … <!--@/ROLIKI--> в _src/site.html)
 $src = if ($rolCards.Count) { $src.Replace('<!--@ROLIKI-->', '').Replace('<!--@/ROLIKI-->', '').Replace('ROLIKI_FROM', $rolFirst) } else { [regex]::Replace($src, '<!--@ROLIKI-->[\s\S]*?<!--@/ROLIKI-->', '') }
 if ($rolCards.Count) { $pages['roliki'] = @{
@@ -780,7 +822,7 @@ foreach ($key in $pages.Keys) {
 <title>$(Esc $p.title)</title>
 <meta name="description" content="$(Esc $(if ($p.metaDesc) { $p.metaDesc } else { $p.desc }))"/>
 $(if ($p['keys']) { "<meta name=`"keywords`" content=`"$(Esc $p['keys'])`"/>" } else { "<!-- -->" })
-<meta name="author" content="Александр Пронин"/>
+<meta name="author" content="Александр Пронин"/>$(if ($p.noindex) { "`n<meta name=`"robots`" content=`"noindex, follow`"/>" })
 <link rel="canonical" href="$url"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
@@ -812,6 +854,7 @@ $ld
     $s = [regex]::Replace($s, '(class="back-btn)(" id="back-' + [regex]::Escape($rk) + '")', '$1 visible$2')
     $s = [regex]::Replace($s, '(class="mobile-bnav [^"]*)(" id="bnav-' + [regex]::Escape($rk) + '")', '$1 active$2')
   }
+  $s = $s.Replace('POISK_IZ', $(if ($key -like 'svc-*') { 'uslugi' } else { 'baza' }))
   if ($p.content) { $s = $s.Replace('<!--@BAZA-->', $p.content) }
   $s = $s.Replace("<!DOCTYPE html>`n", "<!DOCTYPE html>`n<!-- Сгенерировано скриптом tools/build-pages.ps1 из _src/site.html. Руками не править: правки делать в _src/site.html и пересобрать. -->`n")
   if ($s.Contains('<!--@')) { throw "В $key остались метки сборки" }
@@ -825,6 +868,7 @@ $ld
 $today = (Get-Date).ToString('yyyy-MM-dd')
 $sm = "<?xml version=`"1.0`" encoding=`"UTF-8`"?>`n<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`">`n"
 foreach ($key in $pages.Keys) {
+  if ($pages[$key].noindex) { continue }
   $pr = if ($key -eq 'home') { '1.0' } elseif ($key -in 'consulting', 'drone') { '0.9' } elseif ($pages[$key].kb) { '0.8' } else { '0.7' }
   $cf = if ($key -like 'news-*' -or $key -like 'events-*') { 'weekly' } else { 'monthly' }
   $sm += "  <url>`n    <loc>$site$($pages[$key].path)</loc>`n    <lastmod>$today</lastmod>`n    <changefreq>$cf</changefreq>`n    <priority>$pr</priority>`n  </url>`n"
