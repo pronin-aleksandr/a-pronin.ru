@@ -139,6 +139,7 @@ $kbPublished = '2026-12-12'
 # статьи, дописанные позже: последняя часть адреса → дата изменения (dateModified в JSON-LD)
 $kbModified = @{}
 foreach ($s in 'model-kirkpatrika', 'model-fillipsa-roi', 'kak-vybrat-model', 'karkas-programmy', 'trening-ili-programma', 'do-vo-vremya-posle', 'takticheskaya-sessiya', 'model-grow', 'konveyer-liderstva') { $kbModified[$s] = '2026-12-21' }
+foreach ($s in 'ocenka-metakompetenciy', 'zony-zadach-dlya-ii', 'ot-pilota-k-praktike', 'obuchenie-rukovoditeley-rabote-s-ii', 'arhitektor-raboty', 'nerovnaya-granica-ii') { $kbModified[$s] = '2026-12-25' }
 $kbPublishedRu = '12 декабря 2026'
 # статьи, выложенные позже: последняя часть адреса → дата публикации и она же словами
 $kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026') }

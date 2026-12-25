@@ -42,6 +42,6 @@
 
 - Метод критических инцидентов Фланагана
 - HiPo и HiPro: как отличить, найти и развивать
-- Оценка метакомпетенций руководителя
+- Метакомпетенции руководителя: что это и как их оценить
 
 Источник: L. Spencer, S. Spencer [«Competence at Work: Models for Superior Performance»](https://wiley-vch.de/en/areas-interest/finance-economics-law/competence-at-work-978-0-471-54809-6), Wiley, 1993.
