@@ -822,6 +822,10 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 }
 .news-link::after { content: '→'; }
 .news-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.news-flash { outline: 2px solid transparent; outline-offset: 4px; animation: placeFlash 3s ease-out; }
+@keyframes placeFlash { 0%, 60% { outline-color: #c8a84b; } 100% { outline-color: transparent; } }
+#drone .news-flash, .page-d .news-flash { animation-name: placeFlashD; }
+@keyframes placeFlashD { 0%, 60% { outline-color: #ff5500; } 100% { outline-color: transparent; } }
 .news-item.news-flash { animation: newsFlash 2.2s ease-out; }
 @keyframes newsFlash { 0%, 35% { background: rgba(200,168,75,0.14); } 100% { background: transparent; } }
 .page-d .news-item.news-flash { animation-name: newsFlashD; }
@@ -1320,7 +1324,12 @@ window.addEventListener('DOMContentLoaded', function() {
   if (active) activateScrollspy(active.id);
   // ссылка вида /consulting/#c-awards — докрутить до блока, когда загрузятся картинки
   var hashTarget = location.hash && document.getElementById(location.hash.slice(1));
-  if (hashTarget) window.addEventListener('load', function() { hashTarget.scrollIntoView({ block: 'start' }); });
+  if (hashTarget && /^mesto-/.test(hashTarget.id)) { // карточка из поиска
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(function(e) { window.addEventListener(e, function() { moved = true; }, { once: true, passive: true }); });
+    showListItem(hashTarget.id, 'instant');
+    window.addEventListener('load', function() { if (!moved) showListItem(hashTarget.id, 'instant'); });
+  } else if (hashTarget) window.addEventListener('load', function() { hashTarget.scrollIntoView({ block: 'start' }); });
 
   // Внутренние якоря профиля — плавный скролл без смены адреса
   document.addEventListener('click', function(e) {
@@ -1639,7 +1648,7 @@ function newsLinks(item) {
     return out.length > 1 ? `<div class="news-links">${out.join('')}</div>` : out[0];
 }
 
-// Прокрутить к новости на этой странице и коротко подсветить её
+// Прокрутить к новости или карточке на этой странице, раскрыв то, под чем она спрятана, и коротко подсветить её
 function showNewsItem(id) { showListItem('news-' + id); }
 function showListItem(id, behavior) {
     const el = document.getElementById(id);
@@ -1648,6 +1657,11 @@ function showListItem(id, behavior) {
     if (past && past.style.display === 'none') togglePast(past.id, past.previousElementSibling);
     const events = el.closest('.year-events');
     if (events && events.style.display === 'none') toggleYear(events.previousElementSibling);
+    // карточка профиля под кнопкой «Показать все»: нажимаем ближайшую такую кнопку после неё
+    if (!el.offsetParent) {
+        const btn = [...document.querySelectorAll('.show-more-btn')].find(b => el.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        if (btn) btn.click();
+    }
     el.scrollIntoView({ behavior: behavior || 'smooth', block: 'center' });
     el.classList.remove('news-flash'); void el.offsetWidth; el.classList.add('news-flash');
 }

@@ -724,33 +724,43 @@ foreach ($f in (Get-ChildItem (Join-Path $Root '_src/roliki') -Filter '*.json' |
 }
 # профили: публикации, СМИ, видео, благодарности и достижения берутся из вёрстки _src/site.html
 function Ps-Text([string]$h) { return ([regex]::Replace([Net.WebUtility]::HtmlDecode([regex]::Replace($h, '<[^>]+>', ' ')), '\s+', ' ')).Trim() }
-function Ps-Cards([string]$open, [string]$cls, [string]$page, [string]$label, [string]$cat, [string]$srcCls = '') {
+# у карточки без своей ссылки появляется id, и находка ведёт прямо на неё ($page#mesto-…); страница сама раскроет «Показать все» (showListItem в _src/site.html)
+$psIds = @{}
+function Ps-Cards([string]$open, [string]$cls, [string]$page, [string]$label, [string]$cat, [string]$srcCls = '', [string]$descCls = '') {
+  $ids = @()
   foreach ($m in [regex]::Matches($src, $open)) {
     $end = $src.IndexOf($(if ($m.Value.StartsWith('<a')) { '</a>' } else { '<!--' }), $m.Index); $chunk = $src.Substring($m.Index, [math]::Min(2500, $src.Length - $m.Index))
     if ($m.Value.StartsWith('<a') -and $end -gt 0) { $chunk = $src.Substring($m.Index, $end - $m.Index) }
     $t = [regex]::Match($chunk, '<(\w+) class="' + $cls + '"[^>]*>([\s\S]*?)</\1>'); if (-not $t.Success) { throw "Поиск: карточка без $cls ($($m.Value))" }
-    $href = [regex]::Match($m.Value, 'href="([^"]+)"').Groups[1].Value; if (-not $href -or $href -match 'instagram\.com') { $href = $page }
+    $title = Ps-Text $t.Groups[2].Value
+    $desc = if ($descCls) { Ps-Text ([regex]::Match($chunk, '<(\w+) class="' + $descCls + '"[^>]*>([\s\S]*?)</\1>').Groups[2].Value) } else { '' }
+    $href = [regex]::Match($m.Value, 'href="([^"]+)"').Groups[1].Value
+    if (-not $href -or $href -match 'instagram\.com') {
+      $id = 'mesto-' + [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($u8.GetBytes("$title $desc"))).Replace('-', '').Substring(0, 8).ToLower()
+      if ($psIds[$id]) { throw "Поиск: две одинаковые карточки «$title»" }
+      $psIds[$id] = 1; $ids += , @(($m.Index + $m.Value.IndexOf(' ')), " id=`"$id`""); $href = "$page#$id"
+    }
     $from = if ($srcCls) { Ps-Text ([regex]::Match($chunk, 'class="' + $srcCls + '"[^>]*>([\s\S]*?)</').Groups[1].Value) } else { '' }
     if ($from -match 'bitobe') { $from = '' }
-    Ps-Add ([Net.WebUtility]::HtmlDecode($href)) (Ps-Text $t.Groups[2].Value) '' -1 $(if ($from) { "$label, $from" } else { $label }) @() '' '' $cat
+    Ps-Add ([Net.WebUtility]::HtmlDecode($href)) $title $desc -1 $(if ($from) { "$label, $from" } else { $label }) @() '' '' $cat
   }
-}
-function Ps-Section([string]$id, [string]$page, [string]$h1, [string]$desc, [string]$label, [string]$cat) {
-  $m = [regex]::Match($src, '<div class="[cd]-section" id="' + $id + '">([\s\S]*?)<div class="[cd]-section" id='); if (-not $m.Success) { throw "Поиск: нет блока $id" }
-  Ps-Add "$page#$id" $h1 $desc -1 $label @((Ps-Text $m.Groups[1].Value)) '' '' $cat
+  for ($i = $ids.Count - 1; $i -ge 0; $i--) { $script:src = $script:src.Insert($ids[$i][0], $ids[$i][1]) }
 }
 Ps-Add '/consulting/' 'Александр Пронин: консалтинг в корпоративном обучении' $pages['consulting'].desc -1 'Профиль' @() 'контакты телеграм' '' 'profil'
-Ps-Section 'c-comp' '/consulting/' 'Ключевые компетенции' 'Чем занимается Александр Пронин в корпоративном обучении.' 'Профиль' 'profil'
-Ps-Section 'c-edu' '/consulting/' 'Образование' 'Где учился Александр Пронин.' 'Профиль' 'profil'
+Ps-Add '/consulting/#c-comp' 'Ключевые компетенции' 'Чем занимается Александр Пронин в корпоративном обучении.' -1 'Профиль' @() '' '' 'profil'
+Ps-Cards '<div class="comp-card[^>]*>' 'comp-text' '/consulting/' 'Компетенция' 'profil'
+Ps-Add '/consulting/#c-edu' 'Образование' 'Где учился Александр Пронин.' -1 'Профиль' @() '' '' 'profil'
+Ps-Cards '<div class="edu-item[^>]*>' 'edu-org' '/consulting/' 'Образование' 'profil' '' 'edu-prog'
 Ps-Cards '<a class="article-item[^>]*>' 'art-title' '' 'Публикация' 'profil'
 Ps-Cards '<a class="press-card[^>]*>' 'press-title' '' 'СМИ' 'profil' 'press-outlet'
-Ps-Cards '<(?:a|div) class="video-card[^>]*>' 'vid-title' '/consulting/#c-video' 'Видео' 'profil' 'vid-platform'
-Ps-Cards '<div class="award-card[^>]*>' 'award-text' '/consulting/#c-awards' 'Благодарность' 'profil'
+Ps-Cards '<(?:a|div) class="video-card[^>]*>' 'vid-title' '/consulting/' 'Видео' 'profil' 'vid-platform'
+Ps-Cards '<div class="award-card[^>]*>' 'award-text' '/consulting/' 'Благодарность' 'profil'
 Ps-Add '/drone/' 'Александр Пронин (Starwij): гонки дронов FPV' $pages['drone'].desc -1 'Профиль пилота' @() 'дрон коптер федерация' '' 'drony'
-Ps-Section 'd-cred' '/drone/' 'Статус и роли в гонках дронов' 'Федерация, судейство, команда.' 'Профиль пилота' 'drony'
-Ps-Cards '<div class="d-award-card[^>]*>' 'd-award-text' '/drone/#d-awards' 'Достижение' 'drony' 'd-award-year'
+Ps-Add '/drone/#d-cred' 'Статус и роли в гонках дронов' 'Федерация, категория, разряды, команда.' -1 'Профиль пилота' @() '' '' 'drony'
+Ps-Cards '<div class="cred-card[^>]*>' 'cred-n' '/drone/' 'Статус и роли' 'drony' '' 'cred-text'
+Ps-Cards '<div class="d-award-card[^>]*>' 'd-award-text' '/drone/' 'Достижение' 'drony' 'd-award-year'
 Ps-Cards '<a class="d-press-card[^>]*>' 'd-press-title' '' 'СМИ о гонках' 'drony' 'd-press-outlet'
-Ps-Cards '<a class="d-video-card[^>]*>' 'd-vid-title' '/drone/#d-video' 'Видео гонок' 'drony' 'd-vid-platform'
+Ps-Cards '<a class="d-video-card[^>]*>' 'd-vid-title' '/drone/' 'Видео гонок' 'drony' 'd-vid-platform'
 $psSyn = [IO.File]::ReadAllText((Join-Path $Root '_src/poisk-sinonimy.txt'), $u8).Replace("`r`n", "`n").Split("`n") | Where-Object { $_.Trim() -and $_ -notmatch '^#' } |
   ForEach-Object { '[' + (($_.Split(',') | ForEach-Object { JStr $_.Trim() }) -join ',') + ']' }
 $psJson = '{"stem":[' + (($psStem | ForEach-Object { JStr $_ }) -join ',') + '],"stop":' + (JStr $psStop) + ',"syn":[' + ($psSyn -join ',') + '],"topics":[' + (($psTopics | ForEach-Object { JStr $_ }) -join ',') +

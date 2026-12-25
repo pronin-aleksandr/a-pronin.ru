@@ -815,6 +815,10 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 }
 .news-link::after { content: '→'; }
 .news-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.news-flash { outline: 2px solid transparent; outline-offset: 4px; animation: placeFlash 3s ease-out; }
+@keyframes placeFlash { 0%, 60% { outline-color: #c8a84b; } 100% { outline-color: transparent; } }
+#drone .news-flash, .page-d .news-flash { animation-name: placeFlashD; }
+@keyframes placeFlashD { 0%, 60% { outline-color: #ff5500; } 100% { outline-color: transparent; } }
 .news-item.news-flash { animation: newsFlash 2.2s ease-out; }
 @keyframes newsFlash { 0%, 35% { background: rgba(200,168,75,0.14); } 100% { background: transparent; } }
 .page-d .news-item.news-flash { animation-name: newsFlashD; }
@@ -1313,7 +1317,12 @@ window.addEventListener('DOMContentLoaded', function() {
   if (active) activateScrollspy(active.id);
   // ссылка вида /consulting/#c-awards — докрутить до блока, когда загрузятся картинки
   var hashTarget = location.hash && document.getElementById(location.hash.slice(1));
-  if (hashTarget) window.addEventListener('load', function() { hashTarget.scrollIntoView({ block: 'start' }); });
+  if (hashTarget && /^mesto-/.test(hashTarget.id)) { // карточка из поиска
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(function(e) { window.addEventListener(e, function() { moved = true; }, { once: true, passive: true }); });
+    showListItem(hashTarget.id, 'instant');
+    window.addEventListener('load', function() { if (!moved) showListItem(hashTarget.id, 'instant'); });
+  } else if (hashTarget) window.addEventListener('load', function() { hashTarget.scrollIntoView({ block: 'start' }); });
 
   // Внутренние якоря профиля — плавный скролл без смены адреса
   document.addEventListener('click', function(e) {
@@ -1363,7 +1372,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <nav class="kb-crumbs" aria-label="Хлебные крошки"><a href="/">Александр Пронин</a><span>/</span><a href="/consulting/">Консалтинг</a><span>/</span>База знаний</nav>
 <h1>База знаний</h1>
 <p class="kb-lead">Инструменты корпоративного обучения и развития: модели, методики и чек-листы, разобранные по шагам. Каждая страница — один инструмент: когда применять, как работает, типичные ошибки.</p>
-<form class="poisk" role="search" action="/poisk/" method="get" data-first="baza" data-live data-index="/js/poisk-index.json?v=23b803a3">
+<form class="poisk" role="search" action="/poisk/" method="get" data-first="baza" data-live data-index="/js/poisk-index.json?v=573f60c6">
 <label class="sr-only" for="poisk">Поиск по сайту</label>
 <div class="poisk-row"><input id="poisk" name="q" type="search" placeholder="Что ищете?" autocomplete="off" enterkeyhint="search"/><button type="submit">Найти</button></div>
 <p class="poisk-ex">Часто нужно: <a href="/poisk/?q=%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C" data-q="обратная связь">Обратная связь</a> <a href="/poisk/?q=%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B0%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8F" data-q="оценка обучения">Оценка обучения</a> <a href="/poisk/?q=%D0%BA%D0%B0%D0%B4%D1%80%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%80%D0%B5%D0%B7%D0%B5%D1%80%D0%B2" data-q="кадровый резерв">Кадровый резерв</a> <a href="/poisk/?q=%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B8" data-q="нейросети">Нейросети</a> <a href="/poisk/?q=%D0%BC%D0%BE%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D1%8F" data-q="мотивация">Мотивация</a></p>
@@ -1630,7 +1639,7 @@ function newsLinks(item) {
     return out.length > 1 ? `<div class="news-links">${out.join('')}</div>` : out[0];
 }
 
-// Прокрутить к новости на этой странице и коротко подсветить её
+// Прокрутить к новости или карточке на этой странице, раскрыв то, под чем она спрятана, и коротко подсветить её
 function showNewsItem(id) { showListItem('news-' + id); }
 function showListItem(id, behavior) {
     const el = document.getElementById(id);
@@ -1639,6 +1648,11 @@ function showListItem(id, behavior) {
     if (past && past.style.display === 'none') togglePast(past.id, past.previousElementSibling);
     const events = el.closest('.year-events');
     if (events && events.style.display === 'none') toggleYear(events.previousElementSibling);
+    // карточка профиля под кнопкой «Показать все»: нажимаем ближайшую такую кнопку после неё
+    if (!el.offsetParent) {
+        const btn = [...document.querySelectorAll('.show-more-btn')].find(b => el.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        if (btn) btn.click();
+    }
     el.scrollIntoView({ behavior: behavior || 'smooth', block: 'center' });
     el.classList.remove('news-flash'); void el.offsetWidth; el.classList.add('news-flash');
 }

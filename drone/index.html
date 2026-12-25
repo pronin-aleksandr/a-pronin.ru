@@ -817,6 +817,10 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 }
 .news-link::after { content: '→'; }
 .news-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.news-flash { outline: 2px solid transparent; outline-offset: 4px; animation: placeFlash 3s ease-out; }
+@keyframes placeFlash { 0%, 60% { outline-color: #c8a84b; } 100% { outline-color: transparent; } }
+#drone .news-flash, .page-d .news-flash { animation-name: placeFlashD; }
+@keyframes placeFlashD { 0%, 60% { outline-color: #ff5500; } 100% { outline-color: transparent; } }
 .news-item.news-flash { animation: newsFlash 2.2s ease-out; }
 @keyframes newsFlash { 0%, 35% { background: rgba(200,168,75,0.14); } 100% { background: transparent; } }
 .page-d .news-item.news-flash { animation-name: newsFlashD; }
@@ -1288,12 +1292,12 @@ a.back-btn { text-decoration: none; }
 <div class="container">
 <div class="d-sec-header"><span class="d-sec-num">01</span><h2 class="d-sec-title">Статус и роли</h2></div>
 <div class="cred-grid">
-<div class="cred-card"><div class="cred-n">Роль</div><p class="cred-text">Соучредитель и Спортивный директор Федерации гонок дронов (беспилотных воздушных судов) Санкт-Петербурга</p></div>
-<div class="cred-card"><div class="cred-n">Судейство</div><p class="cred-text">Судья II категории по гонкам дронов. Главный судья соревнований, в том числе первой в России Студенческой лиги гонок дронов</p></div>
-<div class="cred-card"><div class="cred-n">Спортивные разряды</div><p class="cred-text">2-й спортивный разряд по гонкам дронов. 2-й спортивный разряд по компьютерному спорту (дисциплина: технический симулятор)</p></div>
-<div class="cred-card"><div class="cred-n">Команда</div><p class="cred-text">Капитан команд Random Lite, Random SPb и Dash. OSD Name: Starwij</p></div>
-<div class="cred-card"><div class="cred-n">Организатор</div><p class="cred-text">Организатор соревнований в Санкт-Петербурге, Ленинградской и Псковской областях, университетах ИТМО и СПбГУТ, клубах ATOM.GAME, 3DFPV, Федерации скейтбординга СПб и других организациях</p></div>
-<div class="cred-card"><div class="cred-n">Уникальный рекорд</div><p class="cred-text">Один из двух пилотов из 240+ участников, принявших участие во всех 8 дисциплинах соревнований сезона 2024</p></div>
+<div id="mesto-11c2220d" class="cred-card"><div class="cred-n">Роль</div><p class="cred-text">Соучредитель и Спортивный директор Федерации гонок дронов (беспилотных воздушных судов) Санкт-Петербурга</p></div>
+<div id="mesto-d0bc8a6b" class="cred-card"><div class="cred-n">Судейство</div><p class="cred-text">Судья II категории по гонкам дронов. Главный судья соревнований, в том числе первой в России Студенческой лиги гонок дронов</p></div>
+<div id="mesto-cb3a42ee" class="cred-card"><div class="cred-n">Спортивные разряды</div><p class="cred-text">2-й спортивный разряд по гонкам дронов. 2-й спортивный разряд по компьютерному спорту (дисциплина: технический симулятор)</p></div>
+<div id="mesto-7e53d3c6" class="cred-card"><div class="cred-n">Команда</div><p class="cred-text">Капитан команд Random Lite, Random SPb и Dash. OSD Name: Starwij</p></div>
+<div id="mesto-e498e7ca" class="cred-card"><div class="cred-n">Организатор</div><p class="cred-text">Организатор соревнований в Санкт-Петербурге, Ленинградской и Псковской областях, университетах ИТМО и СПбГУТ, клубах ATOM.GAME, 3DFPV, Федерации скейтбординга СПб и других организациях</p></div>
+<div id="mesto-8b2a6f9d" class="cred-card"><div class="cred-n">Уникальный рекорд</div><p class="cred-text">Один из двух пилотов из 240+ участников, принявших участие во всех 8 дисциплинах соревнований сезона 2024</p></div>
 </div>
 </div>
 </div>
@@ -1304,19 +1308,19 @@ a.back-btn { text-decoration: none; }
 <!-- СПОРТИВНЫЕ -->
 <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:#fff;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(255,85,0,0.2);">Спортивные результаты</h3>
 <div class="d-awards-grid" style="margin-bottom:48px;">
-<div class="d-award-card" onclick="openScan('russia_2026_top6')" style="cursor:pointer">
+<div id="mesto-be0b7778" class="d-award-card" onclick="openScan('russia_2026_top6')" style="cursor:pointer">
 <div class="d-award-year">2026</div>
 <div class="d-award-badge d-badge-org">6</div>
 <p class="d-award-text">Топ-6 чемпионата и Кубка России 2026 — с&nbsp;Николаем Якубовским, командный зачёт<br><span style="opacity:.65;font-size:.9em">Чемпионат России: 330&nbsp;мм — 6&nbsp;место, 200&nbsp;мм — 8&nbsp;место<br>Кубок России: 330&nbsp;мм — 6&nbsp;место, 200&nbsp;мм — 6&nbsp;место</span></p>
 <div class="d-award-view">Открыть итоги</div>
 </div>
-<div class="d-award-card" onclick="openScan('rostec_finisher')" style="cursor:pointer">
+<div id="mesto-1569d162" class="d-award-card" onclick="openScan('rostec_finisher')" style="cursor:pointer">
 <div class="d-award-year">2026</div>
 <div class="d-award-badge d-badge-org">✦</div>
 <p class="d-award-text">Финишер суточной гонки Rostec Drone Festival</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card" onclick="openScan(['szfo_200_1st','szfo_330_2nd'])" style="cursor:pointer">
+<div id="mesto-49ec7074" class="d-award-card" onclick="openScan(['szfo_200_1st','szfo_330_2nd'])" style="cursor:pointer">
 <div class="d-award-year">2026</div>
 <div style="display:flex;gap:8px;">
 <div class="d-award-badge d-badge-1">1</div>
@@ -1325,7 +1329,7 @@ a.back-btn { text-decoration: none; }
 <p class="d-award-text">Чемпион Северо-Западного федерального округа 2026 в командном зачёте с Николаем Якубовским, 1 место — Класс 200 мм (командный зачёт), 2 место — Класс 330 мм (командный зачёт)</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card" onclick="openScan('img47')" style="cursor:pointer">
+<div id="mesto-d95bc403" class="d-award-card" onclick="openScan('img47')" style="cursor:pointer">
 <div class="d-award-year">2026</div>
 <div style="display:flex;gap:8px;">
 <div class="d-award-badge d-badge-1">1</div>
@@ -1334,7 +1338,7 @@ a.back-btn { text-decoration: none; }
 <p class="d-award-text">Чемпион Санкт-Петербурга 2026 с Николаем Якубовским, Класс 330 мм (командный зачёт); серебряный призёр, Класс 200 мм (командный зачёт)</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card" onclick="openScan(['kubok_330_new','img46','img45'])" style="cursor:pointer">
+<div id="mesto-9d605e92" class="d-award-card" onclick="openScan(['kubok_330_new','img46','img45'])" style="cursor:pointer">
 <div class="d-award-year">2026</div>
 <div style="display:flex;gap:8px;">
 <div class="d-award-badge d-badge-1">1</div>
@@ -1343,59 +1347,59 @@ a.back-btn { text-decoration: none; }
 <p class="d-award-text">Кубок Санкт-Петербурга 2026, Класс 330 мм и Класс 200 мм — с Николаем Якубовским</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card" onclick="openScan('img42')" style="cursor:pointer">
+<div id="mesto-4bfaffb6" class="d-award-card" onclick="openScan('img42')" style="cursor:pointer">
 <div class="d-award-year">2025</div>
 <div class="d-award-badge d-badge-2">2</div>
 <p class="d-award-text">Кубок Санкт-Петербурга 2025, Класс 200 мм</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card show-more-item" onclick="openScan('img43')" style="display:none">
+<div id="mesto-52ab16d2" class="d-award-card show-more-item" onclick="openScan('img43')" style="display:none">
 <div class="d-award-year">2025</div>
 <div class="d-award-badge d-badge-2">2</div>
 <p class="d-award-text">Открытый чемпионат ИТМО, 200 мм (командный зачёт) — с Иваном Шустиным</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card show-more-item" style="display:none">
+<div id="mesto-0f87ca99" class="d-award-card show-more-item" style="display:none">
 <div class="d-award-year">2025</div>
 <div class="d-award-badge d-badge-4">4</div>
 <p class="d-award-text">Елагин слёт 2025</p>
 </div>
-<div class="d-award-card show-more-item" style="display:none">
+<div id="mesto-156a4334" class="d-award-card show-more-item" style="display:none">
 <div class="d-award-year">2025</div>
 <div class="d-award-badge d-badge-4">6</div>
 <p class="d-award-text">«Энергия победы» 2025 — с Иваном Шустиным</p>
 <a class="d-award-view" href="https://docs.yandex.ru/docs/view?url=ya-disk-public%3A%2F%2FnVH%2Bw6gGmJfSaCWDy1WyyhbnYTxWtW0mMkY6X1bVjhGcGClq6dIulHRUuruWcYm1q%2FJ6bpmRyOJonT3VoXnDag%3D%3D&amp;name=%D0%9F%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB_%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D0%B0_2025_%D0%B3.pdf&amp;nosw=1" style="text-decoration:none;" target="_blank">Открыть протокол</a>
 </div>
-<div class="d-award-card show-more-item" style="display:none">
+<div id="mesto-6be80712" class="d-award-card show-more-item" style="display:none">
 <div class="d-award-year">2024</div>
 <div class="d-award-badge d-badge-1">1</div>
 <p class="d-award-text">Этап Кубка «КБ РБС-75», октябрь 2024</p>
 </div>
-<div class="d-award-card show-more-item" onclick="openScan('img41')" style="display:none">
+<div id="mesto-d0450400" class="d-award-card show-more-item" onclick="openScan('img41')" style="display:none">
 <div class="d-award-year">2024</div>
 <div class="d-award-badge d-badge-3">3</div>
 <p class="d-award-text">Елагин слёт 2024</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card show-more-item" onclick="openScan('img44')" style="display:none">
+<div id="mesto-950c8a73" class="d-award-card show-more-item" onclick="openScan('img44')" style="display:none">
 <div class="d-award-year">2024</div>
 <div class="d-award-badge d-badge-2">2</div>
 <p class="d-award-text">Региональные соревнования, Класс 75, Кудрово 2024 — с Даниилом Волоком</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card show-more-item" onclick="openScan('arch_team')" style="display:none">
+<div id="mesto-fa2af68b" class="d-award-card show-more-item" onclick="openScan('arch_team')" style="display:none">
 <div class="d-award-year">2023</div>
 <div class="d-award-badge d-badge-2">2</div>
 <p class="d-award-text">«Архипелаг 2023», гонка дронов (командный зачёт) — с Владиславом Казеевым</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card show-more-item" onclick="openScan('arch_circle')" style="display:none">
+<div id="mesto-fbd8fef5" class="d-award-card show-more-item" onclick="openScan('arch_circle')" style="display:none">
 <div class="d-award-year">2023</div>
 <div class="d-award-badge d-badge-2">2</div>
 <p class="d-award-text">«Архипелаг 2023», круговые гонки</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card show-more-item" onclick="openScan('arch_drag')" style="display:none">
+<div id="mesto-ac066372" class="d-award-card show-more-item" onclick="openScan('arch_drag')" style="display:none">
 <div class="d-award-year">2023</div>
 <div class="d-award-badge d-badge-3">3</div>
 <p class="d-award-text">«Архипелаг 2023», драг рейсинг</p>
@@ -1405,24 +1409,24 @@ a.back-btn { text-decoration: none; }
 <!-- ОРГАНИЗАЦИОННЫЕ -->
 <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:#fff;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid rgba(255,85,0,0.2);">Признание и организационная деятельность</h3>
 <div class="d-awards-grid">
-<div class="d-award-card" onclick="openScan('/docs/scans/fgdr-blagodarstvennoe-pismo-fgd-spb-2026-1.jpg')" style="cursor:pointer">
+<div id="mesto-fd49350d" class="d-award-card" onclick="openScan('/docs/scans/fgdr-blagodarstvennoe-pismo-fgd-spb-2026-1.jpg')" style="cursor:pointer">
 <div class="d-award-year">2026</div>
 <div class="d-award-badge d-badge-org">✦</div>
 <p class="d-award-text">Благодарственное письмо Федерации гонок дронов России ФГД Санкт-Петербурга за успешное проведение межрегиональных соревнований и значительный вклад в развитие гонок дронов</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card" onclick="openScan('elagin_thanks_2026')" style="cursor:pointer">
+<div id="mesto-b607f0ca" class="d-award-card" onclick="openScan('elagin_thanks_2026')" style="cursor:pointer">
 <div class="d-award-year">2026</div>
 <div class="d-award-badge d-badge-org">✦</div>
 <p class="d-award-text">Благодарственное письмо Комитета по культуре Санкт-Петербурга за помощь и содействие в организации Гонок дронов на «Елагин слёт — 2026»</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card">
+<div id="mesto-bed29dd0" class="d-award-card">
 <div class="d-award-year">2026</div>
 <div class="d-award-badge d-badge-org">✦</div>
 <p class="d-award-text">Приглашённый лектор — НГУ им. П.Ф. Лесгафта, программа повышения квалификации по судейству высокотехнологичных видов спорта, 2026</p>
 </div>
-<div class="d-award-card" onclick="openScan('img39')" style="cursor:pointer">
+<div id="mesto-7bdb0395" class="d-award-card" onclick="openScan('img39')" style="cursor:pointer">
 <div class="d-award-year">2024</div>
 <div class="d-award-badge d-badge-1">★</div>
 <p class="d-award-text">Активист года — Федерация гонок дронов России, сезон 2024</p>
@@ -1431,23 +1435,23 @@ a.back-btn { text-decoration: none; }
 </div>
 <div id="d-org-extra" style="display:none">
 <div class="d-awards-grid">
-<div class="d-award-card show-more-item">
+<div id="mesto-0b4e5baf" class="d-award-card show-more-item">
 <div class="d-award-year">2024</div>
 <div class="d-award-badge d-badge-org">✦</div>
 <p class="d-award-text">Пилот FPV-трансляции — «Зимний КиберПрорыв 2024», первый опыт прямой трансляции с FPV-дрона в России</p>
 </div>
-<div class="d-award-card show-more-item">
+<div id="mesto-2a10dd40" class="d-award-card show-more-item">
 <div class="d-award-year">2024</div>
 <div class="d-award-badge d-badge-org">✦</div>
 <p class="d-award-text">Эксперт — образовательный интенсив «Архипелаг 2024»</p>
 </div>
-<div class="d-award-card show-more-item" onclick="openScan('img40')" style="cursor:pointer">
+<div id="mesto-25bdb096" class="d-award-card show-more-item" onclick="openScan('img40')" style="cursor:pointer">
 <div class="d-award-year">2024</div>
 <div class="d-award-badge d-badge-org">✦</div>
 <p class="d-award-text">Лучшее судейство — Открытый чемпионат ИТМО по гонкам дронов</p>
 <div class="d-award-view">Открыть документ</div>
 </div>
-<div class="d-award-card show-more-item">
+<div id="mesto-4de6f225" class="d-award-card show-more-item">
 <div class="d-award-year">2024</div>
 <div class="d-award-badge d-badge-org">✦</div>
 <p class="d-award-text">Приглашённый главный судья — соревнования за пределами петербургской агломерации</p>
@@ -1476,7 +1480,7 @@ a.back-btn { text-decoration: none; }
 <div class="d-videos-grid">
 <a class="d-video-card" href="https://vk.com/wall-223217458_218" target="_blank"><div class="d-video-thumb"><span class="d-vid-platform">VK Video</span><div class="d-play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="d-vid-title">Репортаж «Россия 1»: первые Чемпионат и Первенство Санкт-Петербурга по гонкам дронов, 2025</span></a>
 <a class="d-video-card" href="https://m.vk.com/video-223217458_456239076" target="_blank"><div class="d-video-thumb"><span class="d-vid-platform">VK Video</span><div class="d-play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="d-vid-title">Репортаж «Телеканал Санкт-Петербург»: первые Чемпионат и Первенство Санкт-Петербурга по гонкам дронов, 2025</span></a>
-<a class="d-video-card" href="https://www.instagram.com/p/Cv0D3HkIOAs/" target="_blank"><div class="d-video-thumb"><span class="d-vid-platform">Instagram</span><div class="d-play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="d-vid-title">Репортаж НТВ: Архипелаг 2023 — Новосибирск</span></a>
+<a id="mesto-a1f37de3" class="d-video-card" href="https://www.instagram.com/p/Cv0D3HkIOAs/" target="_blank"><div class="d-video-thumb"><span class="d-vid-platform">Instagram</span><div class="d-play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="d-vid-title">Репортаж НТВ: Архипелаг 2023 — Новосибирск</span></a>
 <a class="d-video-card" href="https://www.youtube.com/watch?v=6PYN9rD4hn0" target="_blank"><div class="d-video-thumb"><span class="d-vid-platform">YouTube</span><div class="d-play-btn"><svg viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div></div><span class="d-vid-title">Гран-при России 2021 по дрон-рейсингу — комментарий Александра Пронина</span></a>
 </div>
 </div>
@@ -1587,7 +1591,12 @@ window.addEventListener('DOMContentLoaded', function() {
   if (active) activateScrollspy(active.id);
   // ссылка вида /consulting/#c-awards — докрутить до блока, когда загрузятся картинки
   var hashTarget = location.hash && document.getElementById(location.hash.slice(1));
-  if (hashTarget) window.addEventListener('load', function() { hashTarget.scrollIntoView({ block: 'start' }); });
+  if (hashTarget && /^mesto-/.test(hashTarget.id)) { // карточка из поиска
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(function(e) { window.addEventListener(e, function() { moved = true; }, { once: true, passive: true }); });
+    showListItem(hashTarget.id, 'instant');
+    window.addEventListener('load', function() { if (!moved) showListItem(hashTarget.id, 'instant'); });
+  } else if (hashTarget) window.addEventListener('load', function() { hashTarget.scrollIntoView({ block: 'start' }); });
 
   // Внутренние якоря профиля — плавный скролл без смены адреса
   document.addEventListener('click', function(e) {
@@ -1862,7 +1871,7 @@ function newsLinks(item) {
     return out.length > 1 ? `<div class="news-links">${out.join('')}</div>` : out[0];
 }
 
-// Прокрутить к новости на этой странице и коротко подсветить её
+// Прокрутить к новости или карточке на этой странице, раскрыв то, под чем она спрятана, и коротко подсветить её
 function showNewsItem(id) { showListItem('news-' + id); }
 function showListItem(id, behavior) {
     const el = document.getElementById(id);
@@ -1871,6 +1880,11 @@ function showListItem(id, behavior) {
     if (past && past.style.display === 'none') togglePast(past.id, past.previousElementSibling);
     const events = el.closest('.year-events');
     if (events && events.style.display === 'none') toggleYear(events.previousElementSibling);
+    // карточка профиля под кнопкой «Показать все»: нажимаем ближайшую такую кнопку после неё
+    if (!el.offsetParent) {
+        const btn = [...document.querySelectorAll('.show-more-btn')].find(b => el.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+        if (btn) btn.click();
+    }
     el.scrollIntoView({ behavior: behavior || 'smooth', block: 'center' });
     el.classList.remove('news-flash'); void el.offsetWidth; el.classList.add('news-flash');
 }
