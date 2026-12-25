@@ -7,6 +7,19 @@
   });
   var empty = document.getElementById('roliki-pusto');
   if (empty && document.querySelector('.rolik')) empty.remove();
+  // серий много: сверху список, чтобы человек из ролика сразу нашёл свою
+  var all = document.querySelectorAll('.rolik');
+  if (all.length > 2) {
+    var nav = document.createElement('nav');
+    nav.className = 'rolik-nav'; nav.setAttribute('aria-label', 'Серии');
+    all.forEach(function (s) {
+      var a = document.createElement('a'), n = document.createElement('span');
+      a.href = '#' + s.id; n.textContent = s.id.replace('seriya-', '');
+      a.append(n, s.querySelector('.rolik-name').textContent.replace(/^Ролик «|»$/g, ''));
+      nav.appendChild(a);
+    });
+    all[0].before(nav);
+  }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('.rolik-play');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;

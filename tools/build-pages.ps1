@@ -690,7 +690,7 @@ $rolLead = 'Здесь инструменты из мультиков «Корп
 $rolTitle = 'Из роликов: инструменты из серии «Корпоративное обучение»'
 $rolDesc = 'Инструменты из мультиков Александра Пронина «Корпоративное обучение, а не успешный успех»: по каждой серии коротко, как применить, и ссылка на разбор.'
 $rolCards = @(); $rolFirst = ''
-foreach ($f in (Get-ChildItem (Join-Path $Root '_src/roliki') -Filter '*.json' | Sort-Object Name -Descending)) {
+foreach ($f in (Get-ChildItem (Join-Path $Root '_src/roliki') -Filter '*.json' | Sort-Object Name)) {
   $r = [IO.File]::ReadAllText($f.FullName, $u8) | ConvertFrom-Json
   $no = [int]$f.BaseName
   $day = [datetime]::ParseExact($r.vyhod, 'yyyy-MM-dd HH:mm', [Globalization.CultureInfo]::InvariantCulture)
