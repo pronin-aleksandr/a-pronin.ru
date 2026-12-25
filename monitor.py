@@ -10,6 +10,7 @@ import os
 import hashlib
 import re
 import tempfile
+from html import escape
 from datetime import datetime
 import base64
 import logging
@@ -51,7 +52,10 @@ INDEX_FILE     = 'index.html'
 
 WEB_PAGES = [
     {'url': 'https://bitobe.ru/team/4573/',                              'section': 'Консалтинг', 'keywords': ['Пронин']},
-    {'url': 'https://fgd.spb.ru/',                                       'section': 'Дроны',      'keywords': ['Пронин']},
+    # ignore: упоминание в списке руководства — не новость, иначе бот предлагает
+    # общий рассказ о федерации при каждом изменении главной страницы
+    {'url': 'https://fgd.spb.ru/',                                       'section': 'Дроны',      'keywords': ['Пронин'],
+     'ignore': ['Спортивный директор']},
     {'url': 'https://companies.rbc.ru/experts/25902/aleksandr-pronin/', 'section': 'Консалтинг', 'keywords': ['Пронин']},
 ]
 
@@ -98,6 +102,9 @@ def get_hash(text):
 def fetch_page(url):
     try:
         r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)
+        if r.status_code != 200:
+            print(f"Ошибка {url}: HTTP {r.status_code}")
+            return None
         r.encoding = 'utf-8'
         return r.text
     except Exception as e:
@@ -350,14 +357,38 @@ def parse_json(text):
         return None
 
 
+def get_mentions(text, keywords, ignore=(), context=120):
+    """Все упоминания ключевых слов: [(ключ для сравнения, фрагмент)].
+
+    Упоминание пропускается, если сразу после слова стоит фраза из ignore."""
+    text = ' '.join(text.split())
+    low  = text.lower()
+    result, keys = [], set()
+    for kw in keywords:
+        idx = low.find(kw.lower())
+        while idx != -1:
+            end  = idx + len(kw)
+            tail = low[end:end + 80]
+            if not any(w.lower() in tail for w in ignore):
+                key = get_hash(low[max(0, idx - 60):end + 60])
+                if key not in keys:
+                    keys.add(key)
+                    result.append((key, text[max(0, idx - context):end + context]))
+            idx = low.find(kw.lower(), end)
+    return result
+
+
 # ── Очередь найденных материалов ────────────────────────────
 
-def queue_add(text, link, source, post_date=''):
-    """Добавляет материал в очередь."""
+def queue_add(text, link, source, post_date='', mention=False):
+    """Добавляет материал в очередь.
+
+    mention=True — фрагмент страницы сайта: ссылка у разных находок одна,
+    поэтому дубликаты ищем только по тексту."""
     q = load_json(QUEUE_FILE, [])
     # Не добавляем дубликаты
     for item in q:
-        if item.get('link') and item['link'] == link:
+        if not mention and item.get('link') and item['link'] == link:
             return
         if get_hash(item.get('text','')) == get_hash(text):
             return
@@ -366,6 +397,7 @@ def queue_add(text, link, source, post_date=''):
         'link': link,
         'source': source,
         'post_date': post_date,
+        'mention': mention,
         'added': datetime.now().isoformat()
     })
     save_json(QUEUE_FILE, q)
@@ -382,6 +414,33 @@ def queue_pop():
 
 def queue_len():
     return len(load_json(QUEUE_FILE, []))
+
+
+# ── Пауза и повторы, когда AI не отвечает ───────────────────
+
+AI_PAUSE_FILE    = 'data/ai_pause.json'
+AI_PAUSE_MINUTES = 30
+MAX_TRIES        = 3
+
+def ai_pause_start():
+    save_json(AI_PAUSE_FILE, {'since': datetime.now().isoformat()})
+
+def ai_paused():
+    since = load_json(AI_PAUSE_FILE, {}).get('since')
+    if not since:
+        return False
+    elapsed = (datetime.now() - datetime.fromisoformat(since)).total_seconds() / 60
+    return 0 <= elapsed < AI_PAUSE_MINUTES
+
+def retry_later(item):
+    """Возвращает элемент для повторного разбора. После MAX_TRIES неудач
+    присылает ссылку пользователю и возвращает None: находка не теряется молча."""
+    tries = item.get('tries', 0) + 1
+    if tries < MAX_TRIES:
+        return {**item, 'tries': tries}
+    tg(f"⚠️ <b>Не смог разобрать находку</b>, посмотри сам:\n"
+       f"{escape(item.get('text', '')[:300])}\n{escape(item.get('link') or '')}")
+    return None
 
 
 # ── Анализ материала ────────────────────────────────────────
@@ -552,8 +611,11 @@ def analyze_batch(items):
         url_content = ''
         section_hint = ''
         if item.get('link'):
-            print(f"analyze_batch: читаю {item['link']}")
-            url_content = fetch_url_content(item['link'])
+            if item.get('mention'):
+                url_content = item['text']  # новое только во фрагменте, не на всей странице
+            else:
+                print(f"analyze_batch: читаю {item['link']}")
+                url_content = fetch_url_content(item['link'])
 
             # Определяем раздел по owner_id из VK-ссылки
             import re as _re2
@@ -1494,15 +1556,27 @@ def propose(item):
     link   = item.get('link', '')
     source = item.get('source', '')
 
+    if item.get('skip'):
+        # Уже на сайте — сообщаем и берём следующий
+        reason = item.get('reason') or ''
+        tg(f"ℹ️ <b>Пропущено</b> — уже на сайте:\n"
+           f"<i>{escape(item.get('title') or text[:60])}</i>\n{escape(reason)}")
+        process_queue_batch()
+        return
+
     tg("🔍 <b>Анализирую...</b>")
 
     # Читаем ссылку — точно так же как при ручном вводе
     url_content = ''
-    if link:
+    if item.get('mention'):
+        url_content = text
+    elif link:
         url_content = fetch_url_content(link) or ''
 
     # Формируем сообщение точно как при ручном вводе ссылки
-    if link:
+    if item.get('mention'):
+        user_msg = f"{link}\nНовое упоминание на странице: {text[:1000]}"
+    elif link:
         user_msg = link
     else:
         user_msg = text[:500]
@@ -1511,12 +1585,12 @@ def propose(item):
     result = gemini_dialog(user_msg, url_content=url_content)
 
     if not result:
-        tg("❌ Ошибка анализа. Пропускаю.")
-        analyzed = load_json(ANALYZED_FILE, [])
-        if analyzed:
-            next_item = analyzed.pop(0)
-            save_json(ANALYZED_FILE, analyzed)
-            propose(next_item)
+        # Возвращаем материал в начало очереди и ждём, чтобы ничего не потерять
+        again = retry_later(item)
+        if again:
+            save_json(ANALYZED_FILE, [again] + load_json(ANALYZED_FILE, []))
+            tg(f"⏳ AI не ответил. Материал сохранён, повторю через {AI_PAUSE_MINUTES} минут.")
+        ai_pause_start()
         return
 
     reply  = result.get('reply', '')
@@ -1894,26 +1968,34 @@ def process_web(page, state):
     if not html:
         return
     text = extract_text(html)
-    h    = get_hash(text)
+    if not text:
+        print(f"  пустая страница: {url}")
+        return
 
-    found = [
-        (kw, get_snippet(text, kw), url)
-        for kw in page['keywords'] if get_snippet(text, kw)
-    ]
+    mentions = get_mentions(text, page['keywords'], page.get('ignore', ()))
+    prev     = state.get(url)
+    seen     = (prev or {}).get('mentions')
 
-    if url not in state:
-        state[url] = {'hash': h, 'checked': datetime.now().isoformat()}
-        if found:
-            kw, snippet, link = found[0]
-            queue_add(snippet, link, page['section'])
-    elif h != state[url].get('hash'):
-        state[url]['hash']    = h
-        state[url]['checked'] = datetime.now().isoformat()
-        if found:
-            kw, snippet, link = found[0]
-            queue_add(snippet, link, page['section'])
+    if prev is not None and seen is None:
+        # Переход со старого формата: прежние упоминания бот уже показывал
+        new = []
+        print(f"  запомнил упоминаний: {len(mentions)} — {url}")
     else:
-        state[url]['checked'] = datetime.now().isoformat()
+        new = [m for m in mentions if m[0] not in (seen or [])]
+
+    if new:
+        # Одна находка на страницу за проверку: соседние упоминания обычно об одном
+        queue_add(' … '.join(snippet for _, snippet in new), url, page['section'], mention=True)
+
+    # Старые ключи храним: упоминание могло временно пропасть со страницы
+    keys = list(seen or [])
+    keys += [k for k, _ in mentions if k not in keys]
+    state[url] = {
+        'hash': get_hash(text),
+        'checked': datetime.now().isoformat(),
+        'mentions': keys[-500:],
+    }
+    if not new:
         print(f"  ок: {url}")
 
 
@@ -1971,6 +2053,10 @@ def process_queue_batch():
     """Анализирует всю очередь одним запросом, сохраняет результаты,
     показывает первый материал пользователю."""
 
+    if ai_paused():
+        print("process_queue_batch: AI недавно не ответил, жду")
+        return
+
     # Сначала проверяем приоритетную очередь (от пользователя)
     manual_item = manual_queue_pop()
     if manual_item:
@@ -2013,40 +2099,56 @@ def process_queue_batch():
     if results is None:
         # Gemini недоступен (429) — оставляем очередь как есть, попробуем в следующий раз
         print("process_queue_batch: Gemini недоступен, очередь сохранена для следующего запуска")
-        tg("⏳ Gemini временно недоступен (лимит запросов). Повторю в следующем запуске.")
+        ai_pause_start()
+        tg(f"⏳ Gemini временно недоступен. Находки сохранены, повторю через {AI_PAUSE_MINUTES} минут.")
         return
 
-    # Сохраняем остаток очереди
-    save_json(QUEUE_FILE, rest)
+    # Сопоставляем ответы с материалами по номеру из ответа AI
+    by_index = {}
+    for pos, result in enumerate(results):
+        if not isinstance(result, dict):
+            continue
+        try:
+            n = int(result.get('index', pos + 1)) - 1
+        except (TypeError, ValueError):
+            n = pos
+        by_index[n] = result
 
-    # Формируем список проанализированных
     analyzed_items = []
-    for i, result in enumerate(results):
-        item = batch[i] if i < len(batch) else {}
-        if result.get('found_on_site'):
+    for i, item in enumerate(batch):
+        result = by_index.get(i)
+        if result is None:
+            # AI пропустил материал — вернём в очередь
+            again = retry_later(item)
+            if again:
+                rest.append(again)
+        elif result.get('found_on_site'):
             analyzed_items.append({**item, **result, 'skip': True})
         elif result.get('placements'):
             analyzed_items.append({**item, **result, 'skip': False,
                                     'date': datetime.now().strftime('%d %b %Y')})
+        else:
+            title = result.get('title') or item.get('text', '')[:60]
+            tg(f"ℹ️ <b>Не предлагаю</b>: {escape(title)}\n"
+               f"{escape(result.get('reason') or '')}\n{escape(item.get('link') or '')}")
+
+    # Сохраняем остаток очереди
+    save_json(QUEUE_FILE, rest)
 
     if not analyzed_items:
-        print("process_queue_batch: все материалы уже на сайте")
-        # Уведомляем в Telegram
-        for item in batch:
-            title = item.get('title', item.get('text', '')[:60])
-            tg(f"ℹ️ <b>Пропущено</b> — уже на сайте:\n<i>{title}</i>")
-        # Если ещё есть в очереди — обрабатываем следующий пакет
+        print("process_queue_batch: предлагать нечего")
         if rest:
             process_queue_batch()
         return
 
     # Показываем первый, остальные сохраняем
     first = analyzed_items[0]
-    save_json(ANALYZED_FILE, analyzed_items[1:])
-
     if first.get('skip'):
+        # Сообщение «уже на сайте» отправит следующий проход
+        save_json(ANALYZED_FILE, analyzed_items)
         process_queue_batch()
     else:
+        save_json(ANALYZED_FILE, analyzed_items[1:])
         propose(first)
 
 
@@ -2059,48 +2161,66 @@ def run():
     # 1. Обрабатываем сообщения пользователя
     process_commands()
 
-    # 2. Мониторинг — добавляет новые материалы в очередь
-    pending = pending_load()
-    if pending and pending.get('status') in ('waiting_confirm', 'done', 'dialog_confirm', 'waiting_date'):
-        print("Есть pending — мониторинг пропускаю")
-    else:
-        tg(f"🔍 <b>Запускаю мониторинг</b> — {now}\nПроверяю сайты и ВКонтакте...")
+    # 2. Мониторинг — добавляет новые материалы в очередь.
+    # Идёт всегда: неотвеченное решение его не останавливает, находки копятся.
+    tg(f"🔍 <b>Запускаю мониторинг</b> — {now}\nПроверяю сайты и ВКонтакте...")
 
-        state      = load_json(STATE_FILE, {})
-        new_found  = 0
+    state      = load_json(STATE_FILE, {})
+    new_found  = 0
 
-        for page in WEB_PAGES:
-            print(f"Веб: {page['url']}")
+    for page in WEB_PAGES:
+        print(f"Веб: {page['url']}")
+        before = queue_len()
+        process_web(page, state)
+        new_found += queue_len() - before
+
+    if VK_TOKEN:
+        for page in VK_PAGES:
+            print(f"ВК: vk.com/{page['screen_name']}")
             before = queue_len()
-            process_web(page, state)
+            process_vk(page, state)
             new_found += queue_len() - before
+    else:
+        print("VK_TOKEN не задан")
 
-        if VK_TOKEN:
-            for page in VK_PAGES:
-                print(f"ВК: vk.com/{page['screen_name']}")
-                before = queue_len()
-                process_vk(page, state)
-                new_found += queue_len() - before
-        else:
-            print("VK_TOKEN не задан")
+    save_json(STATE_FILE, state)
 
-        save_json(STATE_FILE, state)
+    pending = pending_load()
+    if new_found > 0:
+        found_note = f"📥 Найдено новых упоминаний: <b>{new_found}</b>."
+    else:
+        found_note = "✅ <b>Мониторинг завершён</b> — новых упоминаний нет."
+    if pending:
+        waiting = queue_len() + len(load_json(ANALYZED_FILE, []))
+        if pending.get('status') != 'done':
+            found_note += "\n⏳ Предыдущее предложение ждёт твоего решения."
+        if waiting:
+            found_note += f"\n📋 Накопилось в очереди: {waiting}."
+    elif new_found > 0:
+        found_note += " Анализирую..."
+    tg(found_note)
 
-        if new_found > 0:
-            tg(f"📥 Найдено новых упоминаний: <b>{new_found}</b>. Анализирую...")
-        else:
-            tg(f"✅ <b>Мониторинг завершён</b> — новых упоминаний нет.")
-
-        # 3. Пакетный анализ очереди и показ первого результата
-        if not pending_load():
-            process_queue_batch()
+    # 3. Пакетный анализ очереди и показ первого результата
+    if not pending:
+        process_queue_batch()
 
     print("=== Готово ===")
 
 
 if __name__ == '__main__':
     import sys
-    if '--commands-only' in sys.argv:
+    import fcntl
+    # Мониторинг и обработка команд не должны одновременно менять очередь:
+    # мониторинг ждёт, минутный запуск команд просто пропускается
+    commands_only = '--commands-only' in sys.argv
+    main_lock = open('/tmp/monitor_main.lock', 'w')
+    try:
+        fcntl.flock(main_lock, fcntl.LOCK_EX | (fcntl.LOCK_NB if commands_only else 0))
+    except BlockingIOError:
+        print("Идёт другой запуск, пропускаю")
+        sys.exit(0)
+
+    if commands_only:
         print(f"=== Команды {__import__('datetime').datetime.now().strftime('%d.%m.%Y %H:%M')} ===")
         process_commands()
         # Если есть материалы в очереди и нет активного pending — обрабатываем
