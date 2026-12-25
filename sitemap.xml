@@ -602,7 +602,7 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/liderstvo-i-ii/ot-pilota-k-praktike/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -620,13 +620,19 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/liderstvo-i-ii/nerovnaya-granica-ii/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/liderstvo-i-ii/pauza-pered-ii/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/liderstvo-i-ii/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

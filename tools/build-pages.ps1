@@ -140,6 +140,8 @@ $kbPublished = '2026-12-12'
 $kbModified = @{}
 foreach ($s in 'model-kirkpatrika', 'model-fillipsa-roi', 'kak-vybrat-model', 'karkas-programmy', 'trening-ili-programma', 'do-vo-vremya-posle', 'takticheskaya-sessiya', 'model-grow', 'konveyer-liderstva') { $kbModified[$s] = '2026-12-21' }
 $kbPublishedRu = '12 декабря 2026'
+# статьи, выложенные позже: последняя часть адреса → дата публикации и она же словами
+$kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026') }
 $kbTopics = [ordered]@{
   'ocenka-obucheniya' = @{
     h1 = 'Оценка эффективности обучения'
@@ -257,6 +259,7 @@ $kbTopics = [ordered]@{
 }
 $kbCcl = @('Organization', 'Центр творческого лидерства', 'Center for Creative Leadership')
 $kbContribManual = @{
+  'pauza-pered-ii' = @(, @('Person', 'Чи Хун Сон', 'Ji Hoon Song'))
   'dacum' = @(, @('Organization', 'Центр образования и обучения для занятости Университета штата Огайо', 'Center on Education and Training for Employment, Ohio State University'))
   'razvivayushchie-zadaniya' = @(, $kbCcl)
   'ocenka-vyzov-podderzhka' = @(, $kbCcl)
@@ -447,8 +450,10 @@ foreach ($topic in $kbTopics.Keys) {
     $body = $md | Select-Object -Skip 1 | Where-Object { $_ -ne $metaLine -and $_.Trim() -ne '---' }
     $n++
     $url = $site + $path
+    $slug = $path.TrimEnd('/').Split('/')[-1]
+    $pub = if ($kbPublishedAt[$slug]) { $kbPublishedAt[$slug] } else { @($kbPublished, $kbPublishedRu) }
     $html = (Kb-Crumbs @($crBaza, $crTopic, @($h1, $path))) + "`n<article>`n<h1>" + (Html-Esc $h1) + "</h1>`n" +
-      '<div class="kb-meta">Александр Пронин · <time datetime="' + $kbPublished + '">' + $kbPublishedRu + '</time></div>' + "`n" +
+      '<div class="kb-meta">Александр Пронин · <time datetime="' + $pub[0] + '">' + $pub[1] + '</time></div>' + "`n" +
       '<div class="kb-body">' + "`n" + (Kb-SvcLine (Md-Html $body $topic) $topic) + "`n</div>`n</article>"
     # автор материала из строки курсивом после H1 → contributor в Article
     $contrib = ''; $names = @()
@@ -475,7 +480,7 @@ foreach ($topic in $kbTopics.Keys) {
     $slug = $path.TrimEnd('/').Split('/')[-1]
     if ($kbContribManual.ContainsKey($slug)) {
       $contrib = ",`n      `"contributor`": [" + (($kbContribManual[$slug] | ForEach-Object { '{"@type": "' + $_[0] + '", "name": ' + (JStr $_[1]) + $(if ($_[2]) { ', "alternateName": ' + (JStr $_[2]) } else { '' }) + '}' }) -join ', ') + "]"
-    }    $extra = ",`n      `"headline`": $(JStr $h1),$($contrib.TrimStart(','))" + $(if ($contrib) { ',' } else { '' }) + "`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$kbPublished`",`n      `"dateModified`": `"$(if ($kbModified[$slug]) { $kbModified[$slug] } else { $kbPublished })`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
+    }    $extra = ",`n      `"headline`": $(JStr $h1),$($contrib.TrimStart(','))" + $(if ($contrib) { ',' } else { '' }) + "`n      `"author`": { `"@id`": `"$site/#person`" },`n      `"publisher`": { `"@id`": `"$site/#person`" },`n      `"datePublished`": `"$($pub[0])`",`n      `"dateModified`": `"$(if ($kbModified[$slug]) { $kbModified[$slug] } else { $pub[0] })`",`n      `"image`": `"$imgC`",`n      `"mainEntityOfPage`": `"$url`",`n      `"isPartOf`": { `"@id`": `"$site$tpath`" },`n      `"about`": { `"@type`": `"Thing`", `"name`": $(JStr $T.h1) }"
     $pages["kb-$topic-$($path.TrimEnd('/').Split('/')[-1])"] = @{
       path = $path; out = $path.Trim('/') + '/index.html'; img = $imgC; region = 'baza'; ogtype = 'article'; kb = $true
       crumbs = @(@('Консалтинг', '/consulting/'), $crBaza, $crTopic, @($h1, $path))
