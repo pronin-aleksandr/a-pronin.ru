@@ -96,10 +96,10 @@ def telegram(text):
             for line in f:
                 if "=" in line and not line.lstrip().startswith("#"):
                     k, v = line.strip().split("=", 1)
-                    env[k.strip().removeprefix("export ").strip()] = v.strip().strip("'\"")
+                    env[re.sub(r"^export\s+", "", k.strip())] = v.strip().strip("'\"")
     except OSError:
         return False
-    names = load("telegram.json", {"token": "TELEGRAM_BOT_TOKEN", "chat": "TELEGRAM_CHAT_ID"})
+    names = load("telegram.json", {"token": "TELEGRAM_TOKEN", "chat": "CHAT_ID"})
     if not env.get(names["token"]) or not env.get(names["chat"]):
         log("телеграм: не нашёл токен или чат")
         return False
