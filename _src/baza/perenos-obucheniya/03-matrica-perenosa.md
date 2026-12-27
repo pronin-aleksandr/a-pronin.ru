@@ -37,5 +37,6 @@
 - Модель переноса обучения Болдуина и Форда
 - Шесть дисциплин прорывного обучения 6D
 - Немедленное закрепление и пропорция 10–20–70
+- Hard и soft skills: почему мягкие навыки труднее закрепить
 
 Источник: ATD [«Solving the Transfer of Training Problems»](https://assets.td.org/m/570abdf5b4e97671/original/SOLVING-THE-TRANSFER-OF-TRAINING-PROBLEMS.pdf); M. Broad, J. Newstrom «Transfer of Training», 1992.
