@@ -63,6 +63,7 @@
 - Hard и soft skills: почему мягкие навыки труднее закрепить
 - Профилактика срыва после обучения
 - Матрица переноса Брода и Ньюстрома
+- Разбор по итогам действия (After Action Review)
 - Тренинг или комплексная программа: как выбрать
 
 Источник данных: B. Blume, J. K. Ford, T. Baldwin, J. Huang [«Transfer of Training: A Meta-Analytic Review»](https://jasonhuangatwork.com/papers/Blume%20Ford%20Baldwin%20Huang%202010%20JOM%20-%20Transfer%20Meta.pdf), Journal of Management, 2010.
