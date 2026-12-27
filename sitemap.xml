@@ -349,6 +349,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/krossfunkcionalnoe-vzaimodeystvie/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -1226,7 +1232,7 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
