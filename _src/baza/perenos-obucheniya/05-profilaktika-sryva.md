@@ -34,5 +34,6 @@
 - Намерения реализации «если — то»
 - Модель переноса обучения Болдуина и Форда
 - Семь принципов управления под давлением
+- Hard и soft skills: почему мягкие навыки труднее закрепить
 
 Источник: R. Marx [«Relapse Prevention for Managerial Training: A Model for Maintenance of Behavior Change»](https://emerald.com/insight/content/doi/10.1108/eb051607), 1982.

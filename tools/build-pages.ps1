@@ -142,7 +142,7 @@ foreach ($s in 'model-kirkpatrika', 'model-fillipsa-roi', 'kak-vybrat-model', 'k
 foreach ($s in 'ocenka-metakompetenciy', 'zony-zadach-dlya-ii', 'ot-pilota-k-praktike', 'obuchenie-rukovoditeley-rabote-s-ii', 'arhitektor-raboty', 'nerovnaya-granica-ii') { $kbModified[$s] = '2026-12-25' }
 $kbPublishedRu = '12 декабря 2026'
 # статьи, выложенные позже: последняя часть адреса → дата публикации и она же словами
-$kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026'); 'matrica-eyzenhauera' = @('2026-12-26', '26 декабря 2026') }
+$kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026'); 'matrica-eyzenhauera' = @('2026-12-26', '26 декабря 2026'); 'hard-i-soft-skills' = @('2026-12-27', '27 декабря 2026'); 'karta-podderzhki' = @('2026-12-27', '27 декабря 2026'); 'otkrytye-i-zakrytye-navyki' = @('2026-12-27', '27 декабря 2026') }
 $kbTopics = [ordered]@{
   'ocenka-obucheniya' = @{
     h1 = 'Оценка эффективности обучения'
@@ -261,6 +261,8 @@ $kbTopics = [ordered]@{
 $kbCcl = @('Organization', 'Центр творческого лидерства', 'Center for Creative Leadership')
 $kbContribManual = @{
   'pauza-pered-ii' = @(, @('Person', 'Чи Хун Сон', 'Ji Hoon Song'))
+  'hard-i-soft-skills' = @(@('Person', 'Деннис Лейкер', 'Dennis R. Laker'), @('Person', 'Джимми Пауэлл', 'Jimmy L. Powell'))
+  'otkrytye-i-zakrytye-navyki' = @(@('Person', 'Стивен Йелон', 'Stephen Yelon'), @('Person', 'Кевин Форд', 'J. Kevin Ford'))
   'dacum' = @(, @('Organization', 'Центр образования и обучения для занятости Университета штата Огайо', 'Center on Education and Training for Employment, Ohio State University'))
   'razvivayushchie-zadaniya' = @(, $kbCcl)
   'ocenka-vyzov-podderzhka' = @(, $kbCcl)
