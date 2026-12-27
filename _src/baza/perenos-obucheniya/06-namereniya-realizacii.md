@@ -40,5 +40,6 @@
 - Профилактика срыва после обучения
 - Модель поведения Фогга B=MAP
 - Немедленное закрепление и пропорция 10–20–70
+- Эффективные совещания: восемь инструментов и как не вернуться к старому
 
 Источник: P. Gollwitzer [«Implementation intentions: Strong effects of simple plans»](https://www.socmot.uni-konstanz.de/publications/implementation-intentions-strong-effects-simple-plans), American Psychologist, 1999.

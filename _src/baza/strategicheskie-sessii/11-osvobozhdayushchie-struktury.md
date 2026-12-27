@@ -38,5 +38,6 @@
 - Мировое кафе
 - Открытое пространство Оуэна
 - Командный радар для ретроспективы стратегии
+- Эффективные совещания: восемь инструментов и как не вернуться к старому
 
 Источник: University of Utah [«Liberating Structures: change methods for everybody every day»](https://www.law.utah.edu/news-articles/liberating-structures-change-methods-for-everybody-every-day/); liberatingstructures.com.
