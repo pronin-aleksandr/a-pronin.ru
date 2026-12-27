@@ -1363,6 +1363,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <ul>
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><a href="/poisk/?iz=baza" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Поиск</a></li>
+<li><a href="/consulting/roliki/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Из роликов</a></li>
 <li><a href="/consulting/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);display:flex;align-items:center;text-decoration:none;">← Профиль</a></li>
 <li><a href="/consulting/news/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Новости</a></li>
 <li><a href="/consulting/events/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Мероприятия</a></li>
@@ -1383,6 +1384,8 @@ window.addEventListener('DOMContentLoaded', function() {
 <a href="/consulting/uslugi/">Услуги</a>
 <span class="sep"></span>
 <a href="/consulting/baza/">База знаний</a>
+<span class="sep"></span>
+<a href="/consulting/roliki/">Из роликов</a>
 <span class="sep"></span>
 <a href="/poisk/?iz=baza">Поиск</a>
 </nav>
@@ -1418,6 +1421,11 @@ window.addEventListener('DOMContentLoaded', function() {
 <div class="svc-faq"><h3>Сколько дел должно быть в каждом квадрате?</h3><p>Нормы нет. Смотрите на изменения: если первый квадрат от недели к неделе уменьшается, а дела из второго действительно происходят, матрица работает.</p></div>
 <div class="svc-faq"><h3>Можно ли составить матрицу для команды?</h3><p>Да. Выпишите дела отдела и разложите их вместе. Споры о том, что считать важным, покажут, одинаково ли люди понимают цели.</p></div>
 <div class="svc-faq"><h3>Что делать, если всё срочное приходит от начальника?</h3><p>Покажите ему список и спросите, что сдвинуть. Вопрос «что из этого важнее?» честнее, чем молча сорвать два срока из пяти.</p></div>
+<template data-from="2026-12-27T19:00:00+03:00">
+<section class="rolik-mini"><h2>Ролик об этом</h2>
+<div class="rolik-video"><a class="rolik-play" href="/video/roliki/seriya-2.mp4"><img src="/img/roliki/seriya-2.webp" width="540" height="960" loading="lazy" alt="Смотреть серию 2 «Давай уже после праздников!»"/></a></div>
+</section>
+</template>
 <p>Эта тема — часть услуги «<a href="/consulting/razvitie-rukovoditeley/">Программа развития руководителей</a>».</p>
 <div class="kb-related">
 <h2>Связанные инструменты</h2>
@@ -1426,6 +1434,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <p class="kb-source">Источник: S. Covey «The 7 Habits of Highly Effective People»; об эффекте срочности: Johns Hopkins University <a href="https://hub.jhu.edu/2018/05/31/meeting-deadlines-time-management-behaviors" rel="noopener" target="_blank">«Meeting deadlines»</a>.</p>
 </div>
 </article>
+<script defer src="/js/roliki.js"></script>
 </div>
 </div>
 <!-- ══ NEWS — DRONE ════════════════════════════════════════ -->
