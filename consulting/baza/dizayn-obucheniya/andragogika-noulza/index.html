@@ -1356,6 +1356,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <ul>
 <li><button class="bnav-home" onclick="goBack()">← Главная</button></li>
 <li><a href="/poisk/?iz=baza" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Поиск</a></li>
+<li><a href="/consulting/roliki/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Из роликов</a></li>
 <li><a href="/consulting/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(255,255,255,0.5);display:flex;align-items:center;text-decoration:none;">← Профиль</a></li>
 <li><a href="/consulting/news/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Новости</a></li>
 <li><a href="/consulting/events/" style="border:none;background:none;cursor:pointer;padding:0 14px;height:52px;font-family:Inter,sans-serif;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;color:rgba(200,168,75,0.9);display:flex;align-items:center;text-decoration:none;">Мероприятия</a></li>
@@ -1377,6 +1378,8 @@ window.addEventListener('DOMContentLoaded', function() {
 <span class="sep"></span>
 <a href="/consulting/baza/">База знаний</a>
 <span class="sep"></span>
+<a href="/consulting/roliki/">Из роликов</a>
+<span class="sep"></span>
 <a href="/poisk/?iz=baza">Поиск</a>
 </nav>
 <div class="container kb" style="padding-top:56px;padding-bottom:80px;">
@@ -1397,6 +1400,11 @@ window.addEventListener('DOMContentLoaded', function() {
 <ul><li>Принципы подтверждены в основном опытом практиков, а не экспериментами.</li><li>Противопоставление «взрослые против детей» упрощает: важнее уровень опыта в конкретной теме, чем возраст.</li><li>«Самостоятельность» без поддержки часто превращается в брошенность.</li></ul>
 <h2>Условный пример</h2>
 <p>Программа для начальников смен с 15-летним стажем начиналась с лекции о принципах управления. Участники скучали. Программу перестроили: каждый модуль открывается разбором случая, который принёс один из участников. Модели дают после обсуждения, как способ упорядочить уже высказанное.</p>
+<template data-from="2026-12-27T19:00:00+03:00">
+<section class="rolik-mini"><h2>Ролик об этом</h2>
+<div class="rolik-video"><a class="rolik-play" href="/video/roliki/seriya-4.mp4"><img src="/img/roliki/seriya-4.webp" width="540" height="960" loading="lazy" alt="Смотреть серию 4 «А мне-то что?»"/></a></div>
+</section>
+</template>
 <p>Эта тема — часть услуги «<a href="/consulting/sistema-obucheniya/">Система корпоративного обучения</a>».</p>
 <div class="kb-related">
 <h2>Связанные инструменты</h2>
@@ -1405,6 +1413,7 @@ window.addEventListener('DOMContentLoaded', function() {
 <p class="kb-source">Источник: <a href="https://open.library.okstate.edu/foundationsofeducationaltechnology/chapter/1-andragogy/" rel="noopener" target="_blank">«Andragogy»</a>, Foundations of Educational Technology, Oklahoma State University.</p>
 </div>
 </article>
+<script defer src="/js/roliki.js"></script>
 </div>
 </div>
 <!-- ══ NEWS — DRONE ════════════════════════════════════════ -->
