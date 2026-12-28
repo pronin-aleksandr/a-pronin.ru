@@ -138,11 +138,12 @@ $hashRedirect = @'
 $kbPublished = '2026-12-12'
 # статьи, дописанные позже: последняя часть адреса → дата изменения (dateModified в JSON-LD)
 $kbModified = @{}
+$kbModified['plan-adaptacii-30-60-90'] = '2026-12-28'
 foreach ($s in 'model-kirkpatrika', 'model-fillipsa-roi', 'kak-vybrat-model', 'karkas-programmy', 'trening-ili-programma', 'do-vo-vremya-posle', 'takticheskaya-sessiya', 'model-grow', 'konveyer-liderstva') { $kbModified[$s] = '2026-12-21' }
 foreach ($s in 'ocenka-metakompetenciy', 'zony-zadach-dlya-ii', 'ot-pilota-k-praktike', 'obuchenie-rukovoditeley-rabote-s-ii', 'arhitektor-raboty', 'nerovnaya-granica-ii') { $kbModified[$s] = '2026-12-25' }
 $kbPublishedRu = '12 декабря 2026'
 # статьи, выложенные позже: последняя часть адреса → дата публикации и она же словами
-$kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026'); 'matrica-eyzenhauera' = @('2026-12-26', '26 декабря 2026'); 'hard-i-soft-skills' = @('2026-12-27', '27 декабря 2026'); 'karta-podderzhki' = @('2026-12-27', '27 декабря 2026'); 'otkrytye-i-zakrytye-navyki' = @('2026-12-27', '27 декабря 2026'); 'razbor-po-itogam-aar' = @('2026-12-27', '27 декабря 2026'); 'effektivnye-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'povestka-iz-voprosov' = @('2026-12-27', '27 декабря 2026'); 'protokol-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'reviziya-kalendarya' = @('2026-12-27', '27 декабря 2026'); 'molchalivoe-chtenie' = @('2026-12-27', '27 декабря 2026'); 'breynrayting-635' = @('2026-12-27', '27 декабря 2026'); 'daci' = @('2026-12-27', '27 декабря 2026'); 'vstrecha-odin-na-odin' = @('2026-12-27', '27 декабря 2026'); 'korotkaya-planerka' = @('2026-12-27', '27 декабря 2026'); 'krossfunkcionalnoe-vzaimodeystvie' = @('2026-12-27', '27 декабря 2026'); 'kartochka-obshchego-rezultata' = @('2026-12-28', '28 декабря 2026'); 'proverka-kpi-otdelov' = @('2026-12-28', '28 декабря 2026'); 'obeshchaniya-mezhdu-otdelami' = @('2026-12-28', '28 декабря 2026'); 'kto-chto-znaet' = @('2026-12-28', '28 декабря 2026'); 'koordinaciya-otnosheniy' = @('2026-12-28', '28 декабря 2026'); 'obshchie-okr' = @('2026-12-28', '28 декабря 2026') }
+$kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026'); 'matrica-eyzenhauera' = @('2026-12-26', '26 декабря 2026'); 'hard-i-soft-skills' = @('2026-12-27', '27 декабря 2026'); 'karta-podderzhki' = @('2026-12-27', '27 декабря 2026'); 'otkrytye-i-zakrytye-navyki' = @('2026-12-27', '27 декабря 2026'); 'razbor-po-itogam-aar' = @('2026-12-27', '27 декабря 2026'); 'effektivnye-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'povestka-iz-voprosov' = @('2026-12-27', '27 декабря 2026'); 'protokol-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'reviziya-kalendarya' = @('2026-12-27', '27 декабря 2026'); 'molchalivoe-chtenie' = @('2026-12-27', '27 декабря 2026'); 'breynrayting-635' = @('2026-12-27', '27 декабря 2026'); 'daci' = @('2026-12-27', '27 декабря 2026'); 'vstrecha-odin-na-odin' = @('2026-12-27', '27 декабря 2026'); 'korotkaya-planerka' = @('2026-12-27', '27 декабря 2026'); 'krossfunkcionalnoe-vzaimodeystvie' = @('2026-12-27', '27 декабря 2026'); 'kartochka-obshchego-rezultata' = @('2026-12-28', '28 декабря 2026'); 'proverka-kpi-otdelov' = @('2026-12-28', '28 декабря 2026'); 'obeshchaniya-mezhdu-otdelami' = @('2026-12-28', '28 декабря 2026'); 'kto-chto-znaet' = @('2026-12-28', '28 декабря 2026'); 'koordinaciya-otnosheniy' = @('2026-12-28', '28 декабря 2026'); 'obshchie-okr' = @('2026-12-28', '28 декабря 2026'); 'adaptaciya-novyh-sotrudnikov' = @('2026-12-28', '28 декабря 2026'); 'chetyre-c-adaptacii' = @('2026-12-28', '28 декабря 2026'); 'chek-list-pered-vyhodom-novichka' = @('2026-12-28', '28 декабря 2026'); 'baddi-dlya-novichka' = @('2026-12-28', '28 декабря 2026'); 'pervyy-den-novichka' = @('2026-12-28', '28 декабря 2026'); 'pyat-razgovorov-s-nachalnikom' = @('2026-12-28', '28 декабря 2026'); 'karta-znakomstv-novichka' = @('2026-12-28', '28 декабря 2026'); 'chetyre-shaga-instruktazha' = @('2026-12-28', '28 декабря 2026'); 'vstrecha-s-novym-rukovoditelem' = @('2026-12-28', '28 декабря 2026'); 'chestnyy-rasskaz-o-rabote' = @('2026-12-28', '28 декабря 2026'); 'razgovor-pochemu-vy-ostaetes' = @('2026-12-28', '28 декабря 2026') }
 $kbTopics = [ordered]@{
   'ocenka-obucheniya' = @{
     h1 = 'Оценка эффективности обучения'
@@ -162,12 +163,13 @@ $kbTopics = [ordered]@{
     keys = 'HR-компетенции руководителя, адаптация 30-60-90, обратная связь руководителю, лид-ревью, вовлечение сотрудников, мотивация команды, Александр Пронин'
     # группы карточек на странице темы: номера файлов
     groups = [ordered]@{
+      'Адаптация новичка' = @(46, 2, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56)
       'Обратная связь и разговоры' = @(4, 7, 13, 15, 16, 17, 26)
       'Команда' = @(5, 14, 19, 20, 21, 22, 23, 24)
       'Совещания и встречи' = @(30, 31, 32, 33, 34, 35, 36, 37, 38)
       'Работа между отделами' = @(39, 40, 41, 42, 43, 44, 45)
       'Мотивация' = @(6, 8, 25, 27, 28)
-      'Руководитель и HR' = @(1, 2, 3, 9, 10, 11, 12, 18, 29)
+      'Руководитель и HR' = @(1, 3, 9, 10, 11, 12, 18, 29)
     }
     links = [ordered]@{ 'HR-компетенции' = 'hr-kompetencii-rukovoditelya'; 'адаптации' = 'plan-adaptacii-30-60-90'; 'сессия' = 'sessiya-rukovoditeli-hr'; 'Лид-ревью' = 'lid-revyu'; 'соавторства' = 'arhitektura-soavtorstva'; 'мотивации' = 'karta-motivacii'; 'смысла' = 'dialogi-smysla'; 'RQ' = 'zerkalo-realnosti-rq' }
   }
@@ -279,6 +281,17 @@ $kbContribManual = @{
   'koordinaciya-otnosheniy' = @(, @('Person', 'Джоди Хоффер Гиттелл', 'Jody Hoffer Gittell'))
   'proverka-kpi-otdelov' = @(@('Person', 'Ад Клейнгельд', 'Ad Kleingeld'), @('Person', 'Хелен ван Мирло', 'Heleen van Mierlo'), @('Person', 'Лидия Арендс', 'Lidia Arends'))
   'obshchie-okr' = @(, @('Organization', 'Google', ''))
+  'adaptaciya-novyh-sotrudnikov' = @(, @('Person', 'Талия Бауэр', 'Talya Bauer'))
+  'chetyre-c-adaptacii' = @(, @('Person', 'Талия Бауэр', 'Talya Bauer'))
+  'chek-list-pered-vyhodom-novichka' = @(, @('Person', 'Ласло Бок', 'Laszlo Bock'))
+  'baddi-dlya-novichka' = @(@('Person', 'Дон Клингхоффер', 'Dawn Klinghoffer'), @('Person', 'Кэндис Янг', 'Candice Young'), @('Person', 'Дейв Хаспас', 'Dave Haspas'))
+  'pervyy-den-novichka' = @(@('Person', 'Дэниел Кейбл', 'Daniel Cable'), @('Person', 'Франческа Джино', 'Francesca Gino'), @('Person', 'Брэдли Стаатс', 'Bradley Staats'))
+  'pyat-razgovorov-s-nachalnikom' = @(, @('Person', 'Майкл Уоткинс', 'Michael Watkins'))
+  'karta-znakomstv-novichka' = @(@('Person', 'Кит Роллаг', 'Keith Rollag'), @('Person', 'Сальваторе Паризе', 'Salvatore Parise'), @('Person', 'Роб Кросс', 'Rob Cross'))
+  'chetyre-shaga-instruktazha' = @(, @('Organization', 'Training Within Industry', 'TWI'))
+  'vstrecha-s-novym-rukovoditelem' = @(@('Person', 'Стив Кадиган', 'Steve Cadigan'), @('Person', 'Стивен Мандершайд', 'Steven Manderscheid'), @('Person', 'Александр Ардичвили', 'Alexandre Ardichvili'))
+  'chestnyy-rasskaz-o-rabote' = @(@('Person', 'Джин Филлипс', 'Jean Phillips'), @('Person', 'Дэвид Эрнест', 'David Earnest'), @('Person', 'Дэвид Аллен', 'David Allen'), @('Person', 'Рональд Лэндис', 'Ronald Landis'))
+  'razgovor-pochemu-vy-ostaetes' = @(, @('Person', 'Ричард Финнеган', 'Richard Finnegan'))
   'dacum' = @(, @('Organization', 'Центр образования и обучения для занятости Университета штата Огайо', 'Center on Education and Training for Employment, Ohio State University'))
   'razvivayushchie-zadaniya' = @(, $kbCcl)
   'ocenka-vyzov-podderzhka' = @(, $kbCcl)
