@@ -457,6 +457,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/audit-nagruzki-komandy/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/karta-vliyaniya/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/fidforvard/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -751,8 +769,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/diagnostika-gotovnosti-k-budushchemu/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -895,8 +919,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategicheskie-sessii/slabye-signaly/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategicheskie-sessii/forsayt-v-chetyre-voprosa/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/strategicheskie-sessii/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -967,8 +1003,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/kadrovyy-rezerv/potencial-sotrudnika/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/kadrovyy-rezerv/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1207,8 +1249,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/nauka-obucheniya/neyroplastichnost-i-learning-agility/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/nauka-obucheniya/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
