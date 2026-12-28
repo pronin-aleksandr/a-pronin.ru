@@ -404,6 +404,25 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
 .award-link:hover { gap: 10px; }
 .award-link::after { content: '→'; }
 
+#c-prizes { background: var(--c-navy); border-top: 3px solid var(--c-gold); border-bottom: 3px solid var(--c-gold); }
+#c-prizes .sec-title { color: #fff; }
+#c-prizes .sec-num { color: rgba(200,168,75,0.35); }
+.prize-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 32px; }
+.prize-card { background: var(--c-navy2); border: 1px solid rgba(200,168,75,0.35); display: flex; flex-direction: column; }
+.prize-photo { display: flex; align-items: center; justify-content: center; width: 100%; height: 400px; padding: 28px; border: 0; background: radial-gradient(circle at 50% 40%, #33465a, #111c27 75%); cursor: zoom-in; }
+.prize-photo img { max-width: 100%; max-height: 100%; box-shadow: 0 14px 40px rgba(0,0,0,0.55); transition: transform 0.25s; }
+.prize-photo:hover img { transform: scale(1.03); }
+.prize-draw { flex-direction: column; gap: 10px; padding: 18px 28px 14px; cursor: default; }
+.prize-draw svg { flex: 1; min-height: 0; width: 100%; }
+.prize-draw figcaption { font-family: 'Inter', sans-serif; font-size: 11px; color: rgba(255,255,255,0.55); }
+.prize-body { padding: 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.prize-meta { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--c-gold2); font-weight: 600; }
+.prize-name { font-family: 'Playfair Display', serif; font-size: 24px; line-height: 1.3; color: #fff; }
+.prize-nom { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.5; font-weight: 500; color: #e9e3d6; }
+.prize-text { font-family: 'Lora', serif; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.8); }
+.prize-role { font-family: 'Lora', serif; font-size: 15px; color: rgba(255,255,255,0.8); flex: 1; }
+@media (max-width: 900px) { .prize-grid { grid-template-columns: 1fr; } .prize-photo { height: 350px; } }
+
 /* Articles */
 .articles-list { display: flex; flex-direction: column; }
 .article-item {
@@ -1211,6 +1230,15 @@ body { font-family: 'Lora', serif; overflow-x: hidden; }
   .c-nav ul li a, .d-nav ul li a { padding-left: 9px; padding-right: 9px; letter-spacing: 1px; }
 }
 
+/* Меню с длинным пунктом «Благодарности и награды» остаётся в одну строку */
+@media (max-width: 1535px) {
+  .c-nav ul { padding-left: 130px; padding-right: 20px; }
+  .c-nav ul li a { padding-left: 9px; padding-right: 9px; letter-spacing: 1px; }
+}
+@media (max-width: 1360px) {
+  .c-nav ul li a { padding-left: 6px; padding-right: 6px; letter-spacing: 0.5px; }
+}
+
 /* Ensure scan modal is always on top */
 .scan-modal-overlay { z-index: 99999 !important; }
 /* Ensure award cards are always clickable */
@@ -1268,7 +1296,7 @@ function initScrollspy(navSelector, sectionIds) {
   var observer = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
       if (entry.isIntersecting) {
-        var id = '#' + entry.target.id;
+        var id = '#' + (entry.target.id === 'c-awards' ? 'c-prizes' : entry.target.id); // один пункт меню на награды и благодарности
         links.forEach(function(link) {
           link.classList.toggle('spy-active', link.getAttribute('href') === id);
         });
@@ -1284,7 +1312,7 @@ function initScrollspy(navSelector, sectionIds) {
 
 function activateScrollspy(name) {
   if (name === 'consulting') {
-    initScrollspy('.c-nav', ['c-comp','c-edu','c-awards','c-press','c-blog','c-video','c-contacts']);
+    initScrollspy('.c-nav', ['c-comp','c-edu','c-prizes','c-awards','c-press','c-blog','c-video','c-contacts']);
   } else if (name === 'drone') {
     initScrollspy('.d-nav', ['d-cred','d-awards','d-press','d-video','d-contacts']);
   }
