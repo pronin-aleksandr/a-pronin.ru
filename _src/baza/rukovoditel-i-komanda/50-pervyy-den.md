@@ -8,7 +8,7 @@
 
 ## Что показал опыт
 
-В индийском колл-центре Wipro 605 новичков разделили на группы. Все прошли обычное обучение, а двум группам в первый день добавили по часу.
+В индийском колл-центре Wipro 605 новичков разделили на группы.* Все прошли обычное обучение, а двум группам в первый день добавили по часу.
 
 | Группа | О чём был лишний час |
 |---|---|
@@ -18,7 +18,7 @@
 
 За первые полгода из обычной группы ушло заметно больше людей: доля ушедших была на 47% выше, чем в группе «Я». В группе «Компания» она была выше на 27%.
 
-Проверяли в одной компании, на работе с высокой текучкой. И ещё одно. В 2025 году Гарвард уволил Франческу Джино: комиссия нашла нарушения с данными в четырёх других её статьях. Среди отозванных этой работы нет, но на точные проценты лучше не опираться. Сам час стоит недорого, его легко попробовать у себя.
+Проверяли в одной компании, на работе с высокой текучкой. Сам час стоит недорого, его легко попробовать у себя.
 
 ## Когда применять
 
@@ -77,4 +77,6 @@
 - Карта мотивации: сила, боль, драйв
 - Психологическая безопасность
 
-Источник: D. Cable, F. Gino, B. Staats [«Breaking Them In or Eliciting Their Best?»](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-d896-6bd4-e053-0100007fdf3b/content), 2013. Пересказ: [HBS Working Knowledge](https://www.library.hbs.edu/working-knowledge/first-minutes-are-critical-in-new-employee-orientation). Об увольнении Джино: [NBC News, 2025](https://www.nbcnews.com/news/us-news/know-harvard-professor-francesca-gino-tenure-revoked-data-fraud-invest-rcna209219).
+Источник: D. Cable, F. Gino, B. Staats [«Breaking Them In or Eliciting Their Best?»](https://dash.harvard.edu/server/api/core/bitstreams/7312037c-d896-6bd4-e053-0100007fdf3b/content), 2013. Пересказ: [HBS Working Knowledge](https://www.library.hbs.edu/working-knowledge/first-minutes-are-critical-in-new-employee-orientation).
+
+* Да, я знаю: в 2025 году Гарвард [лишил Франческу Джино постоянной должности](https://www.yahoo.com/news/harvard-revokes-professor-tenure-first-023020141.html) после проверки, которая нашла манипуляции с данными. Этой статьи [в списке](https://en.wikipedia.org/wiki/Francesca_Gino) нет.
