@@ -475,6 +475,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/procvetanie-na-rabote/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -607,8 +613,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/razvitie-rukovoditeley/osoznannyy-dosug/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/razvitie-rukovoditeley/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -775,6 +787,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/krugi-obucheniya-s-klientami/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -926,6 +944,12 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/strategicheskie-sessii/forsayt-v-chetyre-voprosa/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategicheskie-sessii/sistemnoe-myshlenie/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1249,7 +1273,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://a-pronin.ru/consulting/baza/nauka-obucheniya/neyroplastichnost-i-learning-agility/</loc>
+    <loc>https://a-pronin.ru/consulting/baza/nauka-obucheniya/neyroplastichnost/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1381,8 +1405,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/izmeneniya/otuchenie/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/izmeneniya/beta-eksperiment/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/izmeneniya/vnutrennee-predprinimatelstvo/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/izmeneniya/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
