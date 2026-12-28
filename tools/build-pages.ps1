@@ -142,7 +142,7 @@ foreach ($s in 'model-kirkpatrika', 'model-fillipsa-roi', 'kak-vybrat-model', 'k
 foreach ($s in 'ocenka-metakompetenciy', 'zony-zadach-dlya-ii', 'ot-pilota-k-praktike', 'obuchenie-rukovoditeley-rabote-s-ii', 'arhitektor-raboty', 'nerovnaya-granica-ii') { $kbModified[$s] = '2026-12-25' }
 $kbPublishedRu = '12 декабря 2026'
 # статьи, выложенные позже: последняя часть адреса → дата публикации и она же словами
-$kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026'); 'matrica-eyzenhauera' = @('2026-12-26', '26 декабря 2026'); 'hard-i-soft-skills' = @('2026-12-27', '27 декабря 2026'); 'karta-podderzhki' = @('2026-12-27', '27 декабря 2026'); 'otkrytye-i-zakrytye-navyki' = @('2026-12-27', '27 декабря 2026'); 'razbor-po-itogam-aar' = @('2026-12-27', '27 декабря 2026'); 'effektivnye-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'povestka-iz-voprosov' = @('2026-12-27', '27 декабря 2026'); 'protokol-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'reviziya-kalendarya' = @('2026-12-27', '27 декабря 2026'); 'molchalivoe-chtenie' = @('2026-12-27', '27 декабря 2026'); 'breynrayting-635' = @('2026-12-27', '27 декабря 2026'); 'daci' = @('2026-12-27', '27 декабря 2026'); 'vstrecha-odin-na-odin' = @('2026-12-27', '27 декабря 2026'); 'korotkaya-planerka' = @('2026-12-27', '27 декабря 2026'); 'krossfunkcionalnoe-vzaimodeystvie' = @('2026-12-27', '27 декабря 2026') }
+$kbPublishedAt = @{ 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026'); 'matrica-eyzenhauera' = @('2026-12-26', '26 декабря 2026'); 'hard-i-soft-skills' = @('2026-12-27', '27 декабря 2026'); 'karta-podderzhki' = @('2026-12-27', '27 декабря 2026'); 'otkrytye-i-zakrytye-navyki' = @('2026-12-27', '27 декабря 2026'); 'razbor-po-itogam-aar' = @('2026-12-27', '27 декабря 2026'); 'effektivnye-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'povestka-iz-voprosov' = @('2026-12-27', '27 декабря 2026'); 'protokol-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'reviziya-kalendarya' = @('2026-12-27', '27 декабря 2026'); 'molchalivoe-chtenie' = @('2026-12-27', '27 декабря 2026'); 'breynrayting-635' = @('2026-12-27', '27 декабря 2026'); 'daci' = @('2026-12-27', '27 декабря 2026'); 'vstrecha-odin-na-odin' = @('2026-12-27', '27 декабря 2026'); 'korotkaya-planerka' = @('2026-12-27', '27 декабря 2026'); 'krossfunkcionalnoe-vzaimodeystvie' = @('2026-12-27', '27 декабря 2026'); 'kartochka-obshchego-rezultata' = @('2026-12-28', '28 декабря 2026'); 'proverka-kpi-otdelov' = @('2026-12-28', '28 декабря 2026'); 'obeshchaniya-mezhdu-otdelami' = @('2026-12-28', '28 декабря 2026'); 'kto-chto-znaet' = @('2026-12-28', '28 декабря 2026'); 'koordinaciya-otnosheniy' = @('2026-12-28', '28 декабря 2026'); 'obshchie-okr' = @('2026-12-28', '28 декабря 2026') }
 $kbTopics = [ordered]@{
   'ocenka-obucheniya' = @{
     h1 = 'Оценка эффективности обучения'
@@ -165,7 +165,7 @@ $kbTopics = [ordered]@{
       'Обратная связь и разговоры' = @(4, 7, 13, 15, 16, 17, 26)
       'Команда' = @(5, 14, 19, 20, 21, 22, 23, 24)
       'Совещания и встречи' = @(30, 31, 32, 33, 34, 35, 36, 37, 38)
-      'Работа между отделами' = @(39)
+      'Работа между отделами' = @(39, 40, 41, 42, 43, 44, 45)
       'Мотивация' = @(6, 8, 25, 27, 28)
       'Руководитель и HR' = @(1, 2, 3, 9, 10, 11, 12, 18, 29)
     }
@@ -274,6 +274,11 @@ $kbContribManual = @{
   'daci' = @(, @('Organization', 'Atlassian', ''))
   'korotkaya-planerka' = @(@('Person', 'Виктория Стрей', 'Viktoria Stray'), @('Person', 'Аллен Блюдорн', 'Allen C. Bluedorn'))
   'krossfunkcionalnoe-vzaimodeystvie' = @(@('Person', 'Ад Клейнгельд', 'Ad Kleingeld'), @('Person', 'Хелен ван Мирло', 'Heleen van Mierlo'), @('Person', 'Лидия Арендс', 'Lidia Arends'))
+  'obeshchaniya-mezhdu-otdelami' = @(@('Person', 'Дональд Салл', 'Donald Sull'), @('Person', 'Чарльз Спиноза', 'Charles Spinosa'))
+  'kto-chto-znaet' = @(@('Person', 'Гарольд Стассер', 'Garold Stasser'), @('Person', 'Уильям Титус', 'William Titus'))
+  'koordinaciya-otnosheniy' = @(, @('Person', 'Джоди Хоффер Гиттелл', 'Jody Hoffer Gittell'))
+  'proverka-kpi-otdelov' = @(@('Person', 'Ад Клейнгельд', 'Ad Kleingeld'), @('Person', 'Хелен ван Мирло', 'Heleen van Mierlo'), @('Person', 'Лидия Арендс', 'Lidia Arends'))
+  'obshchie-okr' = @(, @('Organization', 'Google', ''))
   'dacum' = @(, @('Organization', 'Центр образования и обучения для занятости Университета штата Огайо', 'Center on Education and Training for Employment, Ohio State University'))
   'razvivayushchie-zadaniya' = @(, $kbCcl)
   'ocenka-vyzov-podderzhka' = @(, $kbCcl)
