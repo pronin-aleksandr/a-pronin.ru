@@ -74,5 +74,6 @@
 - Трудные вопросы на защите: как отвечать и репетировать
 - Целенаправленная практика Эрикссона
 - Установка на рост
+- Дыхание при стрессе: пять минут, чтобы успокоиться
 
 Источник: A. W. Brooks [«Get Excited: Reappraising Pre-Performance Anxiety as Excitement»](https://pubmed.ncbi.nlm.nih.gov/24364682/), Journal of Experimental Psychology: General, 2014. Коротко о работе: [сообщение Американской психологической ассоциации](https://www.apa.org/news/press/releases/2013/12/performance-anxiety).

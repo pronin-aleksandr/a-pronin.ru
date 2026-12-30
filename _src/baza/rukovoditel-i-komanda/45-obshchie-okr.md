@@ -93,5 +93,6 @@ OKR — способ ставить цели на квартал. Цель (obje
 - Проверка KPI: три вопроса, чтобы отделы не мешали друг другу
 - План адаптации 30–60–90 дней: что делает руководитель
 - Тактическая сессия: четыре блока
+- Сбалансированная система показателей: стратегия на одной странице
 
 Источник: [«Google’s OKR Playbook»](https://www.whatmatters.com/resources/google-okr-playbook), What Matters. О целях по отделам: [«OKRs and the Curse of Silos»](https://www.whatmatters.com/faqs/dear-andy-okrs-and-the-curse-of-silos).
