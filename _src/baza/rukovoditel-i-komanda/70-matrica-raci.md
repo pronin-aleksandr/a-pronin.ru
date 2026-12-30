@@ -65,5 +65,6 @@
 - Роли в решении DACI: кто решает, а кто советует
 - Карта полномочий
 - SMART-цели
+- Диаграмма Ганта: план проекта, который видно целиком
 
 Источник: R. Morgan [«How to Do RACI Charting and Analysis»](https://pmo-its.media.uconn.edu/wp-content/uploads/sites/3721/2017/05/how-to-do-raci-charting-and-analysis.pdf).

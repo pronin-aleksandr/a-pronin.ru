@@ -41,5 +41,6 @@
 - Модель 4К: поддержка распределённых команд
 - Стадии развития группы Такмана
 - Системный командный коучинг: пять дисциплин Хокинса
+- Команда или рабочая группа: тест Катценбаха и Смита
 
 Источник: M. Haas, M. Mortensen [«The Secrets of Great Teamwork»](https://store.hbr.org/product/the-secrets-of-great-teamwork/R1606E), Harvard Business Review, 2016.

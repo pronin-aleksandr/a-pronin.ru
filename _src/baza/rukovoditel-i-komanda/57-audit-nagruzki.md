@@ -82,5 +82,6 @@
 - Ревизия календаря: как убрать лишние совещания
 - Карта влияния: кто на самом деле решает
 - Обратная связь о будущем (фидфорвард)
+- Норма управляемости: сколько подчинённых выдержит руководитель
 
 Источник: R. Cross, R. Rebele, A. Grant [«Collaborative Overload»](https://hbr.org/2016/01/collaborative-overload), Harvard Business Review, 2016. Идея аудита: С. Нери [«Готовность к будущему»](https://www.mann-ivanov-ferber.ru/catalog/product/future-readiness-how-to-thrive-in-the-future-of-work/), МИФ, 2026, с. 261–268.

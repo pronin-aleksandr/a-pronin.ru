@@ -55,5 +55,6 @@ BATNA готовят до встречи. Если любой вариант н�
 - Стратегии поведения в конфликте Томаса и Килманна
 - Активное слушание
 - Обещания между отделами
+- Жёсткие переговоры: десять приёмов давления и ответы на них
 
 Источник: [«Elements of Principled Negotiation»](https://hms.harvard.edu/sites/default/files/assets/Sites/Ombuds/files/HMS.HSDM_.HSPH_.Ombuds%20Office.Elements%20of%20Principled%20Negotiations.pdf), Гарвардская медицинская школа, по книге Фишера и Юри «Getting to Yes». Ещё: [Program on Negotiation](https://www.pon.harvard.edu/daily/negotiation-skills-daily/six-guidelines-for-getting-to-yes/).

@@ -72,5 +72,6 @@
 - Как подготовить защиту проекта перед руководством
 - Принцип пирамиды Минто: сначала вывод, потом доводы
 - Принципы мультимедийного обучения Майера
+- Как выбрать диаграмму: пять сравнений Желязны
 
 Источник: M. Alley et al. [«Testing the Effect of Sentence Headlines in Teaching Slides»](https://pure.psu.edu/en/publications/testing-the-effect-of-sentence-headlines-in-teaching-slides-2/), 2006; J. Garner, M. Alley [«How the Design of Presentation Slides Affects Audience Comprehension»](https://www.ijee.ie/articles/Vol29-6/23_ijee2791ns.pdf), International Journal of Engineering Education, 2013. Обзор подхода: [Scientific Presentations, Penn State](https://writing.engr.psu.edu/research.html).

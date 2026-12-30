@@ -76,5 +76,6 @@
 - Тренинг или комплексная программа: как выбрать
 - Совместная программа с вузом
 - Карта поддержки после тренинга
+- Метод анализа иерархий: выбрать, когда критериев много
 
 Источник: P. Cataldo, K. Bean [«Selecting the Best Executive Education Partner: The Voice of the Customer»](https://uniconexed.org/wp-content/uploads/2022/09/UNICON-Selecting-the-Best-Executive-Education-Partner-The-Voice-of-the-Customer-02-01-2022.pdf), UNICON, 2022. О порядке выбора: B. Prabhakar [«How to Select a Training Vendor»](https://trainingindustry.com/articles/learning-services-and-outsourcing/how-to-select-a-training-vendor-a-step-by-step-guide/), Training Industry, 2026.

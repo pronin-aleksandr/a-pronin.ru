@@ -59,5 +59,6 @@ GTD наводит порядок в том, что уже попало в сп�
 - Матрица Эйзенхауэра
 - Намерения реализации «если — то»
 - Ревизия календаря
+- Метод помидора: 25 минут работы и перерыв
 
 Источник: [Getting Things Done: пять шагов](https://gettingthingsdone.com/five-steps/), сайт автора. Разбор: F. Heylighen, C. Vidal [«Getting Things Done: The Science behind Stress-Free Productivity»](https://web-archive.southampton.ac.uk/cogprints.org/6289/1/Heylighen-Vidal-GTD-Science.pdf). Исследование о планах: E. Masicampo, R. Baumeister [«Consider It Done!»](https://pubmed.ncbi.nlm.nih.gov/21688924/), 2011.

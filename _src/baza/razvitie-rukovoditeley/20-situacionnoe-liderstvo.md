@@ -41,5 +41,6 @@
 - Карта полномочий
 - Модель GROW
 - Конвейер лидерства
+- Стили руководства Блейка и Моутон: люди и результат
 
 Источник: P. Hersey, K. Blanchard [«Life Cycle Theory of Leadership»](https://assets.td.org/m/59759d86d1ed4390/original/LIFE-CYCLE-THEORY-OF-LEADERSHIP.pdf), Training and Development Journal, 1969.
