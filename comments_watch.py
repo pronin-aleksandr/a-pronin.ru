@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Новые комментарии на YouTube, Rutube и в Инстаграме -> сообщение в Телеграм-бот.
+"""Новые комментарии и реакции -> сообщение в Телеграм-бот.
+
+YouTube, Rutube, vc.ru, TenChat, Инстаграм.
 
 Работает отдельно от monitor.py: только sendMessage, без getUpdates,
 свой файл состояния. Поэтому зависшее решение в monitor.py её не задерживает.
@@ -12,6 +14,7 @@ import fcntl
 import html
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -27,6 +30,11 @@ RT_CHANNEL = os.environ.get('RUTUBE_CHANNEL_ID', '25186757')
 IG_TOKEN_FILE = os.environ.get('IG_TOKEN_FILE', os.path.join(BASE, 'instagram-token'))
 IG = 'https://graph.instagram.com'
 IG_REFRESH_DAYS = 7  # ключ живёт 60 дней
+VC_PROFILE = os.environ.get('VC_PROFILE_ID', '6234395')
+TENCHAT_USER = os.environ.get('TENCHAT_USERNAME', '')
+PAGE_PAUSE = 3             # секунд между страницами одного сайта
+MAX_OLD_PAGES = 10         # статей, ушедших с первой страницы профиля
+REACTIONS_EVERY_HOURS = 3  # о реакциях к одной статье не чаще
 HEADERS = {'User-Agent': 'comments-notifier/1.0'}
 
 
@@ -46,6 +54,14 @@ def get(url, bearer=None, **params):
         # Без адреса запроса: в нём ключ.
         raise RuntimeError(f'HTTP {r.status_code}')
     return r.json()
+
+
+def get_page(url):
+    r = requests.get(url, headers=HEADERS, timeout=20)
+    if r.status_code != 200:
+        raise RuntimeError(f'HTTP {r.status_code}')
+    r.encoding = 'utf-8'
+    return r.text
 
 
 def b64u(b):
@@ -196,19 +212,117 @@ def save(state):
     os.replace(tmp, STATE)
 
 
-def check(name, fetch, state, every_min=10, warn_hours=3):
-    st = state.setdefault(name, {'seen': None})
+# ── Статьи: vc.ru и TenChat ─────────────────────────────────
+# Обычные страницы сайтов. API vc.ru закрыт для программ в robots.txt.
+# Статья: {'id', 'url', 'title', 'comments', 'reactions'}
+
+def vc_post(d):
+    return {'id': str(d['id']), 'url': d['url'], 'title': d.get('title') or 'без названия',
+            'comments': d['counters']['comments'],
+            # counters.reactions на vc.ru всегда 0, считаем по видам реакций
+            'reactions': sum(c['count'] for c in (d.get('reactions') or {}).get('counters', []))}
+
+
+def vc_state(url):
+    page = get_page(url)
+    start = page.find('window.__INITIAL_STATE__')
+    if start < 0:
+        raise RuntimeError('страница изменилась')
+    return json.JSONDecoder().raw_decode(page, page.index('{', start))[0]
+
+
+def vc_posts():
+    feed = vc_state(f'https://vc.ru/id{VC_PROFILE}').get('feed@subsite')
+    if feed is None:
+        raise RuntimeError('страница изменилась')
+    return [vc_post(i['data']) for i in feed.get('items') or []
+            if i.get('type') == 'entry'
+            and str(i['data'].get('author', {}).get('id')) == VC_PROFILE]
+
+
+def vc_one(post):
+    return vc_post(vc_state(post['url'])[f"entry@{post['id']}"])
+
+
+def tenchat_data(url):
+    """Массив __NUXT_DATA__: числа внутри объектов — номера элементов в нём же."""
+    m = re.search(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', get_page(url), re.S)
+    if not m:
+        raise RuntimeError('страница изменилась')
+    return json.loads(m.group(1))
+
+
+def field(data, obj, key):
+    i = obj.get(key)
+    return data[i] if isinstance(i, int) and 0 <= i < len(data) else None
+
+
+def tenchat_parse(data):
+    posts = []
+    for x in data:
+        if not (isinstance(x, dict) and 'userCommentCount' in x and 'titleTransliteration' in x):
+            continue
+        user = field(data, x, 'user') or {}
+        if field(data, user, 'username') != TENCHAT_USER:
+            continue
+        posts.append({'id': str(field(data, x, 'id')),
+                      'url': f"https://tenchat.ru/media/{field(data, x, 'titleTransliteration')}",
+                      'title': field(data, x, 'title') or 'без названия',
+                      'comments': field(data, x, 'userCommentCount') or 0,
+                      'reactions': field(data, x, 'reactionCount') or 0})
+    return posts
+
+
+def tenchat_posts():
+    return tenchat_parse(tenchat_data(f'https://tenchat.ru/{TENCHAT_USER}'))
+
+
+def tenchat_one(post):
+    for p in tenchat_parse(tenchat_data(post['url'])):
+        if p['id'] == post['id']:
+            return p
+    raise RuntimeError('страница изменилась')
+
+
+def tenchat_comments(post):
+    """Комментарии, видимые на странице статьи. Длинные ветки сайт обрезает."""
+    data = tenchat_data(post['url'])
+    out = []
+    for x in data:
+        if not (isinstance(x, dict) and {'postId', 'rootId', 'text', 'status'} <= set(x)):
+            continue
+        if str(field(data, x, 'postId')) != post['id'] \
+                or field(data, x, 'status') not in ('PUBLISHED', 'UPDATED'):
+            continue
+        user = field(data, x, 'user') or {}
+        out.append({'id': str(field(data, x, 'id')),
+                    'own': field(data, user, 'username') == TENCHAT_USER,
+                    'author': field(data, user, 'displayName') or '',
+                    'text': field(data, x, 'text') or '', 'url': post['url']})
+    return out
+
+
+def with_old_posts(fetch_posts, fetch_one, known):
+    """Статьи из профиля плюс те, что уже ушли с его первой страницы."""
+    posts = fetch_posts()
+    ids = {p['id'] for p in posts}
+    for p in [p for p in known.values() if p['id'] not in ids][-MAX_OLD_PAGES:]:
+        time.sleep(PAGE_PAUSE)
+        try:
+            posts.append(fetch_one(p))
+        except (RuntimeError, KeyError, ValueError, requests.RequestException):
+            continue  # удалена или временный отказ, прежние числа остаются
+    return posts
+
+
+def attempt(name, st, fetch, every_min, warn_hours):
+    """Запускает fetch не чаще every_min. Возвращает None, если рано или сбой."""
     now = time.time()
     if now - st.get('last', 0) < every_min * 60 - 60:
-        return
+        return None
     st['last'] = now
     try:
-        try:
-            items = fetch()
-        except Partial as e:
-            if st['seen'] is None:
-                raise RuntimeError(str(e))  # для первого запоминания нужны все
-            items = e.items
+        items = fetch()
     except Exception as e:
         # Текст сетевых ошибок содержит адрес с ключом, поэтому пишем только тип.
         reason = str(e) if type(e) is RuntimeError else type(e).__name__
@@ -217,10 +331,27 @@ def check(name, fetch, state, every_min=10, warn_hours=3):
         if now - since >= warn_hours * 3600 and not st.get('warned'):
             st['warned'] = send(f'⚠️ {name}: комментарии не проверяются уже '
                                 f'{warn_hours} ч ({html.escape(reason)}).')
-        return
+        return None
     st.pop('fail_since', None)
     if st.pop('warned', None):
         send(f'✅ {name}: комментарии снова проверяются.')
+    return items
+
+
+def check(name, fetch, state, every_min=10, warn_hours=3):
+    st = state.setdefault(name, {'seen': None})
+
+    def full():
+        try:
+            return fetch()
+        except Partial as e:
+            if st['seen'] is None:  # для первого запоминания нужны все
+                raise RuntimeError(str(e))
+            return e.items
+
+    items = attempt(name, st, full, every_min, warn_hours)
+    if items is None:
+        return
     if st['seen'] is None:  # первый запуск: старые комментарии не присылаем
         st['seen'] = [c['id'] for c in items]
         print(f'{name}: запомнил {len(items)} старых')
@@ -234,6 +365,76 @@ def check(name, fetch, state, every_min=10, warn_hours=3):
             break
         known.add(c['id'])
         st['seen'] = (st['seen'] + [c['id']])[-5000:]
+        save(state)
+
+
+def send_comments(name, st, p, rec, comments, state):
+    """Присылает новые комментарии статьи и двигает rec['comments'] по мере
+    отправки. Что не ушло, повторится в следующий раз."""
+    grown = p['comments'] - rec['comments']
+    link = f"«{html.escape(p['title'])}»\n{p['url']}"
+    if comments is None:  # vc.ru текстов без входа не показывает
+        if send(f"💬 <b>{name}</b>: новых комментариев: {grown}, всего {p['comments']} "
+                f"(ваши ответы тоже считаются)\n{link}#comments"):
+            rec['comments'] = p['comments']
+        return
+    try:
+        found = comments(p)
+    except Exception as e:
+        print(f'{name}: комментарии не прочитаны ({type(e).__name__}), повторю')
+        return
+    seen = st.setdefault('seen', [])
+    fresh = sorted((c for c in found if c['id'] not in seen), key=lambda c: int(c['id']))
+    # Больше, чем прирост, — это старые, которых бот ещё не видел: не присылаем
+    old, fresh = fresh[:-grown], fresh[-grown:]
+    seen.extend(c['id'] for c in old)
+    for c in fresh:
+        if not c['own'] and not send(message(name, c)):
+            return
+        seen.append(c['id'])
+        del seen[:-5000]
+        rec['comments'] += 1
+        save(state)
+    hidden = p['comments'] - rec['comments']
+    if hidden <= 0 or send(
+            f"💬 <b>{name}</b>: ещё новых комментариев: {hidden}. Они в свёрнутой ветке, "
+            f"текст виден только на сайте (ваши ответы тоже считаются)\n{link}"):
+        rec['comments'] = p['comments']
+
+
+def check_articles(name, fetch_posts, fetch_one, comments, state, every_min=30, warn_hours=24):
+    st = state.setdefault(name, {'posts': None})
+    known = st['posts'] or {}
+
+    def fetch():
+        posts = with_old_posts(fetch_posts, fetch_one, known)
+        if st['posts'] is None and comments:
+            st['seen'] = [c['id'] for p in posts if p['comments'] for c in comments(p)]
+        return posts
+
+    posts = attempt(name, st, fetch, every_min, warn_hours)
+    if posts is None:
+        return
+    if st['posts'] is None:  # первый запуск: прежние комментарии не присылаем
+        st['posts'] = {p['id']: p for p in posts}
+        print(f'{name}: запомнил статей: {len(posts)}')
+        return
+    for p in posts:
+        # Новая статья начинается с нуля, поэтому её первые комментарии придут
+        rec = st['posts'].setdefault(p['id'], {'comments': 0, 'reactions': 0})
+        rec.update(id=p['id'], url=p['url'], title=p['title'])
+        if p['comments'] > rec['comments']:
+            send_comments(name, st, p, rec, comments, state)
+        else:
+            rec['comments'] = p['comments']  # часть удалили
+        more = p['reactions'] - rec['reactions']
+        if more < 0:
+            rec['reactions'] = p['reactions']
+        elif more and time.time() - rec.get('reacted', 0) >= REACTIONS_EVERY_HOURS * 3600:
+            if send(f"👍 <b>{name}</b>: новых реакций: {more}, всего {p['reactions']}\n"
+                    f"«{html.escape(p['title'])}»\n{p['url']}"):
+                rec['reactions'] = p['reactions']
+                rec['reacted'] = time.time()
         save(state)
 
 
@@ -251,6 +452,9 @@ def main():
     if os.path.exists(GOOGLE_SA_FILE):
         check('YouTube', youtube, state)
     check('Rutube', rutube, state, every_min=30, warn_hours=24)
+    check_articles('vc.ru', vc_posts, vc_one, None, state)
+    if TENCHAT_USER:
+        check_articles('TenChat', tenchat_posts, tenchat_one, tenchat_comments, state)
     if os.path.exists(IG_TOKEN_FILE):
         check('Инстаграм', instagram, state)
     save(state)
