@@ -53,7 +53,7 @@ $pages = [ordered]@{
     keys  = 'Александр Пронин, корпоративное обучение, развитие персонала, T&D, L&D, консалтинг, BITOBE, гонки дронов, FPV, ФГД СПб, Санкт-Петербург'
   }
   'consulting' = @{
-    path = '/consulting/'; out = 'consulting/index.html'; img = $imgC; type = 'ProfilePage'; crumbs = @(@('Консалтинг', '/consulting/'))
+    path = '/consulting/'; out = 'consulting/index.html'; img = $imgC; type = 'ProfilePage'; crumbs = @(, @('Консалтинг', '/consulting/'))
     title = 'Консалтинг в корпоративном обучении, T&D и L&D — Александр Пронин'
     desc  = 'Консалтинг в корпоративном обучении: стратегия T&D и L&D, программы для руководителей, кадровый резерв, работа с HiPo, стратегические сессии.'
     keys  = 'консалтинг в обучении, корпоративное обучение, T&D консалтинг, L&D консалтинг, развитие персонала, обучение руководителей, управленческий резерв, HiPo, фасилитация, BITOBE, Александр Пронин'
@@ -71,7 +71,7 @@ $pages = [ordered]@{
     keys  = 'мероприятия корпоративное обучение, HR форум, стратегическая сессия, лекторий BITOBE, Александр Пронин'
   }
   'drone' = @{
-    path = '/drone/'; out = 'drone/index.html'; img = $imgD; type = 'ProfilePage'; crumbs = @(@('Гонки дронов', '/drone/'))
+    path = '/drone/'; out = 'drone/index.html'; img = $imgD; type = 'ProfilePage'; crumbs = @(, @('Гонки дронов', '/drone/'))
     title = 'Гонки дронов FPV в Санкт-Петербурге — Александр Пронин (Starwij)'
     desc  = 'Александр Пронин (Starwij) — спортивный директор и соучредитель Федерации гонок дронов Санкт-Петербурга, судья соревнований, FPV-пилот, капитан команды.'
     keys  = 'гонки дронов, FPV, гонки дронов Санкт-Петербург, ФГД СПб, Федерация гонок дронов Санкт-Петербурга, FPV пилот, Starwij, Александр Пронин'
@@ -106,7 +106,7 @@ $personBodyMain = @'
         { "@type": "SportsOrganization", "name": "Федерация гонок дронов Санкт-Петербурга", "url": "https://fgd.spb.ru" }
       ],
       "address": { "@type": "PostalAddress", "addressLocality": "Санкт-Петербург", "addressCountry": "RU" },
-      "sameAs": ["https://companies.rbc.ru/experts/25902/aleksandr-pronin/", "https://bitobe.ru/team/4573/", "https://vk.com/sansei4", "https://t.me/Pronin_A_S"]
+      "sameAs": ["https://companies.rbc.ru/experts/25902/aleksandr-pronin/", "https://bitobe.ru/komanda/pronin-aleksandr/", "https://vk.com/sansei4", "https://t.me/Pronin_A_S", "https://www.youtube.com/channel/UCJf9T-sZh_rYmAJoL2oz5uw", "https://rutube.ru/channel/25186757"]
 '@.Trim().Replace("`r`n", "`n")
 $personBodyKb = @'
 "description": "Консультант по развитию руководителей и корпоративному обучению: программы развития руководителей, стратегические сессии, система обучения и оценка его эффективности, модерация деловых мероприятий. Работает с компаниями по всей России, очно и онлайн. Спортивный директор и соучредитель Федерации гонок дронов Санкт-Петербурга, FPV-пилот (Starwij).",
@@ -958,7 +958,7 @@ $L += @("## Гонки дронов",
   "- [Новости]($site/drone/news/): $($pages['news-drone'].desc)",
   "- [Соревнования]($site/drone/events/): $($pages['events-drone'].desc)", "",
   "## Профили",
-  "- [Страница эксперта в BITOBE](https://bitobe.ru/team/4573/)",
+  "- [Страница эксперта в BITOBE](https://bitobe.ru/komanda/pronin-aleksandr/)",
   "- [Эксперт РБК Компании](https://companies.rbc.ru/experts/25902/aleksandr-pronin/)",
   "- [Telegram](https://t.me/Pronin_A_S)",
   "- [ВКонтакте](https://vk.com/sansei4)",
