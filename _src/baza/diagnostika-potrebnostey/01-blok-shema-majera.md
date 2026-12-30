@@ -46,5 +46,6 @@
 - Модель инженерии поведения Гилберта
 - Диагностика запроса: что ответить на «нам нужен тренинг»
 - Карта действий Кэти Мур
+- Пять почему и диаграмма Исикавы
 
 Источник: [Performance Analysis Flowchart](https://app.nova.edu/toolbox/instructionalproducts/8001/EDD8001/SUM12/perf_problems_flowchart.pdf) по книге R. Mager, P. Pipe «Analyzing Performance Problems».

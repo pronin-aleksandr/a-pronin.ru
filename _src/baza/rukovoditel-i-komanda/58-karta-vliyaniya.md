@@ -71,5 +71,6 @@
 - Карта знакомств новичка: к кому с чем идти
 - Кроссфункциональное взаимодействие: как договориться отделам с разными KPI
 - Аудит нагрузки команды: кто перегружен и что менять
+- Карта заинтересованных сторон
 
 Источник: D. Krackhardt, J. Hanson [«Informal Networks: The Company Behind the Chart»](https://hbr.org/1993/07/informal-networks-the-company-behind-the-chart), Harvard Business Review, 1993. Приём с цветами: С. Нери [«Готовность к будущему»](https://www.mann-ivanov-ferber.ru/catalog/product/future-readiness-how-to-thrive-in-the-future-of-work/), МИФ, 2026, с. 236–237.

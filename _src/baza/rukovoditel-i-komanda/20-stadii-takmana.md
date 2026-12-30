@@ -37,5 +37,6 @@
 - Условия эффективности команды
 - Пять пороков команды Ленсиони
 - Ситуационное лидерство Херси и Бланшара
+- Модель Дрекслера — Сиббета
 
 Источник: [«Bruce W. Tuckman — forming, storming, norming and performing in groups»](https://infed.org/dir/bruce-w-tuckman-forming-storming-norming-and-performing-in-groups/), infed.org.
