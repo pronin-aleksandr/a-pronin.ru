@@ -39,5 +39,6 @@
 - Обратная связь SBI
 - Пять дисциплин Сенге
 - Спор по делу: как команде спорить и не поссориться
+- Пирамида Дилтса: шесть уровней и как спрашивать по ним
 
 Источник: University College Dublin [«The Ladder of Inference»](https://www.ucd.ie/t4cms/The%20Ladder%20of%20Inference.pdf).
