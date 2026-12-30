@@ -60,6 +60,6 @@
 - ADKAR: модель индивидуальных изменений
 - Восемь шагов изменений Коттера
 - Карта заинтересованных сторон
-- Спиральная динамика: цвета, смысл и осторожное применение
+- Спиральная динамика: цвета и разговор о культуре компании
 
 Источник: NHS England [«Force Field Analysis»](https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2018/06/Force-Field-Analysis-Instructions.pdf).
