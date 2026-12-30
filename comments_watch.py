@@ -286,6 +286,7 @@ def tenchat_one(post):
 
 def tenchat_comments(post):
     """Комментарии, видимые на странице статьи. Длинные ветки сайт обрезает."""
+    time.sleep(PAGE_PAUSE)
     data = tenchat_data(post['url'])
     out = []
     for x in data:
