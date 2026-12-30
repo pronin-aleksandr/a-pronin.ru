@@ -38,5 +38,6 @@
 - Сеть развивающих отношений
 - Лид-ревью: обратная связь от команды руководителю
 - ИИ для руководителей: чему учить и как построить обучение
+- Теория поколений: что в ней проверено и что делать руководителю
 
 Источник: Harvard Business School Working Knowledge [«Is It Time for More Reverse Mentoring?»](https://hbswk.hbs.edu/item/is-it-time-for-more-reverse-mentoring).

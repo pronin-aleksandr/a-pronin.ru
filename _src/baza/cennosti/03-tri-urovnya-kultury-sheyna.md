@@ -35,5 +35,6 @@
 - Модель конкурирующих ценностей и опросник OCAI
 - Семь ошибок при внедрении корпоративных ценностей
 - Тест ситуационных суждений для оценки ценностей
+- Спиральная динамика: цвета, смысл и осторожное применение
 
 Источник: E. Schein [«Coming to a New Awareness of Organizational Culture»](https://sloanreview.mit.edu/article/coming-to-a-new-awareness-of-organizational-culture/amp), MIT Sloan Management Review, 1984.
