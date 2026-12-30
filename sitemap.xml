@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/rukovoditel-i-komanda/chetyre-shaga-instruktazha/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -614,7 +614,7 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/razvitie-rukovoditeley/obratnoe-nastavnichestvo/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -661,8 +661,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/razvitie-rukovoditeley/zapusk-nastavnichestva/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/razvitie-rukovoditeley/proverka-nastavnichestva/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/razvitie-rukovoditeley/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -752,7 +764,7 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/diagnostika-zaprosa/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -854,6 +866,48 @@
   </url>
   <url>
     <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/sem-usloviy-korporativnogo-universiteta/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/vybor-provaydera-obucheniya/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/byudzhet-na-obuchenie/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/vnutrennie-trenery/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/sovet-po-obucheniyu/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/samoocenka-komandy-obucheniya/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/obuchenie-klientov/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategiya-obucheniya/programma-s-vuzom/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1021,8 +1075,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/strategicheskie-sessii/pravilo-chatem-haus/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/strategicheskie-sessii/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1297,8 +1357,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/dizayn-obucheniya/nablyudenie-za-zanyatiem/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/dizayn-obucheniya/raznyy-uroven-v-gruppe/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://a-pronin.ru/consulting/baza/dizayn-obucheniya/pochemu-brosayut-kursy/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/dizayn-obucheniya/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1429,8 +1507,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://a-pronin.ru/consulting/baza/perenos-obucheniya/mnogourovnevaya-proverka/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://a-pronin.ru/consulting/baza/perenos-obucheniya/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
