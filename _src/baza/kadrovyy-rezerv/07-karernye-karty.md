@@ -54,5 +54,6 @@
 - Внутренний маркетплейс талантов
 - Управленческий кадровый резерв
 - План адаптации 30–60–90 дней
+- Индивидуальный план развития
 
 Источники: [Виды карьерных карт](https://bitobe.ru/enciklopediya/vidy-karernykh-kart/) и [Формирование системы карьерного развития. Карьерная карта](https://bitobe.ru/ekspertiza/formirovanie-sistemy-karernogo-razvitiya/).

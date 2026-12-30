@@ -84,5 +84,6 @@ RACI чаще берут для задач проекта: кто исполня
 - Повестка из вопросов: шаблон и примеры
 - Протокол совещания в три колонки: шаблон
 - Эффективные совещания: восемь инструментов и как не вернуться к старому
+- Матрица RACI
 
 Источник: Atlassian Team Playbook [«DACI Decision-Making Framework»](https://www.atlassian.com/team-playbook/plays/daci).

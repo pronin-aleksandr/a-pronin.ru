@@ -143,7 +143,7 @@ foreach ($s in 'model-kirkpatrika', 'model-fillipsa-roi', 'kak-vybrat-model', 'k
 foreach ($s in 'ocenka-metakompetenciy', 'zony-zadach-dlya-ii', 'ot-pilota-k-praktike', 'obuchenie-rukovoditeley-rabote-s-ii', 'arhitektor-raboty', 'nerovnaya-granica-ii') { $kbModified[$s] = '2026-12-25' }
 $kbPublishedRu = '12 декабря 2026'
 # статьи, выложенные позже: последняя часть адреса → дата публикации и она же словами
-$kbPublishedAt = @{ 'vybor-provaydera-obucheniya' = @('2026-12-30', '30 декабря 2026'); 'byudzhet-na-obuchenie' = @('2026-12-30', '30 декабря 2026'); 'vnutrennie-trenery' = @('2026-12-30', '30 декабря 2026'); 'nablyudenie-za-zanyatiem' = @('2026-12-30', '30 декабря 2026'); 'zapusk-nastavnichestva' = @('2026-12-30', '30 декабря 2026'); 'proverka-nastavnichestva' = @('2026-12-30', '30 декабря 2026'); 'sovet-po-obucheniyu' = @('2026-12-30', '30 декабря 2026'); 'samoocenka-komandy-obucheniya' = @('2026-12-30', '30 декабря 2026'); 'obuchenie-klientov' = @('2026-12-30', '30 декабря 2026'); 'programma-s-vuzom' = @('2026-12-30', '30 декабря 2026'); 'raznyy-uroven-v-gruppe' = @('2026-12-30', '30 декабря 2026'); 'pochemu-brosayut-kursy' = @('2026-12-30', '30 декабря 2026'); 'mnogourovnevaya-proverka' = @('2026-12-30', '30 декабря 2026'); 'pravilo-chatem-haus' = @('2026-12-30', '30 декабря 2026'); 'chetyre-roli-korporativnogo-universiteta' = @('2026-12-30', '30 декабря 2026'); 'desyat-modeley-korporativnogo-universiteta' = @('2026-12-30', '30 декабря 2026'); 'shest-blokov-korporativnogo-universiteta' = @('2026-12-30', '30 декабря 2026'); 'sem-usloviy-korporativnogo-universiteta' = @('2026-12-30', '30 декабря 2026'); 'zashchita-proekta-pered-rukovodstvom' = @('2026-12-29', '29 декабря 2026'); 'princip-piramidy-minto' = @('2026-12-29', '29 декабря 2026'); 'zagolovok-slayda' = @('2026-12-29', '29 декабря 2026'); 'voprosy-heylmeyera' = @('2026-12-29', '29 декабря 2026'); 'model-argumenta-tulmina' = @('2026-12-29', '29 декабря 2026'); 'trudnye-voprosy-na-zashchite' = @('2026-12-29', '29 декабря 2026'); 'volnenie-pered-vystupleniem' = @('2026-12-29', '29 декабря 2026'); 'razbor-povestki-rukovodstva' = @('2026-12-29', '29 декабря 2026'); 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026'); 'matrica-eyzenhauera' = @('2026-12-26', '26 декабря 2026'); 'hard-i-soft-skills' = @('2026-12-27', '27 декабря 2026'); 'karta-podderzhki' = @('2026-12-27', '27 декабря 2026'); 'otkrytye-i-zakrytye-navyki' = @('2026-12-27', '27 декабря 2026'); 'razbor-po-itogam-aar' = @('2026-12-27', '27 декабря 2026'); 'effektivnye-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'povestka-iz-voprosov' = @('2026-12-27', '27 декабря 2026'); 'protokol-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'reviziya-kalendarya' = @('2026-12-27', '27 декабря 2026'); 'molchalivoe-chtenie' = @('2026-12-27', '27 декабря 2026'); 'breynrayting-635' = @('2026-12-27', '27 декабря 2026'); 'daci' = @('2026-12-27', '27 декабря 2026'); 'vstrecha-odin-na-odin' = @('2026-12-27', '27 декабря 2026'); 'korotkaya-planerka' = @('2026-12-27', '27 декабря 2026'); 'krossfunkcionalnoe-vzaimodeystvie' = @('2026-12-27', '27 декабря 2026'); 'kartochka-obshchego-rezultata' = @('2026-12-28', '28 декабря 2026'); 'proverka-kpi-otdelov' = @('2026-12-28', '28 декабря 2026'); 'obeshchaniya-mezhdu-otdelami' = @('2026-12-28', '28 декабря 2026'); 'kto-chto-znaet' = @('2026-12-28', '28 декабря 2026'); 'koordinaciya-otnosheniy' = @('2026-12-28', '28 декабря 2026'); 'obshchie-okr' = @('2026-12-28', '28 декабря 2026'); 'adaptaciya-novyh-sotrudnikov' = @('2026-12-28', '28 декабря 2026'); 'chetyre-c-adaptacii' = @('2026-12-28', '28 декабря 2026'); 'chek-list-pered-vyhodom-novichka' = @('2026-12-28', '28 декабря 2026'); 'baddi-dlya-novichka' = @('2026-12-28', '28 декабря 2026'); 'pervyy-den-novichka' = @('2026-12-28', '28 декабря 2026'); 'pyat-razgovorov-s-nachalnikom' = @('2026-12-28', '28 декабря 2026'); 'karta-znakomstv-novichka' = @('2026-12-28', '28 декабря 2026'); 'chetyre-shaga-instruktazha' = @('2026-12-28', '28 декабря 2026'); 'vstrecha-s-novym-rukovoditelem' = @('2026-12-28', '28 декабря 2026'); 'chestnyy-rasskaz-o-rabote' = @('2026-12-28', '28 декабря 2026'); 'razgovor-pochemu-vy-ostaetes' = @('2026-12-28', '28 декабря 2026'); 'audit-nagruzki-komandy' = @('2026-12-28', '28 декабря 2026'); 'karta-vliyaniya' = @('2026-12-28', '28 декабря 2026'); 'fidforvard' = @('2026-12-28', '28 декабря 2026'); 'potencial-sotrudnika' = @('2026-12-28', '28 декабря 2026'); 'neyroplastichnost' = @('2026-12-28', '28 декабря 2026'); 'slabye-signaly' = @('2026-12-28', '28 декабря 2026'); 'forsayt-v-chetyre-voprosa' = @('2026-12-28', '28 декабря 2026'); 'diagnostika-gotovnosti-k-budushchemu' = @('2026-12-28', '28 декабря 2026'); 'sistemnoe-myshlenie' = @('2026-12-28', '28 декабря 2026'); 'otuchenie' = @('2026-12-28', '28 декабря 2026'); 'beta-eksperiment' = @('2026-12-28', '28 декабря 2026'); 'vnutrennee-predprinimatelstvo' = @('2026-12-28', '28 декабря 2026'); 'krugi-obucheniya-s-klientami' = @('2026-12-28', '28 декабря 2026'); 'procvetanie-na-rabote' = @('2026-12-28', '28 декабря 2026'); 'osoznannyy-dosug' = @('2026-12-28', '28 декабря 2026') }
+$kbPublishedAt = @{ 'derevo-resheniy' = @('2026-12-30', '30 декабря 2026'); 'metod-delfi' = @('2026-12-30', '30 декабря 2026'); 'pyat-pochemu' = @('2026-12-30', '30 декабря 2026'); 'cikl-pdca' = @('2026-12-30', '30 декабря 2026'); 'shest-shlyap-myshleniya' = @('2026-12-30', '30 декабря 2026'); 'scamper' = @('2026-12-30', '30 декабря 2026'); 'swot-analiz' = @('2026-12-30', '30 декабря 2026'); 'principialnye-peregovory' = @('2026-12-30', '30 декабря 2026'); 'strategii-v-konflikte' = @('2026-12-30', '30 декабря 2026'); 'aktivnoe-slushanie' = @('2026-12-30', '30 декабря 2026'); 'rukovoditel-posrednik' = @('2026-12-30', '30 декабря 2026'); 'assertivnost-desc' = @('2026-12-30', '30 декабря 2026'); 'treugolnik-karpmana' = @('2026-12-30', '30 декабря 2026'); 'gtd' = @('2026-12-30', '30 декабря 2026'); 'smart-celi' = @('2026-12-30', '30 декабря 2026'); 'individualnyy-plan-razvitiya' = @('2026-12-30', '30 декабря 2026'); 'okno-dzhohari' = @('2026-12-30', '30 декабря 2026'); 'dnevnik-nablyudeniy' = @('2026-12-30', '30 декабря 2026'); 'kak-prinimat-obratnuyu-svyaz' = @('2026-12-30', '30 декабря 2026'); 'matrica-raci' = @('2026-12-30', '30 декабря 2026'); 'model-drekslera-sibbeta' = @('2026-12-30', '30 декабря 2026'); 'strukturirovannoe-intervyu-star' = @('2026-12-30', '30 декабря 2026'); 'scenarnoe-planirovanie' = @('2026-12-30', '30 декабря 2026'); 'karta-zainteresovannyh-storon' = @('2026-12-30', '30 декабря 2026'); 'analiz-silovogo-polya' = @('2026-12-30', '30 декабря 2026'); 'vybor-provaydera-obucheniya' = @('2026-12-30', '30 декабря 2026'); 'byudzhet-na-obuchenie' = @('2026-12-30', '30 декабря 2026'); 'vnutrennie-trenery' = @('2026-12-30', '30 декабря 2026'); 'nablyudenie-za-zanyatiem' = @('2026-12-30', '30 декабря 2026'); 'zapusk-nastavnichestva' = @('2026-12-30', '30 декабря 2026'); 'proverka-nastavnichestva' = @('2026-12-30', '30 декабря 2026'); 'sovet-po-obucheniyu' = @('2026-12-30', '30 декабря 2026'); 'samoocenka-komandy-obucheniya' = @('2026-12-30', '30 декабря 2026'); 'obuchenie-klientov' = @('2026-12-30', '30 декабря 2026'); 'programma-s-vuzom' = @('2026-12-30', '30 декабря 2026'); 'raznyy-uroven-v-gruppe' = @('2026-12-30', '30 декабря 2026'); 'pochemu-brosayut-kursy' = @('2026-12-30', '30 декабря 2026'); 'mnogourovnevaya-proverka' = @('2026-12-30', '30 декабря 2026'); 'pravilo-chatem-haus' = @('2026-12-30', '30 декабря 2026'); 'chetyre-roli-korporativnogo-universiteta' = @('2026-12-30', '30 декабря 2026'); 'desyat-modeley-korporativnogo-universiteta' = @('2026-12-30', '30 декабря 2026'); 'shest-blokov-korporativnogo-universiteta' = @('2026-12-30', '30 декабря 2026'); 'sem-usloviy-korporativnogo-universiteta' = @('2026-12-30', '30 декабря 2026'); 'zashchita-proekta-pered-rukovodstvom' = @('2026-12-29', '29 декабря 2026'); 'princip-piramidy-minto' = @('2026-12-29', '29 декабря 2026'); 'zagolovok-slayda' = @('2026-12-29', '29 декабря 2026'); 'voprosy-heylmeyera' = @('2026-12-29', '29 декабря 2026'); 'model-argumenta-tulmina' = @('2026-12-29', '29 декабря 2026'); 'trudnye-voprosy-na-zashchite' = @('2026-12-29', '29 декабря 2026'); 'volnenie-pered-vystupleniem' = @('2026-12-29', '29 декабря 2026'); 'razbor-povestki-rukovodstva' = @('2026-12-29', '29 декабря 2026'); 'pauza-pered-ii' = @('2026-12-25', '25 декабря 2026'); 'matrica-eyzenhauera' = @('2026-12-26', '26 декабря 2026'); 'hard-i-soft-skills' = @('2026-12-27', '27 декабря 2026'); 'karta-podderzhki' = @('2026-12-27', '27 декабря 2026'); 'otkrytye-i-zakrytye-navyki' = @('2026-12-27', '27 декабря 2026'); 'razbor-po-itogam-aar' = @('2026-12-27', '27 декабря 2026'); 'effektivnye-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'povestka-iz-voprosov' = @('2026-12-27', '27 декабря 2026'); 'protokol-soveshchaniya' = @('2026-12-27', '27 декабря 2026'); 'reviziya-kalendarya' = @('2026-12-27', '27 декабря 2026'); 'molchalivoe-chtenie' = @('2026-12-27', '27 декабря 2026'); 'breynrayting-635' = @('2026-12-27', '27 декабря 2026'); 'daci' = @('2026-12-27', '27 декабря 2026'); 'vstrecha-odin-na-odin' = @('2026-12-27', '27 декабря 2026'); 'korotkaya-planerka' = @('2026-12-27', '27 декабря 2026'); 'krossfunkcionalnoe-vzaimodeystvie' = @('2026-12-27', '27 декабря 2026'); 'kartochka-obshchego-rezultata' = @('2026-12-28', '28 декабря 2026'); 'proverka-kpi-otdelov' = @('2026-12-28', '28 декабря 2026'); 'obeshchaniya-mezhdu-otdelami' = @('2026-12-28', '28 декабря 2026'); 'kto-chto-znaet' = @('2026-12-28', '28 декабря 2026'); 'koordinaciya-otnosheniy' = @('2026-12-28', '28 декабря 2026'); 'obshchie-okr' = @('2026-12-28', '28 декабря 2026'); 'adaptaciya-novyh-sotrudnikov' = @('2026-12-28', '28 декабря 2026'); 'chetyre-c-adaptacii' = @('2026-12-28', '28 декабря 2026'); 'chek-list-pered-vyhodom-novichka' = @('2026-12-28', '28 декабря 2026'); 'baddi-dlya-novichka' = @('2026-12-28', '28 декабря 2026'); 'pervyy-den-novichka' = @('2026-12-28', '28 декабря 2026'); 'pyat-razgovorov-s-nachalnikom' = @('2026-12-28', '28 декабря 2026'); 'karta-znakomstv-novichka' = @('2026-12-28', '28 декабря 2026'); 'chetyre-shaga-instruktazha' = @('2026-12-28', '28 декабря 2026'); 'vstrecha-s-novym-rukovoditelem' = @('2026-12-28', '28 декабря 2026'); 'chestnyy-rasskaz-o-rabote' = @('2026-12-28', '28 декабря 2026'); 'razgovor-pochemu-vy-ostaetes' = @('2026-12-28', '28 декабря 2026'); 'audit-nagruzki-komandy' = @('2026-12-28', '28 декабря 2026'); 'karta-vliyaniya' = @('2026-12-28', '28 декабря 2026'); 'fidforvard' = @('2026-12-28', '28 декабря 2026'); 'potencial-sotrudnika' = @('2026-12-28', '28 декабря 2026'); 'neyroplastichnost' = @('2026-12-28', '28 декабря 2026'); 'slabye-signaly' = @('2026-12-28', '28 декабря 2026'); 'forsayt-v-chetyre-voprosa' = @('2026-12-28', '28 декабря 2026'); 'diagnostika-gotovnosti-k-budushchemu' = @('2026-12-28', '28 декабря 2026'); 'sistemnoe-myshlenie' = @('2026-12-28', '28 декабря 2026'); 'otuchenie' = @('2026-12-28', '28 декабря 2026'); 'beta-eksperiment' = @('2026-12-28', '28 декабря 2026'); 'vnutrennee-predprinimatelstvo' = @('2026-12-28', '28 декабря 2026'); 'krugi-obucheniya-s-klientami' = @('2026-12-28', '28 декабря 2026'); 'procvetanie-na-rabote' = @('2026-12-28', '28 декабря 2026'); 'osoznannyy-dosug' = @('2026-12-28', '28 декабря 2026') }
 $kbTopics = [ordered]@{
   'ocenka-obucheniya' = @{
     h1 = 'Оценка эффективности обучения'
@@ -165,12 +165,12 @@ $kbTopics = [ordered]@{
     groups = [ordered]@{
       'Адаптация новичка' = @(46, 2, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56)
       'Обратная связь и разговоры' = @(4, 7, 13, 15, 16, 17, 26, 59)
-      'Команда' = @(5, 14, 19, 20, 21, 22, 23, 24)
+      'Команда' = @(5, 14, 19, 20, 21, 22, 23, 24, 69)
       'Совещания и встречи' = @(30, 31, 32, 33, 34, 35, 36, 37, 38)
       'Презентация и защита проекта' = @(61, 62, 63, 64, 65, 66, 67)
-      'Работа между отделами' = @(39, 40, 41, 42, 43, 44, 45)
+      'Работа между отделами' = @(39, 40, 41, 42, 43, 44, 45, 68)
       'Мотивация' = @(6, 8, 25, 27, 28, 60)
-      'Руководитель и HR' = @(1, 3, 9, 10, 11, 12, 18, 29, 57, 58)
+      'Руководитель и HR' = @(1, 3, 9, 10, 11, 12, 18, 29, 57, 58, 70)
     }
     links = [ordered]@{ 'HR-компетенции' = 'hr-kompetencii-rukovoditelya'; 'адаптации' = 'plan-adaptacii-30-60-90'; 'сессия' = 'sessiya-rukovoditeli-hr'; 'Лид-ревью' = 'lid-revyu'; 'соавторства' = 'arhitektura-soavtorstva'; 'мотивации' = 'karta-motivacii'; 'смысла' = 'dialogi-smysla'; 'RQ' = 'zerkalo-realnosti-rq' }
   }
@@ -262,9 +262,58 @@ $kbTopics = [ordered]@{
     keys = 'управление изменениями, организационная диагностика, восемь шагов Коттера, ADKAR, модель Бриджеса, модель 7S, модель Бёрка — Литвина, процессное консультирование, Александр Пронин'
     links = [ordered]@{}
   }
+  'resheniya-i-problemy' = @{
+    h1 = 'Решения и проблемы'
+    lead = 'Как найти причину, придумать варианты и выбрать между ними: дерево решений, метод Дельфи, пять почему, PDCA, шесть шляп, SCAMPER, SWOT.'
+    title = 'Методы принятия решений и решения проблем для руководителя'
+    desc = 'Методы принятия решений и решения проблем по шагам: дерево решений, Дельфи, 5 почему и диаграмма Исикавы, PDCA, шесть шляп, SCAMPER, SWOT.'
+    keys = 'методы принятия решений, решение проблем, дерево решений, метод Дельфи, 5 почему, диаграмма Исикавы, цикл Деминга, шесть шляп мышления, SCAMPER, SWOT-анализ, Александр Пронин'
+    links = [ordered]@{}
+  }
+  'peregovory-i-konflikty' = @{
+    h1 = 'Переговоры и конфликты'
+    lead = 'Как договориться, услышать другого, сказать прямо и помирить двух сотрудников: приёмы с готовыми фразами и заданием на неделю.'
+    title = 'Переговоры и конфликты на работе: приёмы для руководителя'
+    desc = 'Гарвардский метод переговоров, стратегии Томаса и Килманна, активное слушание, медиация, формула DESC, треугольник Карпмана: порядок и фразы.'
+    keys = 'управление конфликтами, переговоры, стратегии поведения в конфликте, активное слушание, медиация, ассертивность, треугольник Карпмана, Александр Пронин'
+    links = [ordered]@{}
+  }
+  'lichnaya-effektivnost' = @{
+    h1 = 'Личная эффективность и саморазвитие'
+    lead = 'Инструменты, с которыми человек развивается сам: порядок в делах, цели, индивидуальный план развития, дневник и честный взгляд на себя.'
+    title = 'Личная эффективность и саморазвитие: инструменты с заданиями'
+    desc = 'GTD, SMART-цели, индивидуальный план развития, окно Джохари, рабочий дневник, приём обратной связи: порядок, примеры и задание на неделю.'
+    keys = 'личная эффективность, саморазвитие, GTD, SMART, индивидуальный план развития, ИПР, окно Джохари, дневник рефлексии, обратная связь, Александр Пронин'
+    links = [ordered]@{}
+  }
 }
 $kbCcl = @('Organization', 'Центр творческого лидерства', 'Center for Creative Leadership')
 $kbContribManual = @{
+  'metod-delfi' = @(@('Person', 'Норман Далки', 'Norman Dalkey'), @('Person', 'Олаф Хелмер', 'Olaf Helmer'))
+  'derevo-resheniy' = @(, @('Person', 'Джон Маги', 'John F. Magee'))
+  'pyat-pochemu' = @(@('Person', 'Тайити Оно', 'Taiichi Ohno'), @('Person', 'Каору Исикава', 'Kaoru Ishikawa'))
+  'cikl-pdca' = @(@('Person', 'Уолтер Шухарт', 'Walter Shewhart'), @('Person', 'Эдвардс Деминг', 'W. Edwards Deming'))
+  'shest-shlyap-myshleniya' = @(, @('Person', 'Эдвард де Боно', 'Edward de Bono'))
+  'scamper' = @(, @('Person', 'Боб Эберле', 'Bob Eberle'))
+  'swot-analiz' = @(, @('Person', 'Хайнц Вайрих', 'Heinz Weihrich'))
+  'principialnye-peregovory' = @(@('Person', 'Роджер Фишер', 'Roger Fisher'), @('Person', 'Уильям Юри', 'William Ury'))
+  'strategii-v-konflikte' = @(@('Person', 'Кеннет Томас', 'Kenneth Thomas'), @('Person', 'Ральф Килманн', 'Ralph Kilmann'))
+  'aktivnoe-slushanie' = @(@('Person', 'Карл Роджерс', 'Carl Rogers'), @('Person', 'Ричард Фарсон', 'Richard Farson'))
+  'rukovoditel-posrednik' = @(, @('Organization', 'Acas', 'Advisory, Conciliation and Arbitration Service'))
+  'assertivnost-desc' = @(@('Person', 'Шэрон Бауэр', 'Sharon Bower'), @('Person', 'Гордон Бауэр', 'Gordon Bower'))
+  'treugolnik-karpmana' = @(@('Person', 'Стивен Карпман', 'Stephen Karpman'), @('Person', 'Эйси Чой', 'Acey Choy'))
+  'gtd' = @(, @('Person', 'Дэвид Аллен', 'David Allen'))
+  'smart-celi' = @(, @('Person', 'Джордж Доран', 'George T. Doran'))
+  'individualnyy-plan-razvitiya' = @(@('Person', 'Симон Босарт', 'Simon Beausaert'), @('Person', 'Миен Сегерс', 'Mien Segers'), @('Person', 'Вим Гейселарс', 'Wim Gijselaers'))
+  'okno-dzhohari' = @(@('Person', 'Джозеф Лафт', 'Joseph Luft'), @('Person', 'Харрингтон Ингем', 'Harrington Ingham'))
+  'dnevnik-nablyudeniy' = @(@('Person', 'Джада Ди Стефано', 'Giada Di Stefano'), @('Person', 'Франческа Джино', 'Francesca Gino'), @('Person', 'Гэри Пизано', 'Gary Pisano'), @('Person', 'Брэдли Стаатс', 'Bradley Staats'))
+  'kak-prinimat-obratnuyu-svyaz' = @(@('Person', 'Шейла Хин', 'Sheila Heen'), @('Person', 'Дуглас Стоун', 'Douglas Stone'))
+  'matrica-raci' = @(, @('Person', 'Ройстон Морган', 'Royston Morgan'))
+  'model-drekslera-sibbeta' = @(@('Person', 'Аллан Дрекслер', 'Allan Drexler'), @('Person', 'Дэвид Сиббет', 'David Sibbet'))
+  'strukturirovannoe-intervyu-star' = @(, @('Organization', 'Управление кадровой службы США', 'U.S. Office of Personnel Management'))
+  'scenarnoe-planirovanie' = @(@('Person', 'Пьер Вак', 'Pierre Wack'), @('Person', 'Пол Шумейкер', 'Paul Schoemaker'))
+  'karta-zainteresovannyh-storon' = @(@('Person', 'Колин Иден', 'Colin Eden'), @('Person', 'Фрэн Акерманн', 'Fran Ackermann'), @('Person', 'Джон Брайсон', 'John Bryson'))
+  'analiz-silovogo-polya' = @(, @('Person', 'Курт Левин', 'Kurt Lewin'))
   'vybor-provaydera-obucheniya' = @(@('Person', 'Патрик Каталдо', 'Patrick Cataldo'), @('Person', 'Келли Бин', 'Kelly Bean'))
   'vnutrennie-trenery' = @(@('Person', 'Памела Хайндс', 'Pamela J. Hinds'), @('Person', 'Майкл Паттерсон', 'Michael Patterson'), @('Person', 'Джеффри Пфеффер', 'Jeffrey Pfeffer'))
   'nablyudenie-za-zanyatiem' = @(@('Person', 'Мэтью Крафт', 'Matthew A. Kraft'), @('Person', 'Дэвид Блазар', 'David Blazar'), @('Person', 'Дилан Хоган', 'Dylan Hogan'))
@@ -490,7 +539,7 @@ function Kb-Node([string]$type, [string]$url, [string]$name, [string]$desc, [str
 
 # строка «Эта тема — часть услуги …» в конце каждой статьи базы, перед «Связанными инструментами» (или перед строкой-источником)
 $kbSvc = @{}
-foreach ($t in 'razvitie-rukovoditeley', 'rukovoditel-i-komanda', 'kadrovyy-rezerv', 'liderstvo-i-ii') { $kbSvc[$t] = @('Программа развития руководителей', '/consulting/razvitie-rukovoditeley/') }
+foreach ($t in 'razvitie-rukovoditeley', 'rukovoditel-i-komanda', 'kadrovyy-rezerv', 'liderstvo-i-ii', 'resheniya-i-problemy', 'peregovory-i-konflikty', 'lichnaya-effektivnost') { $kbSvc[$t] = @('Программа развития руководителей', '/consulting/razvitie-rukovoditeley/') }
 foreach ($t in 'strategicheskie-sessii', 'izmeneniya', 'cennosti') { $kbSvc[$t] = @('Проведение стратегических сессий', '/consulting/strategicheskie-sessii/') }
 foreach ($t in 'ocenka-obucheniya', 'strategiya-obucheniya', 'diagnostika-potrebnostey', 'dizayn-obucheniya', 'nauka-obucheniya', 'perenos-obucheniya') { $kbSvc[$t] = @('Система корпоративного обучения', '/consulting/sistema-obucheniya/') }
 function Kb-SvcLine([string]$bh, [string]$topic) {
@@ -630,6 +679,9 @@ foreach ($topic in $kbTopics.Keys) {
     'strategiya-obucheniya' = @('/consulting/sistema-obucheniya/', 'Система корпоративного обучения, которая работает на стратегию')
     'diagnostika-potrebnostey' = @('/consulting/sistema-obucheniya/', 'Аудит и построение системы обучения в вашей компании')
     'perenos-obucheniya' = @('/consulting/sistema-obucheniya/', 'Система обучения, в которой знания доходят до работы')
+    'resheniya-i-problemy' = @('/consulting/razvitie-rukovoditeley/', 'Программа развития руководителей под задачи вашей компании')
+    'peregovory-i-konflikty' = @('/consulting/razvitie-rukovoditeley/', 'Программа развития руководителей под задачи вашей компании')
+    'lichnaya-effektivnost' = @('/consulting/razvitie-rukovoditeley/', 'Программа развития руководителей под задачи вашей компании')
   }
   # текст хаба: _src/baza-hubs/<тема>.md; часть до строки <!--cards--> идёт перед карточками, после неё — под карточками
   $hubFaq = ''

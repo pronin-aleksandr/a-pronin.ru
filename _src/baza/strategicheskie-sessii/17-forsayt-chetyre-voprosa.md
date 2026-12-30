@@ -82,5 +82,6 @@
 - Премортем
 - Стратегия до, во время и после стратегической сессии
 - Модель Cynefin
+- Сценарное планирование
 
 Источник: С. Нери [«Готовность к будущему»](https://www.mann-ivanov-ferber.ru/catalog/product/future-readiness-how-to-thrive-in-the-future-of-work/), МИФ, 2026, с. 154–156. Данные: R. Rohrbeck, M. Kum [«Corporate foresight and its impact on firm performance»](https://pure.au.dk/ws/files/179651094/Rohrbeck_Corporate_foresight.pdf), Technological Forecasting and Social Change, 2018.

@@ -42,5 +42,6 @@
 - Радикальная откровенность
 - Модель GROW
 - Лид-ревью: обратная связь от команды руководителю
+- Как принимать обратную связь
 
 Источник: Center for Creative Leadership [«Use Situation-Behavior-Impact (SBI) to Understand Intent»](https://www.ccl.org/situation-behavior-impact/).

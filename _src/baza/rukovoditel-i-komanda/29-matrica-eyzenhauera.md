@@ -80,5 +80,6 @@
 - Намерения реализации «если — то»
 - Ситуационное лидерство Херси и Бланшара
 - Развивающие задания без смены должности
+- GTD: разгрузить голову и довести дела до конца
 
 Источник: S. Covey «The 7 Habits of Highly Effective People»; об эффекте срочности: Johns Hopkins University [«Meeting deadlines»](https://hub.jhu.edu/2018/05/31/meeting-deadlines-time-management-behaviors).
